@@ -665,7 +665,7 @@ if(!approved){
  }
 }
 await Promise.all([loadAnnouncements(),loadPolls(),loadForms(),loadEvents(),loadLearningCourses(),loadDashboard()]);
-if(admin){await loadMembers();await loadSiteEditor();await loadAdminPosts();await loadAdminAnnouncements();await loadAdminEvents();await loadAdminCourses();}
+if(admin){await loadMembers();await loadSiteEditor();await loadAdminPosts();await loadAdminVideos();await loadAdminAnnouncements();await loadAdminEvents();await loadAdminCourses();}
 }
 async function loadAnnouncements(){const el=$("announcements");if(!profile||profile.membership_status!=="approved")return;const {data,error}=await db.from("announcements").select("title,body,created_at").order("created_at",{ascending:false});el.innerHTML=error?esc(error.message):(data||[]).map(x=>'<article class="item"><small class="muted">'+new Date(x.created_at).toLocaleDateString("mn-MN")+'</small><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p></article>').join("")||'<div class="empty">Одоогоор зарлал алга.</div>'}
 async function loadAdminEvents(){
