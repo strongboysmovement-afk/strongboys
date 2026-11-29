@@ -591,7 +591,7 @@ body{background:#f3f7fb!important}
  const projectUrl="https://abfqilamcajzdlamrrfs.supabase.co";
  const publishableKey="sb_publishable_aHhBHFnEvuYsnxerEaFywQ_toRHrdZ5";
  let history=[],busy=false,sessionClient=null;
- try{if(window.supabase?.createClient)sessionClient=window.supabase.createClient(projectUrl,publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})}catch(e){console.warn("AI optional auth unavailable",e)}
+ try{if(typeof db!=="undefined"&&db?.auth)sessionClient=db;else if(window.supabase?.createClient)sessionClient=window.supabase.createClient(projectUrl,publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})}catch(e){console.warn("AI optional auth unavailable",e)}
  function toggle(open){panel.classList.toggle("open",open);panel.setAttribute("aria-hidden",String(!open));launch.setAttribute("aria-expanded",String(open));if(open)setTimeout(()=>input.focus(),80)}
  launch.addEventListener("click",()=>toggle(!panel.classList.contains("open")));close.addEventListener("click",()=>toggle(false));
  function addMessage(text,role){const el=document.createElement("div");el.className="sb-ai-msg "+(role==="user"?"user":"bot");el.textContent=text;messagesEl.appendChild(el);messagesEl.scrollTop=messagesEl.scrollHeight;return el}
