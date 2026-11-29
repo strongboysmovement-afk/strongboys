@@ -1526,6 +1526,7 @@ header nav#nav a.nav-admin:hover{background:#174b7a!important;color:#fff!importa
  const launch=document.getElementById("sbAiLauncher"),panel=document.getElementById("sbAiPanel"),close=document.getElementById("sbAiClose"),form=document.getElementById("sbAiForm"),input=document.getElementById("sbAiInput"),send=document.getElementById("sbAiSend"),messagesEl=document.getElementById("sbAiMessages");
  if(!launch||!panel||!form)return;
  const endpoint="https://abfqilamcajzdlamrrfs.supabase.co/functions/v1/strongboys-ai";
+ const clientSessionId=(()=>{try{let id=sessionStorage.getItem("sb-ai-session");if(!id){id=crypto.randomUUID();sessionStorage.setItem("sb-ai-session",id)}return id}catch(e){return crypto.randomUUID()}})();
  const projectUrl="https://abfqilamcajzdlamrrfs.supabase.co";
  const publishableKey="sb_publishable_aHhBHFnEvuYsnxerEaFywQ_toRHrdZ5";
  let history=[],busy=false,sessionClient=null;
@@ -1541,7 +1542,7 @@ header nav#nav a.nav-admin:hover{background:#174b7a!important;color:#fff!importa
    let token=null;
    if(sessionClient){const {data}=await sessionClient.auth.getSession();token=data?.session?.access_token||null}
    const headers={"Content-Type":"application/json","apikey":publishableKey};if(token)headers.Authorization="Bearer "+token;
-   const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({messages:history.slice(-10)})});
+   const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({messages:history.slice(-10),sessionId:clientSessionId})});
    const data=await response.json().catch(()=>({}));
    if(!response.ok)throw new Error(data.error||"Хүсэлтийг боловсруулахад алдаа гарлаа.");
    pending.textContent=data.answer||"Хариу ирсэнгүй.";
