@@ -799,7 +799,7 @@ async function showMemberPublicProfile(memberId){
  if(p?.avatar_url){const img=document.createElement("img");img.src=p.avatar_url;img.alt="Профайл зураг";head.append(img)}
  const identity=document.createElement("div"),title=document.createElement("h2");title.id="publicProfileTitle";title.textContent=person.full_name||"Гишүүн";
  const code=document.createElement("p");code.className="muted";code.textContent=person.member_code||"Гишүүн";identity.append(title,code);head.append(identity);content.append(head);
- if(errorProfile||profileError){const errorText=document.createElement("p");errorText.className="status bad";errorText.textContent="Профайлын дэлгэрэнгүй мэдээлэл ачаалж чадсангүй.";content.append(errorText);return}
+ if(profileError){const errorText=document.createElement("p");errorText.className="status bad";errorText.textContent="Профайлын дэлгэрэнгүй мэдээлэл ачаалж чадсангүй.";content.append(errorText);return}
  if(!p?.is_visible){const note=document.createElement("p");note.className="muted";note.textContent="Энэ гишүүн дэлгэрэнгүй профайлаа бусад гишүүдэд харагдахаар тохируулаагүй байна.";content.append(note);return}
  const labels=[["school","Сургууль"],["grade","Анги / дамжаа"],["class_name","Бүлэг"],["club","Клуб / нэгдэл"],["position","Албан тушаал"],["organization","Байгууллага"],["other_affiliations","Бусад оролцоо"],["bio","Өөрийн тухай"],["interests","Сонирхол"],["skills","Ур чадвар"]];
  const grid=document.createElement("div");grid.className="public-profile-grid";
