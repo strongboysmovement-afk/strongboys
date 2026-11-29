@@ -1142,4 +1142,75 @@ db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("authForm"
  show(ids.includes(location.hash.slice(1))?location.hash.slice(1):ids[0],false);
 })();
 </script>
+
+<style id="member-nav-cleanup">
+/* Member portal header: spacious, legible, clearly grouped */
+header{position:relative!important;top:auto!important;z-index:30!important;padding:18px 0 8px!important;background:transparent!important}
+header .head{
+ width:min(1540px,calc(100% - 56px))!important;
+ max-width:1540px!important;
+ margin:0 auto!important;
+ padding:18px 24px!important;
+ display:grid!important;
+ grid-template-columns:minmax(230px,280px) minmax(0,1fr)!important;
+ align-items:center!important;
+ gap:22px 28px!important;
+ border:1px solid #dce5ed!important;
+ border-radius:20px!important;
+ background:#fff!important;
+ box-shadow:0 8px 28px rgba(16,43,78,.09)!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+header .brand{min-width:0!important;gap:14px!important;color:#102b4e!important;letter-spacing:0!important}
+header .brand img{width:76px!important;height:62px!important;object-fit:contain!important}
+header .brand b{display:block;color:#102b4e!important;font-size:18px!important;line-height:1.3!important;font-weight:800!important}
+header .brand small{margin-top:4px!important;color:#64748b!important;font-size:11px!important;line-height:1.35!important}
+header nav#nav{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important;
+ gap:8px!important;min-width:0!important;font-size:13px!important;
+}
+header nav#nav a{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:42px!important;padding:9px 13px!important;border:1px solid #e1e8ef!important;
+ border-radius:10px!important;background:#f5f8fb!important;color:#29435d!important;
+ font-size:13px!important;font-weight:600!important;line-height:1.25!important;
+ white-space:nowrap!important;opacity:1!important;filter:none!important;
+ transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease!important;
+}
+header nav#nav a:hover{background:#eaf1f7!important;border-color:#b9cad9!important;color:#102b4e!important;transform:translateY(-1px)!important}
+header nav#nav a.nav-admin{
+ margin-left:auto!important;padding:10px 17px!important;
+ border-color:#102b4e!important;background:#102b4e!important;color:#fff!important;
+ font-weight:800!important;box-shadow:0 5px 14px rgba(16,43,78,.15)!important;
+}
+header nav#nav a.nav-admin:hover{background:#174b7a!important;color:#fff!important}
+@media(min-width:1100px){
+ header nav#nav{justify-content:flex-start!important}
+ header nav#nav a.nav-admin{margin-left:auto!important}
+}
+@media(max-width:1099px){
+ header .head{grid-template-columns:1fr!important;gap:14px!important}
+ header .brand{justify-content:center!important}
+ header nav#nav{justify-content:center!important}
+ header nav#nav a.nav-admin{margin-left:0!important}
+}
+@media(max-width:850px){
+ header{padding:12px 0 6px!important}
+ header .head{width:calc(100% - 28px)!important;padding:15px!important;gap:12px!important}
+ header .brand img{width:62px!important;height:52px!important}
+ header nav#nav{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
+ header nav#nav a{min-height:40px!important;padding:8px 11px!important;white-space:normal!important}
+}
+@media(max-width:560px){
+ header .head{width:calc(100% - 20px)!important;padding:13px 12px!important;border-radius:15px!important}
+ header .brand{justify-content:flex-start!important}
+ header .brand b{font-size:15px!important}
+ header .brand small{font-size:9px!important}
+ header nav#nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;gap:7px!important}
+ header nav#nav a{min-height:42px!important;white-space:normal!important;text-align:center!important;font-size:12px!important;padding:8px 7px!important}
+ header nav#nav a.nav-admin{grid-column:1/-1!important}
+}
+</style>
+
 </body></html>
