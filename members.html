@@ -469,7 +469,7 @@ header nav#nav a[href="./index.html"]{background:#e5f3f9!important;color:#06395d
 <div id="memberArea">
 <section class="box member-dashboard" id="dashboardArea"><div class="dashboard-welcome"><div><span class="eyebrow">ГИШҮҮНИЙ ХУВИЙН ОРЧИН</span><h2 id="dashboardGreeting">Тавтай морилно уу</h2><p class="muted">Таны сургалт, оролцоо, шинэ үйл ажиллагаа нэг дор.</p></div><span class="dashboard-mark">SB</span></div><div id="profileStatus" class="status">Нэвтэрсний дараа таны гишүүнчлэлийн төлөв харагдана.</div><div class="dashboard-stats"><article><small>Миний сургалт</small><b id="dashCourses">—</b></article><article><small>Дуусгасан хичээл</small><b id="dashLessons">—</b></article><article><small>Арга хэмжээнд бүртгүүлсэн</small><b id="dashEvents">—</b></article></div><div class="dashboard-shortcuts"><a href="#calendarArea">Календарь харах <span>→</span></a><a href="#learningArea">Сургалтаа үргэлжлүүлэх <span>→</span></a><a href="#announcementArea">Шинэ зарлал <span>→</span></a></div></section>
 <section class="box" id="memberProfileArea">
- <div class="section-title-row"><div><span class="eyebrow">МИНИЙ БҮРТГЭЛ</span><h2>Миний профайл</h2><p class="muted">Хувийн мэдээллээ шинэчилж, профайл зургаа солих боломжтой. Энд оруулсан утас, сургууль зэрэг мэдээллийг зөвхөн та өөрөө харах боломжтой.</p></div></div>
+ <div class="section-title-row"><div><span class="eyebrow">МИНИЙ БҮРТГЭЛ</span><h2>Миний профайл</h2><p class="muted">Профайлаа шинэчилнэ үү. Утас, хот, дүүрэг зөвхөн танд харагдана. Харин доорх сонголтыг идэвхжүүлбэл сургууль, клуб, албан тушаал зэрэг мэдээлэл баталгаажсан гишүүдэд харагдана.</p></div></div>
  <div class="profile-editor">
   <div class="profile-avatar-panel">
    <img id="memberProfileAvatar" class="member-profile-avatar" alt="Миний профайл зураг" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%23e6edf4'/%3E%3Ccircle cx='60' cy='43' r='22' fill='%2395a9bc'/%3E%3Cpath d='M20 112c3-25 19-38 40-38s37 13 40 38' fill='%2395a9bc'/%3E%3C/svg%3E">
@@ -486,6 +486,11 @@ header nav#nav a[href="./index.html"]{background:#e5f3f9!important;color:#06395d
    <label for="memberProfileBio">Өөрийн тухай</label><textarea id="memberProfileBio" maxlength="1000" placeholder="Өөрийгөө товч танилцуулна уу."></textarea>
    <label for="memberProfileInterests">Сонирхол</label><textarea id="memberProfileInterests" maxlength="500" placeholder="Таны сонирхдог чиглэлүүд"></textarea>
    <label for="memberProfileSkills">Ур чадвар</label><textarea id="memberProfileSkills" maxlength="500" placeholder="Таны эзэмшсэн ур чадвар, давуу тал"></textarea>
+   <div class="row"><div><label for="memberProfileClub">Клуб / нэгдэл</label><input id="memberProfileClub" maxlength="180" placeholder="Жишээ: Сурагчдын зөвлөл"></div><div><label for="memberProfilePosition">Албан тушаал</label><input id="memberProfilePosition" maxlength="180" placeholder="Жишээ: Клубийн тэргүүн"></div></div>
+   <label for="memberProfileOrganization">Байгууллага</label><input id="memberProfileOrganization" maxlength="180" placeholder="Оролцдог байгууллага, хөдөлгөөн">
+   <label for="memberProfileAffiliations">Бусад оролцоо</label><textarea id="memberProfileAffiliations" maxlength="500" placeholder="Сайн дурын ажил, төсөл, зөвлөл гэх мэт"></textarea>
+   <label class="public-profile-toggle"><input id="memberProfileVisible" type="checkbox"> Профайлын мэдээллээ бусад баталгаажсан гишүүдэд харуулах</label>
+   <p class="muted">Зөвхөн дээрх нийтэд харагдах сонголтод багтсан мэдээлэл харагдана. Утас, и-мэйл, хот/дүүрэг нийтэд гарахгүй.</p>
    <button class="btn gold" id="memberProfileSave" type="submit">Мэдээлэл хадгалах</button>
    <div id="memberProfileStatus" class="status" role="status">Профайлын мэдээллээ бөглөөд хадгална уу.</div>
    <p class="muted">Нууц үг, банкны мэдээлэл, гэрийн нарийн хаяг зэрэг эмзэг мэдээллийг энд бүү оруулаарай. И-мэйл хаяг нь нэвтрэх бүртгэлтэй холбоотой тул эндээс өөрчлөгдөхгүй.</p>
@@ -535,6 +540,13 @@ header nav#nav a[href="./index.html"]{background:#e5f3f9!important;color:#06395d
  </div>
  <div id="chatStatus" class="muted" aria-live="polite">Зөв харилцаж, бусдын хувийн мэдээллийг хамгаална уу.</div>
 </section>
+<div id="memberPublicProfileModal" class="member-profile-modal" hidden role="dialog" aria-modal="true" aria-labelledby="publicProfileTitle">
+ <div class="member-profile-backdrop" data-close-public-profile></div>
+ <div class="member-profile-dialog">
+  <button type="button" class="member-profile-close" data-close-public-profile aria-label="Хаах">×</button>
+  <div id="memberPublicProfileContent"><div class="empty">Профайл ачаалж байна…</div></div>
+ </div>
+</div>
 <section class="box hidden" id="adminPanel">
 <h2>Админ удирдлага</h2><div class="status good">Админ эрх баталгаажлаа. Эндээс сайт дахь мэдээллийг удирдана.</div>
 
@@ -605,27 +617,42 @@ async function loadMemberProfile(){
  if(!user)return;
  $("memberProfileName").value=profile?.full_name||"";
  $("memberProfileEmail").value=user.email||"";
- const {data,error}=await db.from("member_private_profiles").select("phone,school,grade,class_name,city,district,bio,interests,skills,avatar_url").eq("user_id",user.id).maybeSingle();
- if(error){$("memberProfileStatus").textContent="Профайлын мэдээлэл уншиж чадсангүй: "+error.message;return}
- const p=data||{};
- $("memberProfilePhone").value=p.phone||"";
- $("memberProfileSchool").value=p.school||"";
- $("memberProfileGrade").value=p.grade||"";
- $("memberProfileClass").value=p.class_name||"";
- $("memberProfileCity").value=p.city||"";
- $("memberProfileDistrict").value=p.district||"";
- $("memberProfileBio").value=p.bio||"";
- $("memberProfileInterests").value=p.interests||"";
- $("memberProfileSkills").value=p.skills||"";
- memberAvatarUrl=p.avatar_url||"";
+ const [{data:p,error},{data:pub,error:pubError}]=await Promise.all([
+  db.from("member_private_profiles").select("phone,school,grade,class_name,city,district,bio,interests,skills,avatar_url").eq("user_id",user.id).maybeSingle(),
+  db.from("member_public_profiles").select("is_visible,school,grade,class_name,club,position,organization,other_affiliations,bio,interests,skills,avatar_url").eq("user_id",user.id).maybeSingle()
+ ]);
+ if(error||pubError){$("memberProfileStatus").textContent="Профайлын мэдээлэл уншиж чадсангүй: "+(error?.message||pubError?.message);return}
+ const v=p||{},q=pub||{};
+ $("memberProfilePhone").value=v.phone||"";
+ $("memberProfileSchool").value=q.school??v.school??"";
+ $("memberProfileGrade").value=q.grade??v.grade??"";
+ $("memberProfileClass").value=q.class_name??v.class_name??"";
+ $("memberProfileCity").value=v.city||"";
+ $("memberProfileDistrict").value=v.district||"";
+ $("memberProfileBio").value=q.bio??v.bio??"";
+ $("memberProfileInterests").value=q.interests??v.interests??"";
+ $("memberProfileSkills").value=q.skills??v.skills??"";
+ $("memberProfileClub").value=q.club||"";
+ $("memberProfilePosition").value=q.position||"";
+ $("memberProfileOrganization").value=q.organization||"";
+ $("memberProfileAffiliations").value=q.other_affiliations||"";
+ $("memberProfileVisible").checked=!!q.is_visible;
+ memberAvatarUrl=v.avatar_url||q.avatar_url||"";
  $("memberProfileAvatar").src=memberAvatarUrl||defaultMemberAvatar;
- $("memberProfileStatus").textContent="Таны хувийн мэдээлэл ачааллаа.";
+ $("memberProfileStatus").textContent="Таны профайлын мэдээлэл ачааллаа.";
 }
 $("memberProfileForm").onsubmit=async e=>{
  e.preventDefault();if(!user)return;
  const b=$("memberProfileSave");b.disabled=true;
- const values={user_id:user.id,phone:$("memberProfilePhone").value.trim(),school:$("memberProfileSchool").value.trim(),grade:$("memberProfileGrade").value.trim(),class_name:$("memberProfileClass").value.trim(),city:$("memberProfileCity").value.trim(),district:$("memberProfileDistrict").value.trim(),bio:$("memberProfileBio").value.trim(),interests:$("memberProfileInterests").value.trim(),skills:$("memberProfileSkills").value.trim(),avatar_url:memberAvatarUrl||null,updated_at:new Date().toISOString()};
- try{const {error}=await db.from("member_private_profiles").upsert(values,{onConflict:"user_id"});if(error)throw error;$("memberProfileStatus").textContent="Профайлын мэдээлэл амжилттай хадгалагдлаа.";$("memberProfileStatus").className="status good"}catch(err){$("memberProfileStatus").textContent="Хадгалж чадсангүй: "+(err.message||"Алдаа");$("memberProfileStatus").className="status bad"}finally{b.disabled=false}
+ const now=new Date().toISOString();
+ const values={user_id:user.id,phone:$("memberProfilePhone").value.trim(),school:$("memberProfileSchool").value.trim(),grade:$("memberProfileGrade").value.trim(),class_name:$("memberProfileClass").value.trim(),city:$("memberProfileCity").value.trim(),district:$("memberProfileDistrict").value.trim(),bio:$("memberProfileBio").value.trim(),interests:$("memberProfileInterests").value.trim(),skills:$("memberProfileSkills").value.trim(),avatar_url:memberAvatarUrl||null,updated_at:now};
+ const publicValues={user_id:user.id,is_visible:$("memberProfileVisible").checked,school:$("memberProfileSchool").value.trim(),grade:$("memberProfileGrade").value.trim(),class_name:$("memberProfileClass").value.trim(),club:$("memberProfileClub").value.trim(),position:$("memberProfilePosition").value.trim(),organization:$("memberProfileOrganization").value.trim(),other_affiliations:$("memberProfileAffiliations").value.trim(),bio:$("memberProfileBio").value.trim(),interests:$("memberProfileInterests").value.trim(),skills:$("memberProfileSkills").value.trim(),avatar_url:memberAvatarUrl||null,updated_at:now};
+ try{
+  const {error:privateError}=await db.from("member_private_profiles").upsert(values,{onConflict:"user_id"});if(privateError)throw privateError;
+  const {error:publicError}=await db.from("member_public_profiles").upsert(publicValues,{onConflict:"user_id"});if(publicError)throw publicError;
+  $("memberProfileStatus").textContent=publicValues.is_visible?"Мэдээлэл хадгалагдлаа. Профайл баталгаажсан гишүүдэд харагдана.":"Мэдээлэл хадгалагдлаа. Нийтэд харагдах профайл одоогоор унтраалттай.";
+  $("memberProfileStatus").className="status good";
+ }catch(err){$("memberProfileStatus").textContent="Хадгалж чадсангүй: "+(err.message||"Алдаа");$("memberProfileStatus").className="status bad"}finally{b.disabled=false}
 };
 $("memberAvatarFile").onchange=async e=>{
  const file=e.target.files?.[0];if(!file)return;
@@ -760,6 +787,29 @@ async function loadMemberReports(){
  }
  if(!data?.length)el.textContent="Одоогоор тайлан илгээгээгүй байна.";
 }
+async function showMemberPublicProfile(memberId){
+ const modal=$("memberPublicProfileModal"),content=$("memberPublicProfileContent");
+ if(!modal||!memberId)return;
+ modal.hidden=false;document.body.style.overflow="hidden";content.innerHTML='<div class="empty">Профайл ачаалж байна…</div>';
+ const {data:person,error}=await db.from("profiles").select("id,full_name,member_code,membership_status").eq("id",memberId).maybeSingle();
+ if(error||!person||person.membership_status!=="approved"){content.textContent="Энэ гишүүний мэдээллийг үзэх боломжгүй байна.";return}
+ const {data:p,error:profileError}=await db.from("member_public_profiles").select("is_visible,school,grade,class_name,club,position,organization,other_affiliations,bio,interests,skills,avatar_url").eq("user_id",memberId).maybeSingle();
+ content.innerHTML="";
+ const head=document.createElement("div");head.className="public-profile-head";
+ if(p?.avatar_url){const img=document.createElement("img");img.src=p.avatar_url;img.alt="Профайл зураг";head.append(img)}
+ const identity=document.createElement("div"),title=document.createElement("h2");title.id="publicProfileTitle";title.textContent=person.full_name||"Гишүүн";
+ const code=document.createElement("p");code.className="muted";code.textContent=person.member_code||"Гишүүн";identity.append(title,code);head.append(identity);content.append(head);
+ if(errorProfile||profileError){const errorText=document.createElement("p");errorText.className="status bad";errorText.textContent="Профайлын дэлгэрэнгүй мэдээлэл ачаалж чадсангүй.";content.append(errorText);return}
+ if(!p?.is_visible){const note=document.createElement("p");note.className="muted";note.textContent="Энэ гишүүн дэлгэрэнгүй профайлаа бусад гишүүдэд харагдахаар тохируулаагүй байна.";content.append(note);return}
+ const labels=[["school","Сургууль"],["grade","Анги / дамжаа"],["class_name","Бүлэг"],["club","Клуб / нэгдэл"],["position","Албан тушаал"],["organization","Байгууллага"],["other_affiliations","Бусад оролцоо"],["bio","Өөрийн тухай"],["interests","Сонирхол"],["skills","Ур чадвар"]];
+ const grid=document.createElement("div");grid.className="public-profile-grid";
+ for(const [key,label] of labels){if(!p[key])continue;const item=document.createElement("div");item.className="public-profile-item";const strong=document.createElement("b");strong.textContent=label;const value=document.createElement("p");value.textContent=p[key];item.append(strong,value);grid.append(item)}
+ content.append(grid);
+ if(!grid.children.length){const note=document.createElement("p");note.className="muted";note.textContent="Гишүүн одоогоор профайлын мэдээлэл оруулаагүй байна.";content.append(note)}
+}
+function closeMemberPublicProfile(){const modal=$("memberPublicProfileModal");if(modal){modal.hidden=true;document.body.style.overflow=""}}
+document.querySelectorAll("[data-close-public-profile]").forEach(el=>el.addEventListener("click",closeMemberPublicProfile));
+window.addEventListener("keydown",e=>{if(e.key==="Escape")closeMemberPublicProfile()});
 async function loadMemberChat(){
  const el=$("chatMessages");if(!el||!user||profile?.membership_status!=="approved")return;
  const {data,error}=await db.from("member_chat_messages").select("id,sender_id,body,created_at,profiles(full_name,member_code)").order("created_at",{ascending:true}).limit(150);
@@ -767,7 +817,9 @@ async function loadMemberChat(){
  el.innerHTML="";
  for(const m of data||[]){
   const card=document.createElement("article");card.className="chat-message"+(m.sender_id===user.id?" mine":"");
-  const name=document.createElement("b");name.textContent=m.sender_id===user.id?"Та":(m.profiles?.full_name||"Гишүүн")+(m.profiles?.member_code?" · "+m.profiles.member_code:"");
+  const name=document.createElement("button");name.type="button";name.className="chat-member-name";
+  name.textContent=(m.profiles?.full_name||"Гишүүн")+(m.profiles?.member_code?" · "+m.profiles.member_code:"");
+  name.title="Гишүүний профайл харах";name.onclick=()=>showMemberPublicProfile(m.sender_id);
   const body=document.createElement("p");body.textContent=m.body;
   const time=document.createElement("small");time.textContent=new Date(m.created_at).toLocaleString("mn-MN");
   card.append(name,body,time);el.append(card);
@@ -798,7 +850,8 @@ function renderMemberDirectory(){
 }
 async function openDirectChat(person){
  selectedDirectMember=person;renderMemberDirectory();
- $("threadHead").innerHTML="";const name=document.createElement("b");name.textContent=person.full_name||"Гишүүн";const code=document.createElement("small");code.textContent=person.member_code||"Хувийн харилцан яриа";$("threadHead").append(name,code);
+ $("threadHead").innerHTML="";const name=document.createElement("button");name.type="button";name.className="chat-member-name";name.textContent=person.full_name||"Гишүүн";name.onclick=()=>showMemberPublicProfile(person.id);
+ const code=document.createElement("small");code.textContent=person.member_code||"Хувийн харилцан яриа";$("threadHead").append(name,code);
  $("directMessage").disabled=false;$("directSend").disabled=false;
  await loadDirectMessages();
 }
@@ -1404,4 +1457,24 @@ header nav#nav a.nav-admin:hover{background:#174b7a!important;color:#fff!importa
 }
 </style>
 <style id="video-manager-style">#videoContentManager{grid-column:1/-1!important}#videoContentManager #videoContentForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}#videoContentManager #videoContentForm label{grid-column:1/-1}#videoContentManager #videoContentForm input{width:100%;min-width:0}#adminVideoList .item{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}#adminVideoList a{overflow-wrap:anywhere;color:var(--blue)}@media(max-width:560px){#videoContentManager #videoContentForm{grid-template-columns:1fr}#videoContentManager #videoContentForm label{grid-column:auto}}</style>
+<style id="member-public-profile-style">
+.chat-member-name{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;color:var(--blue,#174b7a);font:700 13px inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#9db3c8;text-underline-offset:3px}
+.chat-member-name:hover{color:#f3a044}
+.public-profile-toggle{display:flex;align-items:center;gap:10px;margin:14px 0;padding:13px 15px;border:1px solid #bfd1e1;border-radius:11px;background:#f3f7fb;color:#173f63;font-weight:700}
+.public-profile-toggle input{width:18px;height:18px;accent-color:#174b7a}
+.member-profile-modal[hidden]{display:none}
+.member-profile-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px}
+.member-profile-backdrop{position:absolute;inset:0;background:rgba(8,25,45,.66);backdrop-filter:blur(3px)}
+.member-profile-dialog{position:relative;width:min(620px,100%);max-height:min(84vh,780px);overflow:auto;padding:26px;border-radius:20px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.25)}
+.member-profile-close{position:absolute;top:12px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:#edf3f8;color:#173f63;font-size:26px;cursor:pointer}
+.public-profile-head{display:flex;align-items:center;gap:16px;padding-right:35px;margin-bottom:20px}
+.public-profile-head img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:3px solid #e4edf5}
+.public-profile-head h2{margin:0;color:#102b4e;font-size:22px}
+.public-profile-head p{margin:5px 0 0}
+.public-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.public-profile-item{padding:13px;border:1px solid #e0e8f0;border-radius:12px;background:#f7f9fc;min-width:0}
+.public-profile-item b{display:block;color:#526a81;font-size:12px;margin-bottom:6px}
+.public-profile-item p{margin:0;color:#20364b;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+@media(max-width:560px){.member-profile-dialog{padding:20px 16px}.public-profile-grid{grid-template-columns:1fr}.public-profile-head h2{font-size:19px}}
+</style>
 </body></html>
