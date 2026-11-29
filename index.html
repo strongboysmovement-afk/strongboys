@@ -342,7 +342,7 @@ footer{background:#03252c;color:#dce8eb;border-radius:26px 26px 0 0;margin-top:6
 </div></div></section>
 <section class="news" id="news"><div class="wrap"><div class="section-head"><div class="kicker">Мэдээ, мэдээлэл</div><h2 data-site-key="news_title">Хөтөлбөрийн шинэ мэдээ</h2><p data-site-key="news_intro">Үйл ажиллагаа, сургалт, оролцогчдын санаачилга болон хэрэгтэй мэдээллийг энд нийтэлнэ.</p></div><div class="news-tools"><input id="newsSearch" type="search" placeholder="Мэдээ хайх..." aria-label="Мэдээ хайх"><select id="newsCategory" aria-label="Мэдээний ангилал"><option value="">Бүх ангилал</option><option>Мэдээ</option><option>Сургалт</option><option>Үйл ажиллагаа</option><option>Зарлал</option></select></div><div class="news-grid" id="newsGrid"><div class="news-empty">Мэдээ ачаалж байна...</div></div><div class="news-more"><span id="newsCount"></span></div>
 <div class="article-modal" id="articleModal" hidden role="dialog" aria-modal="true" aria-labelledby="articleTitle"><div class="article-backdrop" data-close-article></div><article class="article-sheet"><button class="article-close" type="button" aria-label="Хаах" data-close-article>×</button><div id="articleContent"></div></article></div></div></section>
-<section id="video"><div class="wrap"><div class="section-head"><div class="kicker">Видео контент</div><h2 data-site-key="video_title">Үзэж, сонсож, хамтдаа ярилцъя.</h2><p data-site-key="video_intro">Хөтөлбөрийн видео, ярилцлага, богино зөвлөмжүүдийг энэ хэсэгт байршуулна. Одоогоор видео нэмэгдээгүй байна.</p></div></div></section>
+<section id="video"><div class="wrap"><div class="section-head"><div class="kicker">Видео контент</div><h2 data-site-key="video_title">Үзэж, сонсож, хамтдаа ярилцъя.</h2></div><div id="videoContentGrid" class="video-content-grid"><div class="news-empty">Видео ачаалж байна…</div></div></div></section>
 <section class="pillars" id="partners"><div class="wrap"><div class="section-head"><div class="kicker">Хамтрагчид</div><h2 data-site-key="partners_title">Хамтын ажиллагаанд нээлттэй.</h2><p data-site-key="partners_intro">Хүүхэд, өсвөр үеийнхний сайн сайхны төлөө ажилладаг байгууллага, хамт олон, мэргэжилтэн, сайн дурынхантай хамтран ажиллахад нээлттэй.</p></div></div></section>
 <section class="cta" id="contact"><div class="wrap"><div><div class="eyebrow" data-site-key="cta_eyebrow">Хамтдаа өөрчлөлт бүтээе</div><h2 data-site-key="cta_title">Хүндлэлээс хүч эхэлнэ.</h2><p data-site-key="cta_body">Хөтөлбөрийн талаар мэдээлэл авах, хамтран ажиллах, санал хүсэлтээ илэрхийлэх бол бидэнтэй холбогдоорой.</p></div><a class="btn gold" data-site-email-link href="mailto:info.strongboys@gmail.com">И-мэйл илгээх</a></div></section>
 </main>
@@ -378,7 +378,27 @@ const escapeHtml=function(s){return String(s??'').replace(/[&<>"']/g,function(c)
   if(settingsResult.data?.body){try{const cfg=JSON.parse(settingsResult.data.body);document.querySelectorAll("[data-site-key]").forEach(el=>{const k=el.dataset.siteKey;if(typeof cfg[k]==="string")el.textContent=cfg[k]});if(cfg.logo_url)document.querySelectorAll("[data-site-logo]").forEach(el=>el.src=cfg.logo_url);if(cfg.hero_image_url)document.querySelector("[data-site-hero]").style.backgroundImage=`linear-gradient(115deg,rgba(16,43,78,.94),rgba(23,75,122,.82)),url("${cfg.hero_image_url}")`;desktopGmailCompose(cfg.contact_email||"info.strongboys@gmail.com");document.querySelectorAll("[data-site-phone-link]").forEach(el=>el.href="tel:"+(cfg.contact_phone||"9611 0110").replace(/[^0-9+]/g,""))}catch(e){console.warn("Site content settings invalid",e)}}
   const result=await client.from("posts").select("id,title,summary,body,category,cover_image_url,published_at").eq("status","published").or("slug.is.null,slug.neq.__site_content__").order("published_at",{ascending:false}).limit(100);
   if(result.error)throw result.error;
-  const allNews=result.data||[];
+  
+const allNews=(result.data||[]).filter(p=>p.category!=="Видео");
+const videoPosts=(result.data||[]).filter(p=>p.category==="Видео");
+function renderVideoContent(){
+ const grid=document.getElementById("videoContentGrid");if(!grid)return;
+ if(!videoPosts.length){grid.innerHTML='<div class="news-empty">Одоогоор видео нэмээгүй байна.</div>';return}
+ grid.innerHTML=videoPosts.map(v=>{
+  const raw=String(v.body||"");let embed="";
+  try{const u=new URL(raw);if(u.protocol==="https:"){
+   if(u.hostname==="youtu.be"){embed="https://www.youtube-nocookie.com/embed/"+u.pathname.slice(1).split("/")[0]}
+   else if(u.hostname.endsWith("youtube.com")){const id=u.searchParams.get("v")||u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1];if(id)embed="https://www.youtube-nocookie.com/embed/"+id}
+   else if(u.hostname==="vimeo.com"||u.hostname==="www.vimeo.com"){const id=u.pathname.split("/").filter(Boolean)[0];if(/^\d+$/.test(id))embed="https://player.vimeo.com/video/"+id}
+   else if(/\.mp4$/i.test(u.pathname))embed="direct:"+u.href;
+  }}catch{}
+  if(!embed)return "";
+  const player=embed.startsWith("direct:")?'<video controls playsinline preload="metadata" src="'+escapeHtml(embed.slice(7))+'"></video>':'<iframe src="'+escapeHtml(embed)+'" title="Видео контент" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  return '<article class="video-content-card">'+player+'</article>';
+ }).join("")||'<div class="news-empty">Хүчинтэй видео олдсонгүй.</div>';
+}
+renderVideoContent();
+
   const parseBody=raw=>{const marker="[[SB_NEWS_V2]]";if(!raw||!raw.startsWith(marker))return {content:raw||"",attachments:[],relatedUrl:"",author:""};try{const v=JSON.parse(raw.slice(marker.length));return {content:v.content||"",attachments:v.attachments||[],relatedUrl:v.relatedUrl||"",author:v.author||""}}catch{return {content:raw,attachments:[],relatedUrl:"",author:""}}};
   const modal=document.getElementById("articleModal"),articleContent=document.getElementById("articleContent");
   const articleUrl=id=>{const u=new URL(location.href);u.searchParams.set("article",id);u.hash="news";return u.toString()};
@@ -525,4 +545,5 @@ body{background:#f3f7fb!important}
 }
 </style>
 
+<style id="video-content-layout">.video-content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}.video-content-card{overflow:hidden;border:1px solid #dce6ef;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(16,43,78,.08)}.video-content-card iframe,.video-content-card video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#081b30}.video-content-card video{object-fit:contain}@media(max-width:700px){.video-content-grid{grid-template-columns:1fr;gap:16px}}</style>
 </body></html>
