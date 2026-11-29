@@ -668,6 +668,10 @@ $("memberAvatarFile").onchange=async e=>{
   const url=data.publicUrl;
   const {error:saveError}=await db.from("member_private_profiles").upsert({user_id:user.id,avatar_url:url,updated_at:new Date().toISOString()},{onConflict:"user_id"});
   if(saveError)throw saveError;
+  if($("memberProfileVisible").checked){
+   const {error:publicAvatarError}=await db.from("member_public_profiles").upsert({user_id:user.id,is_visible:true,avatar_url:url,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+   if(publicAvatarError)throw publicAvatarError;
+  }
   memberAvatarUrl=url;$("memberProfileAvatar").src=url;status.textContent="Профайл зураг шинэчлэгдлээ.";
  }catch(err){status.textContent="Зураг байршуулж чадсангүй: "+(err.message||"Алдаа")}
  e.target.value="";
@@ -1458,7 +1462,7 @@ header nav#nav a.nav-admin:hover{background:#174b7a!important;color:#fff!importa
 </style>
 <style id="video-manager-style">#videoContentManager{grid-column:1/-1!important}#videoContentManager #videoContentForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}#videoContentManager #videoContentForm label{grid-column:1/-1}#videoContentManager #videoContentForm input{width:100%;min-width:0}#adminVideoList .item{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}#adminVideoList a{overflow-wrap:anywhere;color:var(--blue)}@media(max-width:560px){#videoContentManager #videoContentForm{grid-template-columns:1fr}#videoContentManager #videoContentForm label{grid-column:auto}}</style>
 <style id="member-public-profile-style">
-.chat-member-name{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;color:var(--blue,#174b7a);font:700 13px inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#9db3c8;text-underline-offset:3px}
+.chat-member-name{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;color:var(--blue,#174b7a);font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#9db3c8;text-underline-offset:3px}
 .chat-member-name:hover{color:#f3a044}
 .public-profile-toggle{display:flex;align-items:center;gap:10px;margin:14px 0;padding:13px 15px;border:1px solid #bfd1e1;border-radius:11px;background:#f3f7fb;color:#173f63;font-weight:700}
 .public-profile-toggle input{width:18px;height:18px;accent-color:#174b7a}
