@@ -410,33 +410,23 @@ const escapeHtml=function(s){return String(s??'').replace(/[&<>"']/g,function(c)
 /* Сонгосон нэг хэсгийг л харуулна */
 [hidden]{display:none!important}
 </style>
+<style id="section-anchor-navigation">
+@media (min-width:761px){main section,main .stats{scroll-margin-top:24px}}
+@media (max-width:760px){main section,main .stats{scroll-margin-top:84px}}
+</style>
 <script id="section-navigation-fix">
+/* Keep every homepage section visible; use normal anchor navigation. */
 (function(){
- const main=document.querySelector('main');
- if(!main)return;
- const pages=Array.from(main.children).filter(el=>el.matches('section, .stats'));
- function openSection(id,changeUrl){
-  const target=document.getElementById(id||'home');
-  if(!target||!pages.includes(target))return false;
-  pages.forEach(page=>{page.hidden=page!==target;});
-  if(changeUrl){
-   try{history.pushState({section:id},'',id== 'home'?location.pathname+location.search:'#'+id);}catch(e){}
-  }
-  const nav=document.getElementById('nav'),menu=document.getElementById('menu');
-  if(nav)nav.classList.remove('open');
-  if(menu){menu.setAttribute('aria-expanded','false');menu.textContent='☰';}
-  window.scrollTo({top:0,behavior:'auto'});
-  return true;
+ const nav=document.getElementById('nav');
+ const menu=document.getElementById('menu');
+ if(nav){
+  nav.querySelectorAll('a[href^="#"]').forEach(link=>{
+   link.addEventListener('click',()=>{
+    nav.classList.remove('open');
+    if(menu){menu.setAttribute('aria-expanded','false');menu.textContent='☰';}
+   });
+  });
  }
- document.addEventListener('click',function(event){
-  const link=event.target.closest('a[href^="#"]');
-  if(!link)return;
-  const id=decodeURIComponent(link.getAttribute('href').slice(1));
-  if(openSection(id,true))event.preventDefault();
- },true);
- window.addEventListener('popstate',function(){openSection(location.hash.slice(1)||'home',false);});
- const initial=location.hash.slice(1);
- if(!openSection(initial||'home',false))openSection('home',false);
 })();
 </script>
 
