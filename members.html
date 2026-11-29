@@ -649,8 +649,12 @@ $("memberProfileForm").onsubmit=async e=>{
  const publicValues={user_id:user.id,is_visible:$("memberProfileVisible").checked,school:$("memberProfileSchool").value.trim(),grade:$("memberProfileGrade").value.trim(),class_name:$("memberProfileClass").value.trim(),club:$("memberProfileClub").value.trim(),position:$("memberProfilePosition").value.trim(),organization:$("memberProfileOrganization").value.trim(),other_affiliations:$("memberProfileAffiliations").value.trim(),bio:$("memberProfileBio").value.trim(),interests:$("memberProfileInterests").value.trim(),skills:$("memberProfileSkills").value.trim(),avatar_url:memberAvatarUrl||null,updated_at:now};
  try{
   const {error:privateError}=await db.from("member_private_profiles").upsert(values,{onConflict:"user_id"});if(privateError)throw privateError;
-  const {error:publicError}=await db.from("member_public_profiles").upsert(publicValues,{onConflict:"user_id"});if(publicError)throw publicError;
-  $("memberProfileStatus").textContent=publicValues.is_visible?"Мэдээлэл хадгалагдлаа. Профайл баталгаажсан гишүүдэд харагдана.":"Мэдээлэл хадгалагдлаа. Нийтэд харагдах профайл одоогоор унтраалттай.";
+  if(profile?.membership_status==="approved"){
+   const {error:publicError}=await db.from("member_public_profiles").upsert(publicValues,{onConflict:"user_id"});if(publicError)throw publicError;
+   $("memberProfileStatus").textContent=publicValues.is_visible?"Мэдээлэл хадгалагдлаа. Профайл баталгаажсан гишүүдэд харагдана.":"Мэдээлэл хадгалагдлаа. Нийтэд харагдах профайл одоогоор унтраалттай.";
+  }else{
+   $("memberProfileStatus").textContent="Хувийн мэдээлэл хадгалагдлаа. Гишүүнчлэл баталгаажсаны дараа нийтэд харагдах профайлаа идэвхжүүлээрэй.";
+  }
   $("memberProfileStatus").className="status good";
  }catch(err){$("memberProfileStatus").textContent="Хадгалж чадсангүй: "+(err.message||"Алдаа");$("memberProfileStatus").className="status bad"}finally{b.disabled=false}
 };
@@ -668,7 +672,7 @@ $("memberAvatarFile").onchange=async e=>{
   const url=data.publicUrl;
   const {error:saveError}=await db.from("member_private_profiles").upsert({user_id:user.id,avatar_url:url,updated_at:new Date().toISOString()},{onConflict:"user_id"});
   if(saveError)throw saveError;
-  if($("memberProfileVisible").checked){
+  if($("memberProfileVisible").checked&&profile?.membership_status==="approved"){
    const {error:publicAvatarError}=await db.from("member_public_profiles").upsert({user_id:user.id,is_visible:true,avatar_url:url,updated_at:new Date().toISOString()},{onConflict:"user_id"});
    if(publicAvatarError)throw publicAvatarError;
   }
