@@ -942,13 +942,88 @@ const siteFieldDefs=[
  ["news_intro","Мэдээний хэсгийн тайлбар","textarea"],["video_intro","Видео хэсгийн тайлбар","textarea"],["partners_intro","Хамтрагчдын тайлбар","textarea"],["footer_slogan","Footer уриа","text"],["footer_menu_title","Footer цэсний гарчиг","text"],["footer_about","Footer хөтөлбөрийн холбоос","text"],["footer_activities","Footer үйл ажиллагааны холбоос","text"],["footer_news","Footer мэдээний холбоос","text"],["footer_learning","Footer сургалтын холбоос","text"],["footer_members","Footer гишүүдийн холбоос","text"],["copyright","Зохиогчийн эрхийн мөр","text"]
 ];
 let siteSettingsId=null,siteSettings={};
+const siteFieldGroups=[
+ {id:"brand",title:"Нэр ба цэс",icon:"🏷️",keys:["top_tagline","brand_title","brand_subtitle","nav_home","nav_about","nav_activities","nav_news","nav_learning","nav_contact","nav_members"]},
+ {id:"hero",title:"Нүүр хуудас",icon:"🏠",keys:["hero_eyebrow","hero_title","hero_body","hero_primary","hero_secondary","stat_1_title","stat_1_body","stat_2_title","stat_2_body","stat_3_title","stat_3_body"]},
+ {id:"about",title:"Хөтөлбөр",icon:"🎯",keys:["about_eyebrow","about_title","about_intro","about_detail","quote","pillars_title","pillars_intro","pillar1_title","pillar1_body","pillar2_title","pillar2_body","pillar3_title","pillar3_body","pillar4_title","pillar4_body"]},
+ {id:"activities",title:"Үйл ажиллагаа",icon:"🤝",keys:["activities_title","activities_intro","activity1_title","activity1_body","activity2_title","activity2_body","activity3_title","activity3_body"]},
+ {id:"news",title:"Мэдээ, видео",icon:"📰",keys:["news_title","news_intro","video_title","video_intro"]},
+ {id:"contact",title:"Холбоо барих",icon:"✉️",keys:["cta_eyebrow","cta_title","cta_body","contact_email","contact_phone","partners_title","partners_intro"]},
+ {id:"footer",title:"Хуудасны доод хэсэг",icon:"⬇️",keys:["footer_contact","footer_slogan","footer_menu_title","footer_about","footer_activities","footer_news","footer_learning","footer_members","copyright","top_right_label"]}
+];
 function renderSiteFields(values){
  const wrap=$("siteFields");wrap.innerHTML="";
- for(const [key,label,type] of siteFieldDefs){
-  const box=document.createElement("div");const lab=document.createElement("label");lab.textContent=label;
-  const input=document.createElement(type==="textarea"?"textarea":"input");if(type!=="textarea")input.type="text";input.id="site_"+key;input.value=values[key]||"";input.maxLength=5000;
-  box.append(lab,input);wrap.append(box);
+ const shell=document.createElement("div");shell.className="site-editor-ui";
+ const intro=document.createElement("div");intro.className="site-editor-intro";
+ intro.innerHTML='<div><h3>Юуг өөрчлөх вэ?</h3><p>Засах хэсгээ сонгоод, өөрчлөх бичвэр дээрээ дарна уу. Нэг нэгээр нь хадгалж болно.</p></div><input id="siteFieldSearch" type="search" placeholder="Бичвэр хайх…">';
+ shell.append(intro);
+ const tabs=document.createElement("div");tabs.className="site-editor-tabs";tabs.setAttribute("role","tablist");
+ const panels=document.createElement("div");panels.className="site-editor-panels";
+ let activeGroup="brand";
+ function showGroup(id){
+  activeGroup=id;
+  tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.group===id));
+  panels.querySelectorAll(".site-editor-group").forEach(p=>p.classList.toggle("active",p.dataset.group===id));
  }
+ for(const group of siteFieldGroups){
+  const tab=document.createElement("button");tab.type="button";tab.dataset.group=group.id;tab.textContent=group.icon+" "+group.title;
+  tab.addEventListener("click",()=>showGroup(group.id));tabs.append(tab);
+  const panel=document.createElement("div");panel.className="site-editor-group";panel.dataset.group=group.id;
+  const grid=document.createElement("div");grid.className="site-field-cards";
+  for(const key of group.keys){
+   const def=siteFieldDefs.find(x=>x[0]===key);if(!def)continue;
+   const [,label,type]=def;
+   const card=document.createElement("article");card.className="site-field-card";
+   const hidden=document.createElement("input");hidden.type="hidden";hidden.id="site_"+key;hidden.value=values[key]||"";
+   const heading=document.createElement("div");heading.className="site-field-card-head";
+   const title=document.createElement("b");title.textContent=label;
+   const editHint=document.createElement("span");editHint.textContent="Засах →";
+   heading.append(title,editHint);
+   const preview=document.createElement("p");preview.className="site-field-preview";preview.textContent=values[key]||"Одоогоор хоосон";
+   const editor=document.createElement("div");editor.className="site-field-edit hidden";
+   const control=document.createElement(type==="textarea"?"textarea":"input");
+   if(type!=="textarea")control.type="text";
+   control.value=values[key]||"";control.maxLength=5000;control.setAttribute("aria-label",label);
+   const actions=document.createElement("div");actions.className="site-field-actions";
+   const save=document.createElement("button");save.type="button";save.className="btn gold";save.textContent="Хадгалах";
+   const cancel=document.createElement("button");cancel.type="button";cancel.className="btn secondary";cancel.textContent="Болих";
+   actions.append(save,cancel);editor.append(control,actions);
+   heading.addEventListener("click",()=>{editor.classList.remove("hidden");preview.classList.add("hidden");control.focus();});
+   save.addEventListener("click",async()=>{
+    const nextValue=control.value.trim();save.disabled=true;save.textContent="Хадгалж байна…";
+    try{
+     const next={...siteSettings,[key]:nextValue};
+     const {error}=await db.from("posts").update({body:JSON.stringify(next),updated_at:new Date().toISOString()}).eq("id",siteSettingsId);
+     if(error)throw error;
+     siteSettings=next;hidden.value=nextValue;preview.textContent=nextValue||"Одоогоор хоосон";
+     editor.classList.add("hidden");preview.classList.remove("hidden");
+     const status=$("siteEditorStatus");status.textContent="“"+label+"” амжилттай хадгалагдлаа.";status.className="status good";
+    }catch(err){const status=$("siteEditorStatus");status.textContent="Хадгалахад алдаа гарлаа: "+err.message;status.className="status bad";}
+    finally{save.disabled=false;save.textContent="Хадгалах";}
+   });
+   cancel.addEventListener("click",()=>{control.value=hidden.value;editor.classList.add("hidden");preview.classList.remove("hidden");});
+   card.append(hidden,heading,preview,editor);grid.append(card);
+  }
+  panel.append(grid);panels.append(panel);
+ }
+ const search=document.createElement("input");search.type="search";search.id="siteFieldSearch";search.placeholder="Бичвэр хайх…";
+ intro.replaceChild(search,intro.querySelector("input"));
+ search.addEventListener("input",()=>{
+  const q=search.value.trim().toLocaleLowerCase("mn");
+  if(!q){showGroup(activeGroup);return;}
+  tabs.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+  let matched=0;
+  panels.querySelectorAll(".site-editor-group").forEach(p=>{
+   let count=0;p.querySelectorAll(".site-field-card").forEach(card=>{
+    const yes=(card.querySelector("b").textContent+" "+card.querySelector(".site-field-preview").textContent).toLocaleLowerCase("mn").includes(q);
+    card.classList.toggle("hidden",!yes);if(yes)count++;
+   });
+   p.classList.toggle("active",count>0);matched+=count;
+  });
+  if(!matched)panels.dataset.empty="Хайлтад тохирох бичвэр олдсонгүй.";
+  else delete panels.dataset.empty;
+ });
+ shell.append(tabs,panels);wrap.append(shell);showGroup(activeGroup);
 }
 async function loadSiteEditor(){
  const status=$("siteEditorStatus");status.textContent="Мэдээлэл ачаалж байна.";
@@ -1213,4 +1288,39 @@ header nav#nav a.nav-admin:hover{background:#174b7a!important;color:#fff!importa
 }
 </style>
 
+
+<style id="visual-site-editor">
+#siteEditor{padding:24px!important}
+#siteEditor>h3{font-size:22px!important;margin-bottom:6px!important}
+#siteEditor>p{font-size:14px!important;margin-bottom:20px!important}
+.site-editor-intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:8px 0 18px}
+.site-editor-intro h3{margin:0 0 4px;color:#102b4e;font-size:18px}
+.site-editor-intro p{margin:0;color:#64748b;font-size:13px}
+.site-editor-intro input{max-width:280px}
+.site-editor-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px;margin-bottom:16px;border:1px solid #e0e8f0;border-radius:14px;background:#f4f7fb}
+.site-editor-tabs button{border:1px solid #dce5ed;border-radius:10px;padding:10px 13px;background:#fff;color:#29435d;font:600 13px Inter,Arial;cursor:pointer}
+.site-editor-tabs button.active{background:#102b4e;border-color:#102b4e;color:#fff}
+.site-editor-group{display:none}
+.site-editor-group.active{display:block}
+.site-field-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.site-field-card{min-width:0;padding:14px;border:1px solid #dfe7ef;border-radius:13px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.site-field-card:hover{border-color:#9bb4cb;box-shadow:0 5px 18px #102b4e0c}
+.site-field-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer}
+.site-field-card-head b{color:#304a63;font-size:13px;line-height:1.45}
+.site-field-card-head span{flex:none;color:#1763a0;font-size:12px;font-weight:700}
+.site-field-preview{margin:9px 0 0;padding:10px 11px;min-height:42px;border-radius:8px;background:#f5f8fb;color:#263747;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.site-field-edit{margin-top:10px}
+.site-field-edit textarea{min-height:92px}
+.site-field-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.site-field-actions .btn{padding:8px 14px;font-size:12px}
+#siteEditorForm>button[type=submit]{margin-top:18px!important}
+@media(max-width:650px){
+ #siteEditor{padding:15px!important}
+ .site-editor-intro{align-items:stretch;flex-direction:column}
+ .site-editor-intro input{max-width:none}
+ .site-editor-tabs{flex-wrap:nowrap;overflow-x:auto}
+ .site-editor-tabs button{white-space:nowrap;flex:none}
+ .site-field-cards{grid-template-columns:1fr}
+}
+</style>
 </body></html>
