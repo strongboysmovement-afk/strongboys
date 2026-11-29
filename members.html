@@ -554,6 +554,18 @@ header nav#nav a[href="./index.html"]{background:#e5f3f9!important;color:#06395d
 </section>
 <div class="admin-grid">
 <div>
+<section class="admin-form" id="videoContentManager">
+<h3>🎬 Видео контент нэмэх</h3>
+<p class="muted">Энэ хэсэгт зөвхөн видео холбоос оруулна. YouTube, Vimeo эсвэл MP4 видеоны шууд холбоос ашиглана. Бичвэр нийтлэхгүй.</p>
+<form id="videoContentForm">
+<label>Видео холбоос</label>
+<input id="videoContentUrl" type="url" required placeholder="https://www.youtube.com/watch?v=..." autocomplete="url">
+<button class="btn gold" style="margin-top:12px">Видео нэмэх</button>
+<div id="videoContentStatus" class="status" role="status"></div>
+</form>
+<h3 style="margin-top:22px">Нийтэлсэн видеонууд</h3>
+<div id="adminVideoList" class="empty">Видео ачаалж байна…</div>
+</section>
 <form id="postForm" class="admin-form"><h3>Нүүр хуудсанд мэдээ нийтлэх</h3><label>Гарчиг</label><input id="postTitle" required maxlength="160"><label>Товч тайлбар</label><textarea id="postSummary" maxlength="500"></textarea><label>Мэдээний агуулга</label><textarea id="postBody" required></textarea><label>Ангилал</label><select id="postCategory"><option>Мэдээ</option><option>Сургалт</option><option>Үйл ажиллагаа</option><option>Зарлал</option></select><label>Зурагны URL (заавал биш)</label><input id="postImage" type="url" placeholder="https://..."><label>Эсвэл төхөөрөмжөөс үндсэн зураг оруулах</label><input id="postImageFile" type="file" accept="image/png,image/jpeg,image/webp"><label>Нэмэлт файл хавсаргах (PDF, Word, Excel, PowerPoint, зураг, аудио, видео, ZIP)</label><input id="postAttachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip,.rar,.png,.jpg,.jpeg,.webp,.gif,.mp3,.wav,.mp4,.mov,.webm"><p class="muted">Нэг файл 10 MB хүртэл. Нэг мэдээнд 8 хүртэл файл хавсаргаж болно.</p><label>Холбоотой гадаад холбоос (заавал биш)</label><input id="postRelatedUrl" type="url" placeholder="https://..."><label>Мэдээний эх сурвалж / зохиогч</label><input id="postAuthor" maxlength="120" placeholder="Хүчирхэг хөвгүүд"><button class="btn gold" style="margin-top:12px">Мэдээ нийтлэх</button></form>
 <div class="admin-form"><h3>Нийтэлсэн мэдээ засах, устгах</h3><div id="adminPostList" class="empty">Мэдээ ачаалж байна.</div></div>
 <form id="announcementForm" class="admin-form"><h3>Гишүүдэд зарлал хүргэх</h3><label>Гарчиг</label><input id="announcementTitle" required maxlength="160"><label>Мэдээлэл</label><textarea id="announcementBody" required></textarea><button class="btn gold" style="margin-top:12px">Зарлал нийтлэх</button></form>
@@ -1099,6 +1111,48 @@ async function loadAdminPosts(){
 }
 
 async function adminInsert(table,values,form,after){const {error}=await db.from(table).insert(values);if(error){alert("Нийтлэхэд алдаа гарлаа: "+error.message);return}alert("Амжилттай нийтлэгдлээ.");form.reset();if(after)await after()}
+
+function videoEmbedUrl(raw){
+ try{
+  const u=new URL(raw);if(u.protocol!=="https:")return null;
+  if(u.hostname==="youtu.be")return "https://www.youtube-nocookie.com/embed/"+u.pathname.slice(1).split("/")[0];
+  if(u.hostname.endsWith("youtube.com")){
+   const id=u.searchParams.get("v")||u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1];
+   return id?"https://www.youtube-nocookie.com/embed/"+id:null;
+  }
+  if(u.hostname==="vimeo.com"||u.hostname==="www.vimeo.com"){
+   const id=u.pathname.split("/").filter(Boolean)[0];return /^\d+$/.test(id)?"https://player.vimeo.com/video/"+id:null;
+  }
+  if(/\.mp4$/i.test(u.pathname))return u.href;
+  return null;
+ }catch{return null}
+}
+async function loadAdminVideos(){
+ const el=$("adminVideoList");if(!el)return;
+ const {data,error}=await db.from("posts").select("id,title,body,created_at").eq("category","Видео").eq("status","published").order("published_at",{ascending:false});
+ if(error){el.textContent="Видео ачаалж чадсангүй: "+error.message;return}
+ el.innerHTML="";
+ for(const v of data||[]){
+  const row=document.createElement("div");row.className="item";
+  const link=document.createElement("a");link.href=v.body||"#";link.target="_blank";link.rel="noopener noreferrer";link.textContent=v.body||"Видео холбоос";
+  const del=document.createElement("button");del.type="button";del.className="btn secondary";del.textContent="Устгах";
+  del.onclick=async()=>{if(!confirm("Энэ видеог устгах уу?"))return;const {error}=await db.from("posts").delete().eq("id",v.id);if(error)alert(error.message);else await loadAdminVideos()};
+  row.append(link,del);el.append(row);
+ }
+ if(!data?.length)el.textContent="Одоогоор видео нэмээгүй байна.";
+}
+$("videoContentForm").onsubmit=async e=>{
+ e.preventDefault();const form=e.target,btn=form.querySelector("button"),url=$("videoContentUrl").value.trim(),status=$("videoContentStatus");
+ if(!videoEmbedUrl(url)){status.textContent="YouTube, Vimeo эсвэл .mp4 видеоны хүчинтэй HTTPS холбоос оруулна уу.";status.className="status bad";return}
+ btn.disabled=true;status.textContent="Видео нэмж байна…";
+ try{
+  const {error}=await db.from("posts").insert({title:"Видео контент",summary:"",body:url,category:"Видео",status:"published",published_at:new Date().toISOString(),author_id:user.id});
+  if(error)throw error;
+  form.reset();status.textContent="Видео амжилттай нэмэгдлээ.";status.className="status good";await loadAdminVideos();
+ }catch(err){status.textContent="Видео нэмэхэд алдаа гарлаа: "+err.message;status.className="status bad"}
+ finally{btn.disabled=false}
+};
+
 $("postForm").onsubmit=async e=>{e.preventDefault();const submit=e.target.querySelector("button");submit.disabled=true;try{let image=$("postImage").value.trim()||null;const file=$("postImageFile").files[0];if(file)image=await uploadSiteImage(file,"posts");const files=Array.from($("postAttachments").files);if(files.length>8)throw new Error("Нэг мэдээнд 8 хүртэл файл хавсаргана уу.");const attachments=[];for(const f of files)attachments.push(await uploadNewsFile(f));const body=NEWS_BODY_MARKER+JSON.stringify({content:$("postBody").value.trim(),attachments,relatedUrl:$("postRelatedUrl").value.trim(),author:$("postAuthor").value.trim()});await adminInsert("posts",{title:$("postTitle").value.trim(),summary:$("postSummary").value.trim(),body,category:$("postCategory").value,cover_image_url:image,status:"published",published_at:new Date().toISOString(),author_id:user.id},e.target,loadAdminPosts)}catch(err){alert("Мэдээ нийтлэхэд алдаа гарлаа: "+err.message)}finally{submit.disabled=false}};
 $("announcementForm").onsubmit=async e=>{e.preventDefault();await adminInsert("announcements",{title:$("announcementTitle").value.trim(),body:$("announcementBody").value.trim(),created_by:user.id},e.target,loadAnnouncements)};
 $("pollForm").onsubmit=async e=>{e.preventDefault();const options=$("pollOptions").value.split("\n").map(x=>x.trim()).filter(Boolean);if(options.length<2){alert("Хамгийн багадаа хоёр сонголт оруулна уу.");return}const {data,error}=await db.from("polls").insert({title:$("pollTitle").value.trim(),description:$("pollDescription").value.trim(),is_published:false,created_by:user.id}).select("id").single();if(error){alert(error.message);return}const inserted=await db.from("poll_options").insert(options.map(option_text=>({poll_id:data.id,option_text})));if(inserted.error){alert(inserted.error.message);return}const published=await db.from("polls").update({is_published:true}).eq("id",data.id);if(published.error){alert(published.error.message);return}alert("Санал асуулга нийтлэгдлээ.");e.target.reset();await loadPolls()};
@@ -1349,4 +1403,5 @@ header nav#nav a.nav-admin:hover{background:#174b7a!important;color:#fff!importa
  .site-field-cards{grid-template-columns:1fr!important}
 }
 </style>
+<style id="video-manager-style">#videoContentManager{grid-column:1/-1!important}#videoContentManager #videoContentForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}#videoContentManager #videoContentForm label{grid-column:1/-1}#videoContentManager #videoContentForm input{width:100%;min-width:0}#adminVideoList .item{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}#adminVideoList a{overflow-wrap:anywhere;color:var(--blue)}@media(max-width:560px){#videoContentManager #videoContentForm{grid-template-columns:1fr}#videoContentManager #videoContentForm label{grid-column:auto}}</style>
 </body></html>
