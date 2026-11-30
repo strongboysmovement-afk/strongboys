@@ -182,8 +182,130 @@ input,textarea,select{border:1px solid #d4e0e9;border-radius:11px;padding:12px 1
 @media(max-width:800px){header{border-radius:22px}.head{align-items:flex-start;flex-direction:column;padding:12px 15px}.nav{width:100%;overflow:auto;flex-wrap:nowrap}.grid{grid-template-columns:1fr}.panel{position:static}}
 @media(max-width:560px){header{width:calc(100% - 16px);margin-top:7px}.brand img{width:46px;height:40px}.hero{padding:25px 20px;border-radius:18px}.panel,.box{padding:17px;border-radius:16px}main{padding-top:22px!important}}
 </style>
-</head><body>
-<header><div class="wrap head"><a class="brand" href="./index.html"><img src="./assets/logo.svg" alt="Хүчирхэг хөвгүүд"><span>ХҮЧИРХЭГ ХӨВГҮҮД<small>СУРГУУЛЬ, КЛУБИЙН ЦАХИМ ОРЧИН</small></span></a><nav class="nav"><a href="./index.html">Нүүр хуудас</a><a href="./members.html">Гишүүдийн булан</a><a href="#workspace">Ажлын хэсэг</a></nav></div></header>
+
+<style id="mobile-app-redesign-2026">
+/* School and club portal: compact header, clear forms, comfortable mobile spacing. */
+@media(max-width:800px){
+ html{scroll-padding-top:112px}
+ body{font-size:14px!important;background:#f4f6f9!important}
+ header{position:sticky!important;top:0!important;z-index:1000!important;padding:7px 0!important;background:rgba(244,246,249,.96)!important;backdrop-filter:blur(14px)!important;border-bottom:1px solid #e6edf3!important}
+ header .head{width:calc(100% - 24px)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important}
+ .brand{display:flex!important;align-items:center!important;gap:9px!important;font-size:12px!important;line-height:1.25!important}
+ .brand img{width:38px!important;height:38px!important;flex:none!important}
+ .brand small{font-size:8px!important;letter-spacing:.04em!important}
+ .nav{width:100%!important;max-width:100%!important;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 0 5px!important;scrollbar-width:none!important}
+ .nav::-webkit-scrollbar{display:none!important}
+ .nav a{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;padding:8px 11px!important;border:1px solid #e0e7ee!important;border-radius:999px!important;background:#fff!important;color:#334b62!important;font-size:11px!important;white-space:nowrap!important}
+ main.wrap{width:calc(100% - 24px)!important;padding:16px 0 38px!important}
+ .hero{padding:20px!important;margin:0 0 12px!important;border-radius:15px!important;background:linear-gradient(145deg,#102b4e,#174b7a)!important}
+ .hero h1{font-size:25px!important;line-height:1.2!important;margin:8px 0!important}
+ .hero p{font-size:13px!important;line-height:1.55!important;margin:0!important}
+ .grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .panel,.box{min-width:0!important;padding:16px!important;margin:0 0 11px!important;border:1px solid #e5ebf1!important;border-radius:15px!important;background:#fff!important;box-shadow:0 3px 14px rgba(20,40,60,.035)!important}
+ .panel h2,.box h2{font-size:17px!important;line-height:1.3!important}
+ .sectiontitle{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:8px!important}
+ .sectiontitle h2{min-width:0!important;font-size:17px!important}
+ form{min-width:0!important}
+ label{font-size:13px!important;margin:10px 0 5px!important}
+ input,select,textarea{width:100%!important;max-width:100%!important;min-height:46px!important;padding:11px 12px!important;font-size:16px!important;border-radius:10px!important}
+ textarea{min-height:110px!important}
+ button,.btn{min-height:44px!important;border-radius:10px!important}
+ .actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ .actions>*{width:100%!important;max-width:none!important}
+ .orgcard,.submission{min-width:0!important;padding:14px 0!important;overflow-wrap:anywhere!important}
+ .filelink,.status{overflow-wrap:anywhere!important}
+ .table-wrap,.table-responsive{max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
+ table{min-width:540px!important}
+}
+</style>
+<style id="mobile-clean-layout">
+header #memberMenuToggle,header #schoolMenuToggle{display:none}
+/* Mobile-first layout: one clear header row, a real menu, and readable content cards. */
+@media (max-width:760px){
+  html{scroll-padding-top:84px}
+  body{overflow-x:hidden;-webkit-text-size-adjust:100%}
+  header{position:sticky!important;top:0!important;z-index:1000!important}
+  header .head{
+    width:calc(100% - 24px)!important;
+    min-height:64px!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 44px auto!important;
+    grid-template-areas:"brand menu language" "nav nav nav"!important;
+    align-items:center!important;
+    gap:8px!important;
+    padding:9px 0!important;
+  }
+  header .brand{grid-area:brand!important;min-width:0!important;width:auto!important;display:flex!important;align-items:center!important;gap:9px!important}
+  header .brand img,header .brand .mark{width:40px!important;height:40px!important;flex:none!important;object-fit:contain!important}
+  header .brand b,header .brand span{min-width:0!important;overflow-wrap:anywhere!important}
+  header .brand small{font-size:8px!important;line-height:1.25!important;letter-spacing:.04em!important}
+  header .menu,header #memberMenuToggle,header #schoolMenuToggle{
+    grid-area:menu!important;display:grid!important;place-items:center!important;
+    width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;
+    padding:0!important;border:1px solid #d9e2eb!important;border-radius:12px!important;
+    background:#f2f5f8!important;color:#173b60!important;font-size:21px!important;
+  }
+  header nav,header nav#nav,header nav#memberNav,header nav#schoolNav{
+    grid-area:nav!important;display:none!important;width:100%!important;max-width:none!important;
+    max-height:min(58vh,440px)!important;overflow:auto!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;padding:9px!important;margin:2px 0 0!important;
+    border:1px solid #e3eaf0!important;border-radius:15px!important;
+    background:#fff!important;box-shadow:0 12px 28px rgba(16,43,78,.12)!important;
+  }
+  header nav.open,header nav.mobile-open{display:grid!important}
+  header nav a{
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    min-width:0!important;min-height:44px!important;padding:10px 11px!important;
+    border:1px solid #e8edf2!important;border-radius:10px!important;
+    background:#f7f9fb!important;color:#24415d!important;
+    font-size:12px!important;line-height:1.3!important;white-space:normal!important;
+    text-align:left!important;overflow-wrap:anywhere!important;
+  }
+  header nav a.nav-member,header nav a.nav-admin{grid-column:1/-1!important;justify-content:center!important;background:#f2e6c9!important;color:#173b60!important}
+  main{min-width:0!important}
+  main.wrap,.wrap{width:calc(100% - 28px)!important}
+  .panel,.box,.card,.activity,.news-card{min-width:0!important}
+  input,select,textarea{font-size:16px!important;max-width:100%!important}
+  button,a{touch-action:manipulation}
+}
+@media(max-width:390px){
+  header .head{grid-template-columns:minmax(0,1fr) 42px auto!important;gap:6px!important}
+  header .brand img,header .brand .mark{width:35px!important;height:35px!important}
+  header .brand b{font-size:11px!important}
+  header .brand small{font-size:7px!important}
+  header .menu,header #memberMenuToggle,header #schoolMenuToggle{width:42px!important;min-width:42px!important;height:42px!important}
+}
+@media(prefers-reduced-motion:reduce){header nav{scroll-behavior:auto!important;transition:none!important}}
+</style><style id="schools-clean-mobile">
+@media(max-width:760px){
+  body{background:#f5f7fa!important;font-size:14px!important}
+  header{padding:0!important;background:#fff!important;color:#173b60!important;border-bottom:1px solid #e4eaf0!important;box-shadow:0 3px 14px rgba(16,43,78,.06)!important}
+  header .head{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  main.wrap{padding:18px 0 42px!important}
+  .hero{padding:21px!important;border-radius:15px!important;margin-bottom:14px!important}
+  .hero h1{font-size:26px!important;line-height:1.2!important;margin:8px 0!important}
+  .hero p{font-size:13px!important;line-height:1.6!important}
+  .grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .panel,.box{position:static!important;padding:16px!important;margin:0 0 12px!important;border:1px solid #e5eaf0!important;border-radius:15px!important;background:#fff!important;box-shadow:0 3px 14px rgba(16,43,78,.04)!important}
+  .panel h2,.box h2{font-size:17px!important;line-height:1.35!important}
+  .sectiontitle{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+  .sectiontitle h2{font-size:16px!important;min-width:0!important}
+  label{font-size:12px!important;margin:12px 0 6px!important}
+  input,select,textarea{width:100%!important;min-height:46px!important;padding:11px 12px!important;border:1px solid #d6e0e9!important;border-radius:10px!important}
+  textarea{min-height:112px!important}
+  .btn{min-height:46px!important;border-radius:10px!important;padding:11px 14px!important}
+  .row,.actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  .row>*{min-width:0!important;width:100%!important}
+  .actions select,.actions button{width:100%!important;max-width:none!important}
+  .orgcard,.submission{padding:14px 0!important;overflow-wrap:anywhere!important}
+  .submission h3,.orgcard h3{font-size:15px!important;line-height:1.4!important}
+  .submission p{font-size:13px!important;line-height:1.6!important}
+  .status{font-size:12px!important;line-height:1.55!important;overflow-wrap:anywhere!important}
+  .foot{line-height:1.6!important}
+}
+</style></head><body>
+<header><div class="wrap head"><a class="brand" href="./index.html"><img src="./assets/logo.svg" alt="Хүчирхэг хөвгүүд"><span>ХҮЧИРХЭГ ХӨВГҮҮД<small>СУРГУУЛЬ, КЛУБИЙН ЦАХИМ ОРЧИН</small></span></a><button type="button" id="schoolMenuToggle" aria-label="Цэс нээх" aria-expanded="false">☰</button><nav class="nav" id="schoolNav"><a href="./index.html">Нүүр хуудас</a><a href="./members.html">Гишүүдийн булан</a><a href="#workspace">Ажлын хэсэг</a></nav></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">СУРГУУЛЬ · КЛУБ · ХАМТЫН АЖИЛЛАГАА</div><h1>Сургууль, клубийн булан</h1><p>Сургууль болон клубүүдийн үйл ажиллагааг нэг дороос зохион байгуулж, санал хүсэлт, тайлангаа илгээж, харьяа нэгжийн мэдээллээ удирдана.</p></section>
 <div class="grid"><aside class="panel"><h2>Нэвтрэх</h2><form id="loginForm"><label>И-мэйл</label><input id="email" type="email" required autocomplete="username"><label>Нууц үг</label><input id="password" type="password" required autocomplete="current-password"><button class="btn gold" id="loginBtn" style="width:100%;margin-top:14px">Нэвтрэх</button></form><button class="btn secondary hidden" id="logout" style="width:100%;margin-top:10px">Гарах</button><div id="authStatus" class="status">Энэ буланд нэвтрэхийн тулд Гишүүдийн буланд бүртгүүлж, гишүүнчлэлээ баталгаажуулсан байна.</div><div id="profileInfo" class="muted" style="margin-top:10px"></div></aside>
 <div id="workspace" class="hidden">
@@ -210,4 +332,8 @@ $("submissionForm").onsubmit=async e=>{e.preventDefault();const orgId=$("orgSele
 async function loadAdminData(){const [a,b]=await Promise.all([db.from("organizations").select("id,name,org_type,parent_school_id,manager_user_id,leader_user_id").order("name"),db.from("profiles").select("id,full_name,member_code").eq("membership_status","approved").order("full_name")]);if(a.error||b.error){setStatus("adminStatus",(a.error||b.error).message,true);return}orgs=a.data||[];people=b.data||[];function fill(id,chosen){const s=$(id);s.innerHTML='<option value="">Эрх олгохгүй</option>';for(const p of people){const op=document.createElement("option");op.value=p.id;op.textContent=(p.full_name||"Нэргүй")+" · "+(p.member_code||"");op.selected=p.id===chosen;s.append(op)}}fill("managerSelect");fill("leaderSelect");$("parentSchool").innerHTML="";for(const o of orgs.filter(x=>x.org_type==="school")){const op=document.createElement("option");op.value=o.id;op.textContent=o.name;$("parentSchool").append(op)}const all=$("allOrganizations");all.innerHTML="";for(const o of orgs){const row=document.createElement("div");row.className="orgcard";const h=document.createElement("h3");h.textContent=(o.org_type==="school"?"Сургууль · ":"Клуб · ")+o.name;const s=document.createElement("select");fillSelect(s,o.org_type==="school"?o.manager_user_id:o.leader_user_id);const btn=document.createElement("button");btn.className="btn secondary";btn.textContent=o.org_type==="school"?"Менежерийн эрх хадгалах":"Тэргүүний эрх хадгалах";btn.onclick=async()=>{btn.disabled=true;const patch=o.org_type==="school"?{manager_user_id:s.value||null}:{leader_user_id:s.value||null};const {error}=await db.from("organizations").update(patch).eq("id",o.id);btn.disabled=false;if(error)alert(error.message);else{await loadAdminData();await loadOrganizations()}};const del=document.createElement("button");del.type="button";del.className="btn secondary";del.textContent="Байгууллага устгах";del.style.color="#b42318";del.onclick=async()=>{if(!confirm("\u201c"+o.name+"\u201d байгууллагыг устгах уу? Энэ үйлдлийг буцаах боломжгүй."))return;del.disabled=true;try{if(o.org_type==="school"){const {data:clubs,error:clubErr}=await db.from("organizations").select("id").eq("parent_school_id",o.id).limit(1);if(clubErr)throw clubErr;if(clubs?.length)throw new Error("Энэ сургуульд харьяалагдсан клуб байна. Эхлээд клубүүдийг устгана уу.")}const {data:subs,error:subErr}=await db.from("organization_submissions").select("id").eq("organization_id",o.id).limit(1);if(subErr)throw subErr;if(subs?.length)throw new Error("Энэ байгууллагад тайлан/санал хүсэлт бүртгэгдсэн байна. Мэдээллийг алдахгүйн тулд одоогоор устгах боломжгүй.");const {error}=await db.from("organizations").delete().eq("id",o.id);if(error)throw error;setStatus("adminStatus","Байгууллага устгагдлаа.");await loadAdminData();await loadOrganizations()}catch(err){setStatus("adminStatus","Устгаж чадсангүй: "+err.message,true)}finally{del.disabled=false}};row.append(h,s,btn,del);all.append(row)}function fillSelect(s,chosen){s.innerHTML='<option value="">Эрх олгохгүй</option>';for(const p of people){const op=document.createElement("option");op.value=p.id;op.textContent=(p.full_name||"Нэргүй")+" · "+(p.member_code||"");op.selected=p.id===chosen;s.append(op)}}}
 $("createOrgForm").onsubmit=async e=>{e.preventDefault();const type=$("newType").value;if(type==="club"&&!$("parentSchool").value){setStatus("adminStatus","Эхлээд сургууль үүсгэнэ үү.",true);return}const row={name:$("newName").value.trim(),org_type:type,parent_school_id:type==="club"?$("parentSchool").value:null,manager_user_id:type==="school"?($("managerSelect").value||null):null,leader_user_id:type==="club"?($("leaderSelect").value||null):null};const {error}=await db.from("organizations").insert(row);if(error){setStatus("adminStatus",error.message,true);return}e.target.reset();$("newType").dispatchEvent(new Event("change"));setStatus("adminStatus","Байгууллага үүслээ.");await loadAdminData();await loadOrganizations()};
 db.auth.getSession().then(({data})=>{if(data.session)init()});
-</script></body></html>
+</script><script id="school-mobile-menu">
+(()=>{const b=document.getElementById("schoolMenuToggle"),n=document.getElementById("schoolNav");if(!b||!n)return;const close=()=>{n.classList.remove("mobile-open");b.setAttribute("aria-expanded","false");b.textContent="☰"};b.addEventListener("click",()=>{const open=!n.classList.contains("mobile-open");n.classList.toggle("mobile-open",open);b.setAttribute("aria-expanded",String(open));b.textContent=open?"×":"☰"});n.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));window.addEventListener("resize",()=>{if(window.innerWidth>760)close()})})();
+</script>
+
+</body></html>
