@@ -290,6 +290,66 @@ footer{background:#03252c;color:#dce8eb;border-radius:26px 26px 0 0;margin-top:6
 @media(max-width:900px){header{width:calc(100% - 22px);top:6px;margin-bottom:-72px}.head{min-height:64px}.hero{min-height:620px}.hero .wrap{padding:165px 0 125px}nav{background:#fff;color:var(--navy);box-shadow:0 15px 30px #092c3e20;border-radius:18px;padding:12px}nav a{color:var(--navy)}.stats .wrap{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.wrap{width:calc(100% - 30px)}header{width:calc(100% - 18px);margin-top:6px}.head{padding:0 8px}.mark{width:48px;height:42px}.brand b{font-size:12px}.brand small{font-size:8px}.hero{min-height:600px;border-radius:0 0 18px 18px}.hero .wrap{padding:145px 0 105px}.hero h1{font-size:42px}.hero p{font-size:16px}.stats{margin-top:-40px}.stat{padding:17px 10px}.stat b{font-size:22px}section:not(.hero){padding-top:52px}footer{border-radius:18px 18px 0 0}}
 </style>
+
+<style id="mobile-app-redesign-2026">
+/* Mobile-first refinement: clear hierarchy, compact navigation, less visual noise. */
+@media(max-width:760px){
+ html{scroll-padding-top:78px}
+ body{font-size:15px;line-height:1.6;background:#f5f7fa}
+ header{position:sticky!important;top:0!important;padding:0 0 6px!important;background:transparent!important;z-index:1000!important}
+ header .head{width:calc(100% - 20px)!important;min-height:62px!important;margin:6px auto 0!important;padding:8px 12px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:16px!important;background:rgba(13,39,68,.97)!important;box-shadow:0 8px 24px rgba(10,30,52,.14)!important}
+ .brand{gap:8px!important;min-width:0!important}
+ .brand .mark{width:38px!important;height:38px!important;object-fit:contain!important}
+ .brand b{font-size:12px!important;line-height:1.2!important}
+ .brand small{font-size:7px!important;letter-spacing:.04em!important;line-height:1.3!important}
+ #menu{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border:1px solid #ffffff35!important;border-radius:12px!important;background:#ffffff12!important;color:#fff!important;font-size:20px!important}
+ nav#nav{display:none!important;position:absolute!important;top:72px!important;left:10px!important;right:10px!important;max-height:calc(100dvh - 90px)!important;overflow-y:auto!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;padding:10px!important;border:1px solid #ffffff20!important;border-radius:16px!important;background:#102b4e!important;box-shadow:0 18px 38px rgba(4,20,36,.28)!important}
+ nav#nav.open{display:flex!important}
+ nav#nav a{display:flex!important;align-items:center!important;min-height:44px!important;padding:10px 12px!important;border:0!important;border-radius:10px!important;font-size:14px!important;color:#edf4fa!important}
+ nav#nav a.nav-member{justify-content:center!important;margin-top:4px!important;background:#f3a044!important;color:#102b4e!important}
+ .hero{min-height:0!important;border-radius:0 0 20px 20px!important;background:linear-gradient(145deg,#102b4e,#174b7a)!important}
+ .hero .hero-scene{opacity:.16!important}
+ .hero .wrap{width:calc(100% - 32px)!important;padding:48px 0 46px!important}
+ .hero .eyebrow{font-size:10px!important;letter-spacing:.12em!important}
+ .hero h1{max-width:100%!important;margin:14px 0!important;font-size:clamp(31px,8.5vw,39px)!important;line-height:1.12!important;letter-spacing:-.035em!important}
+ .hero p{max-width:100%!important;margin:0 0 20px!important;font-size:15px!important;line-height:1.65!important}
+ .actions{display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
+ .actions .btn{width:100%!important;min-height:48px!important}
+ .stats{margin:0!important;background:#fff!important}
+ .stats .wrap{width:calc(100% - 28px)!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:14px 0!important}
+ .stat,.stat:first-child{min-width:0!important;padding:10px 8px!important;border:1px solid #e7edf3!important;border-radius:12px!important;background:#f8fafc!important;text-align:center!important}
+ .stat b{font-size:11px!important;line-height:1.35!important}
+ .stat span{display:block;margin-top:3px!important;font-size:10px!important;line-height:1.35!important}
+ main section{padding:42px 0!important}
+ main section>.wrap{width:calc(100% - 30px)!important}
+ .section-head{margin-bottom:20px!important}
+ .section-head h2{margin:7px 0 9px!important;font-size:27px!important;line-height:1.2!important}
+ .section-head p,.about-copy p{font-size:14px!important;line-height:1.65!important}
+ .about-grid,.activities,.news-grid{grid-template-columns:1fr!important;gap:12px!important}
+ .cards{grid-template-columns:1fr!important;gap:10px!important}
+ .card,.activity,.news-card{min-height:0!important;padding:18px!important;border-radius:14px!important;box-shadow:0 3px 14px rgba(16,43,78,.045)!important}
+ .news-card{padding:0!important}
+ .news-card img{height:170px!important}
+ .news-body{padding:16px!important}
+ .quote{padding:18px!important;border-radius:14px!important;font-size:15px!important}
+ .cta .wrap{display:block!important;padding-top:0!important}
+ .cta h2{font-size:26px!important}
+ .cta p{font-size:14px!important}
+ .cta .btn{width:100%!important;margin-top:16px!important}
+ footer{padding:30px 0 18px!important}
+ .foot{grid-template-columns:1fr!important;gap:16px!important}
+ #sbAiLauncher{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;padding:9px 12px!important;font-size:12px!important}
+ #sbAiLauncher .sb-ai-orb{width:30px!important;height:30px!important}
+ #sbAiPanel{right:8px!important;bottom:calc(68px + env(safe-area-inset-bottom))!important;width:calc(100vw - 16px)!important;height:min(70dvh,560px)!important;border-radius:18px!important}
+}
+@media(max-width:380px){
+ .stats .wrap{gap:5px!important}
+ .stat,.stat:first-child{padding:8px 4px!important}
+ .stat b{font-size:10px!important}
+ .brand small{max-width:180px!important}
+}
+@media(prefers-reduced-motion:reduce){.hero,.card,.news-card,.activity{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span data-site-key="top_tagline">ХҮҮХЭД, ЗАЛУУЧУУДЫН ХӨГЖИЛ · ЭРҮҮЛ ХАРИЛЦАА · ТЭГШ БОЛОМЖ</span><span data-site-key="top_right_label">ХҮЧИРХЭГ ХӨВГҮҮД ХӨТӨЛБӨР</span></div></div>
