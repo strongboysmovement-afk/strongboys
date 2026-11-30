@@ -1636,4 +1636,22 @@ header nav#nav a.nav-admin:hover{background:#174b7a!important;color:#fff!importa
 @media(max-width:560px){.member-profile-dialog{padding:20px 16px}.public-profile-grid{grid-template-columns:1fr}.public-profile-head h2{font-size:19px}}
 </style>
 
+
+<script id="member-mobile-menu-fix">
+(function(){
+ const button=document.getElementById("memberMenuToggle");
+ const nav=document.getElementById("memberNav");
+ if(!button||!nav)return;
+ button.addEventListener("click",()=>{
+  const open=nav.classList.toggle("open");
+  button.setAttribute("aria-expanded",String(open));
+  button.textContent=open?"×":"☰";
+ });
+ nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+  nav.classList.remove("open");
+  button.setAttribute("aria-expanded","false");
+  button.textContent="☰";
+ }));
+})();
+</script>
 </body></html>
