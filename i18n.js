@@ -40,9 +40,9 @@
 
   let currentLanguage = "mn";
   const originals = new Map();
-  const translatedLanguage = new WeakMap();
+  let translatedLanguage = new WeakMap();
   const attributeOriginals = new Map();
-  const attributeTranslated = new WeakMap();
+  let attributeTranslated = new WeakMap();
   let observer = null;
   let translating = false;
   let consentResolver = null;
@@ -329,8 +329,10 @@
       button.textContent = words().translate;
     });
     updateConsentText();
-    if (observer) observer.disconnect();
+    if (observer) { observer.disconnect(); observer = null; }
     restoreOriginals();
+    translatedLanguage = new WeakMap();
+    attributeTranslated = new WeakMap();
     if (code !== "mn") await translatePage(document.body);
     startObserver();
   }
