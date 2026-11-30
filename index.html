@@ -376,9 +376,6 @@ footer{background:#03252c;color:#dce8eb;border-radius:26px 26px 0 0;margin-top:6
     padding:0!important;border:1px solid #d9e2eb!important;border-radius:12px!important;
     background:#f2f5f8!important;color:#173b60!important;font-size:21px!important;
   }
-  header .sb-language-wrap{grid-area:language!important;margin:0!important;gap:0!important}
-  header .sb-language-wrap label{display:none!important}
-  header .sb-language-select{max-width:112px!important;width:112px!important;min-height:40px!important;padding:7px 8px!important;border-radius:10px!important;font-size:11px!important}
   header nav,header nav#nav,header nav#memberNav,header nav#schoolNav{
     grid-area:nav!important;display:none!important;width:100%!important;max-width:none!important;
     max-height:min(58vh,440px)!important;overflow:auto!important;
@@ -408,7 +405,6 @@ footer{background:#03252c;color:#dce8eb;border-radius:26px 26px 0 0;margin-top:6
   header .brand img,header .brand .mark{width:35px!important;height:35px!important}
   header .brand b{font-size:11px!important}
   header .brand small{font-size:7px!important}
-  header .sb-language-select{width:100px!important;max-width:100px!important;font-size:10px!important}
   header .menu,header #memberMenuToggle,header #schoolMenuToggle{width:42px!important;min-width:42px!important;height:42px!important}
 }
 @media(prefers-reduced-motion:reduce){header nav{scroll-behavior:auto!important;transition:none!important}}
@@ -669,75 +665,4 @@ body{background:#f3f7fb!important}
 
 <style id="video-content-layout">.video-content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}.video-content-card{overflow:hidden;border:1px solid #dce6ef;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(16,43,78,.08)}.video-content-card iframe,.video-content-card video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#081b30}.video-content-card video{object-fit:contain}@media(max-width:700px){.video-content-grid{grid-template-columns:1fr;gap:16px}}</style>
 
-<!-- ХҮЧИРХЭГ AI зөвлөх -->
-<style id="strongboys-ai-style">
-#sbAiLauncher{position:fixed;right:24px;bottom:24px;z-index:10000;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 18px;background:linear-gradient(135deg,#174b7a,#102b4e);color:#fff;font:700 14px Inter,Arial,sans-serif;box-shadow:0 12px 34px rgba(8,31,59,.28);cursor:pointer}
-#sbAiLauncher .sb-ai-orb{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f3a044;color:#102b4e;font-size:19px}
-#sbAiPanel{position:fixed;right:24px;bottom:88px;z-index:10000;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100dvh - 115px));display:none;flex-direction:column;overflow:hidden;border:1px solid #d8e3ed;border-radius:20px;background:#f7f9fc;box-shadow:0 24px 70px rgba(8,31,59,.24);font-family:Inter,Arial,sans-serif}
-#sbAiPanel.open{display:flex}
-.sb-ai-head{display:flex;align-items:center;gap:11px;padding:15px 16px;background:#102b4e;color:#fff}
-.sb-ai-logo{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#f3a044;color:#102b4e;font-size:20px}
-.sb-ai-head strong{display:block;font-size:14px}.sb-ai-head small{display:block;color:#c8d7e5;font-size:11px;margin-top:3px}
-.sb-ai-close{margin-left:auto;width:34px;height:34px;border:0;border-radius:50%;background:#ffffff18;color:#fff;font-size:22px;cursor:pointer}
-#sbAiMessages{flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:11px}
-.sb-ai-msg{max-width:88%;padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.sb-ai-msg.bot{align-self:flex-start;background:#fff;border:1px solid #e2eaf1;color:#243b52;border-bottom-left-radius:5px}
-.sb-ai-msg.user{align-self:flex-end;background:#dceaf6;color:#173f63;border-bottom-right-radius:5px}
-.sb-ai-quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 13px 11px}
-.sb-ai-quick button{border:1px solid #d5e1eb;border-radius:999px;padding:7px 10px;background:#fff;color:#31536f;font-size:11px;cursor:pointer}
-.sb-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #e0e8ef;background:#fff}
-#sbAiInput{flex:1;min-width:0;max-height:100px;resize:none;border:1px solid #cfdae5;border-radius:13px;padding:10px 12px;font:13px/1.4 Inter,Arial,sans-serif;outline:none}
-#sbAiInput:focus{border-color:#6f96b8;box-shadow:0 0 0 3px #174b7a18}
-#sbAiSend{width:42px;flex:none;border:0;border-radius:12px;background:#174b7a;color:#fff;font-size:18px;cursor:pointer}
-#sbAiSend:disabled{opacity:.5;cursor:wait}
-.sb-ai-note{padding:0 14px 10px;background:#fff;color:#8190a0;font-size:10px;line-height:1.4}
-@media(max-width:560px){#sbAiLauncher{right:14px;bottom:14px;padding:10px 14px}#sbAiPanel{right:10px;bottom:74px;width:calc(100vw - 20px);height:min(72dvh,600px);border-radius:17px}}
-@media(prefers-reduced-motion:reduce){#sbAiLauncher,#sbAiPanel{scroll-behavior:auto}}
-</style>
-<button id="sbAiLauncher" type="button" aria-label="Хүчирхэг AI зөвлөхийг нээх" aria-expanded="false">
- <span class="sb-ai-orb">✦</span><span>ХҮЧИРХЭГ AI</span>
-</button>
-<section id="sbAiPanel" aria-label="Хүчирхэг AI зөвлөх" aria-hidden="true">
- <div class="sb-ai-head"><div class="sb-ai-logo">✦</div><div><strong>ХҮЧИРХЭГ AI</strong><small>Хөгжлийн хөтөлбөрийн зөвлөх</small></div><button id="sbAiClose" class="sb-ai-close" type="button" aria-label="Хаах">×</button></div>
- <div id="sbAiMessages" aria-live="polite"><div class="sb-ai-msg bot">Сайн байна уу! Би Хүчирхэг хөвгүүдийн AI зөвлөх байна. Хөтөлбөр, гишүүнчлэл, сургалт болон сайтын хэрэглээний талаар асуугаарай.</div></div>
- <div class="sb-ai-quick"><button type="button" data-ai-prompt="Хүчирхэг хөвгүүд хөтөлбөрийн зорилго юу вэ?">Хөтөлбөрийн тухай</button><button type="button" data-ai-prompt="Хэрхэн гишүүн болох вэ?">Гишүүнчлэл</button><button type="button" data-ai-prompt="Сайтын гишүүдийн буланг хэрхэн ашиглах вэ?">Сайтын тусламж</button></div>
- <form id="sbAiForm" class="sb-ai-form"><textarea id="sbAiInput" rows="1" maxlength="1800" placeholder="Асуултаа бичнэ үү..." aria-label="Асуулт"></textarea><button id="sbAiSend" type="submit" aria-label="Илгээх">➤</button></form>
- <div class="sb-ai-note">AI-ийн хариулт алдаатай байж болно. Нууц үг болон хувийн мэдээллээ бүү бичээрэй.</div>
-</section>
-<script>
-(function(){
- const launch=document.getElementById("sbAiLauncher"),panel=document.getElementById("sbAiPanel"),close=document.getElementById("sbAiClose"),form=document.getElementById("sbAiForm"),input=document.getElementById("sbAiInput"),send=document.getElementById("sbAiSend"),messagesEl=document.getElementById("sbAiMessages");
- if(!launch||!panel||!form)return;
- const endpoint="https://abfqilamcajzdlamrrfs.supabase.co/functions/v1/strongboys-ai";
- const clientSessionId=(()=>{try{let id=sessionStorage.getItem("sb-ai-session");if(!id){id=crypto.randomUUID();sessionStorage.setItem("sb-ai-session",id)}return id}catch(e){return crypto.randomUUID()}})();
- const projectUrl="https://abfqilamcajzdlamrrfs.supabase.co";
- const publishableKey="sb_publishable_aHhBHFnEvuYsnxerEaFywQ_toRHrdZ5";
- let history=[],busy=false,sessionClient=null;
- try{if(typeof db!=="undefined"&&db?.auth)sessionClient=db;else if(window.supabase?.createClient)sessionClient=window.supabase.createClient(projectUrl,publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})}catch(e){console.warn("AI optional auth unavailable",e)}
- function toggle(open){panel.classList.toggle("open",open);panel.setAttribute("aria-hidden",String(!open));launch.setAttribute("aria-expanded",String(open));if(open)setTimeout(()=>input.focus(),80)}
- launch.addEventListener("click",()=>toggle(!panel.classList.contains("open")));close.addEventListener("click",()=>toggle(false));
- function addMessage(text,role){const el=document.createElement("div");el.className="sb-ai-msg "+(role==="user"?"user":"bot");el.textContent=text;messagesEl.appendChild(el);messagesEl.scrollTop=messagesEl.scrollHeight;return el}
- async function ask(question){
-  const q=String(question||"").trim();if(!q||busy)return;
-  busy=true;send.disabled=true;input.disabled=true;addMessage(q,"user");history.push({role:"user",content:q});
-  const pending=addMessage("Бодож байна…","bot");
-  try{
-   let token=null;
-   if(sessionClient){const {data}=await sessionClient.auth.getSession();token=data?.session?.access_token||null}
-   const headers={"Content-Type":"application/json","apikey":publishableKey};if(token)headers.Authorization="Bearer "+token;
-   const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({messages:history.slice(-10),sessionId:clientSessionId})});
-   const data=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(data.error||"Хүсэлтийг боловсруулахад алдаа гарлаа.");
-   pending.textContent=data.answer||"Хариу ирсэнгүй.";
-   history.push({role:"assistant",content:pending.textContent});history=history.slice(-10);
-  }catch(error){pending.textContent=error.message||"Холболтын алдаа гарлаа. Дахин оролдоно уу.";history.pop()}
-  finally{busy=false;send.disabled=false;input.disabled=false;input.focus();messagesEl.scrollTop=messagesEl.scrollHeight}
- }
- form.addEventListener("submit",e=>{e.preventDefault();const q=input.value;input.value="";ask(q)});
- document.querySelectorAll("[data-ai-prompt]").forEach(button=>button.addEventListener("click",()=>{toggle(true);ask(button.dataset.aiPrompt)}));
- input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
-})();
-</script>
-
-<script src="./i18n.js" defer></script>
 </body></html>
