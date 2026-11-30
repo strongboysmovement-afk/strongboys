@@ -10,6 +10,7 @@
 - French (fr)
 - Spanish (es)
 - Arabic (ar; right-to-left layout)
+- Mongolian target translation uses Azure code mn-Cyrl for private messages
 
 ## Architecture
 - i18n.js adds a language selector to the public homepage, member portal, and school/club portal.
