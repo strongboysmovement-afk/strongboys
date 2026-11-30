@@ -350,7 +350,69 @@ footer{background:#03252c;color:#dce8eb;border-radius:26px 26px 0 0;margin-top:6
 }
 @media(prefers-reduced-motion:reduce){.hero,.card,.news-card,.activity{transition:none!important}}
 </style>
-</head>
+<style id="mobile-clean-layout">
+/* Mobile-first layout: one clear header row, a real menu, and readable content cards. */
+@media (max-width:760px){
+  html{scroll-padding-top:84px}
+  body{overflow-x:hidden;-webkit-text-size-adjust:100%}
+  header{position:sticky!important;top:0!important;z-index:1000!important}
+  header .head{
+    width:calc(100% - 24px)!important;
+    min-height:64px!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 44px auto!important;
+    grid-template-areas:"brand menu language" "nav nav nav"!important;
+    align-items:center!important;
+    gap:8px!important;
+    padding:9px 0!important;
+  }
+  header .brand{grid-area:brand!important;min-width:0!important;width:auto!important;display:flex!important;align-items:center!important;gap:9px!important}
+  header .brand img,header .brand .mark{width:40px!important;height:40px!important;flex:none!important;object-fit:contain!important}
+  header .brand b,header .brand span{min-width:0!important;overflow-wrap:anywhere!important}
+  header .brand small{font-size:8px!important;line-height:1.25!important;letter-spacing:.04em!important}
+  header .menu,header #memberMenuToggle,header #schoolMenuToggle{
+    grid-area:menu!important;display:grid!important;place-items:center!important;
+    width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;
+    padding:0!important;border:1px solid #d9e2eb!important;border-radius:12px!important;
+    background:#f2f5f8!important;color:#173b60!important;font-size:21px!important;
+  }
+  header .sb-language-wrap{grid-area:language!important;margin:0!important;gap:0!important}
+  header .sb-language-wrap label{display:none!important}
+  header .sb-language-select{max-width:112px!important;width:112px!important;min-height:40px!important;padding:7px 8px!important;border-radius:10px!important;font-size:11px!important}
+  header nav,header nav#nav,header nav#memberNav,header nav#schoolNav{
+    grid-area:nav!important;display:none!important;width:100%!important;max-width:none!important;
+    max-height:min(58vh,440px)!important;overflow:auto!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;padding:9px!important;margin:2px 0 0!important;
+    border:1px solid #e3eaf0!important;border-radius:15px!important;
+    background:#fff!important;box-shadow:0 12px 28px rgba(16,43,78,.12)!important;
+  }
+  header nav.open,header nav.mobile-open{display:grid!important}
+  header nav a{
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    min-width:0!important;min-height:44px!important;padding:10px 11px!important;
+    border:1px solid #e8edf2!important;border-radius:10px!important;
+    background:#f7f9fb!important;color:#24415d!important;
+    font-size:12px!important;line-height:1.3!important;white-space:normal!important;
+    text-align:left!important;overflow-wrap:anywhere!important;
+  }
+  header nav a.nav-member,header nav a.nav-admin{grid-column:1/-1!important;justify-content:center!important;background:#f2e6c9!important;color:#173b60!important}
+  main{min-width:0!important}
+  main.wrap,.wrap{width:calc(100% - 28px)!important}
+  .panel,.box,.card,.activity,.news-card{min-width:0!important}
+  input,select,textarea{font-size:16px!important;max-width:100%!important}
+  button,a{touch-action:manipulation}
+}
+@media(max-width:390px){
+  header .head{grid-template-columns:minmax(0,1fr) 42px auto!important;gap:6px!important}
+  header .brand img,header .brand .mark{width:35px!important;height:35px!important}
+  header .brand b{font-size:11px!important}
+  header .brand small{font-size:7px!important}
+  header .sb-language-select{width:100px!important;max-width:100px!important;font-size:10px!important}
+  header .menu,header #memberMenuToggle,header #schoolMenuToggle{width:42px!important;min-width:42px!important;height:42px!important}
+}
+@media(prefers-reduced-motion:reduce){header nav{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
 <body>
 <div class="top"><div class="wrap"><span data-site-key="top_tagline">ХҮҮХЭД, ЗАЛУУЧУУДЫН ХӨГЖИЛ · ЭРҮҮЛ ХАРИЛЦАА · ТЭГШ БОЛОМЖ</span><span data-site-key="top_right_label">ХҮЧИРХЭГ ХӨВГҮҮД ХӨТӨЛБӨР</span></div></div>
 <header><div class="wrap head">
