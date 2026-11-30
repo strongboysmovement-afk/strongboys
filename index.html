@@ -488,6 +488,7 @@ const newsGrid=document.getElementById('newsGrid');
 const escapeHtml=function(s){return String(s??'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 (async function(){
  try{
+  const safeHttpsUrl=value=>{try{const u=new URL(String(value||""),location.origin);return u.protocol==="https:"&&!u.username&&!u.password?u.href:""}catch{return ""}};
   const client=window.supabase.createClient("https://abfqilamcajzdlamrrfs.supabase.co","sb_publishable_aHhBHFnEvuYsnxerEaFywQ_toRHrdZ5");
   const settingsResult=await client.from("posts").select("body").eq("slug","__site_content__").maybeSingle();
   if(settingsResult.data?.body){try{const cfg=JSON.parse(settingsResult.data.body);document.querySelectorAll("[data-site-key]").forEach(el=>{const k=el.dataset.siteKey;if(typeof cfg[k]==="string")el.textContent=cfg[k]});if(cfg.logo_url)document.querySelectorAll("[data-site-logo]").forEach(el=>el.src=cfg.logo_url);if(cfg.hero_image_url)document.querySelector("[data-site-hero]").style.backgroundImage=`linear-gradient(115deg,rgba(16,43,78,.94),rgba(23,75,122,.82)),url("${cfg.hero_image_url}")`;desktopGmailCompose(cfg.contact_email||"info.strongboys@gmail.com");document.querySelectorAll("[data-site-phone-link]").forEach(el=>el.href="tel:"+(cfg.contact_phone||"9611 0110").replace(/[^0-9+]/g,""))}catch(e){console.warn("Site content settings invalid",e)}}
