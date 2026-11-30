@@ -753,6 +753,35 @@ const db=window.supabase.createClient("https://abfqilamcajzdlamrrfs.supabase.co"
 let mode="login",user=null,profile=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function resolveMemberAvatar(value){
+ if(!value)return "";
+ if(/^https?:\/\//i.test(value)){
+  const marker="/storage/v1/object/public/site-assets/member-avatars/";
+  const at=value.indexOf(marker);
+  if(at<0||!user)return value;
+  const oldPath=decodeURIComponent(value.slice(at+marker.length));
+  const parts=oldPath.split("/");
+  if(parts[0]!=="member-avatars"||parts[1]!==user.id)return value;
+  const {data:blob,error:downloadError}=await db.storage.from("site-assets").download(oldPath);
+  if(downloadError||!blob)return value;
+  const ext=(parts[parts.length-1].split(".").pop()||"jpg").toLowerCase();
+  const mime=ext==="png"?"image/png":ext==="webp"?"image/webp":"image/jpeg";
+  const newPath=user.id+"/"+Date.now()+"-migrated."+ext;
+  const {error:uploadError}=await db.storage.from("member-avatars").upload(newPath,blob,{contentType:mime,upsert:false});
+  if(uploadError)return value;
+  const {error:saveError}=await db.from("member_private_profiles").upsert({user_id:user.id,avatar_url:newPath,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+  if(saveError){await db.storage.from("member-avatars").remove([newPath]);return value}
+  if(profile?.membership_status==="approved"){
+   const {error:publicSaveError}=await db.from("member_public_profiles").update({avatar_url:newPath,updated_at:new Date().toISOString()}).eq("user_id",user.id);
+   if(publicSaveError){await db.storage.from("member-avatars").remove([newPath]);return value}
+  }
+  await db.storage.from("site-assets").remove([oldPath]);
+  memberAvatarUrl=newPath;
+  value=newPath;
+ }
+ const {data,error}=await db.storage.from("member-avatars").createSignedUrl(value,3600);
+ return error?"":(data?.signedUrl||"");
+}
 const statusText={pending:"Баталгаажуулалт хүлээж байна",approved:"Баталгаажсан гишүүн",rejected:"Гишүүнчлэл баталгаажаагүй",suspended:"Гишүүнчлэл түр зогссон"};
 function msg(t,bad=false){$("authMessage").textContent=t;$("authMessage").className="status "+(bad?"bad":"")}
 $("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
