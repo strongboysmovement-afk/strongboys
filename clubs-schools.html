@@ -182,6 +182,42 @@ input,textarea,select{border:1px solid #d4e0e9;border-radius:11px;padding:12px 1
 @media(max-width:800px){header{border-radius:22px}.head{align-items:flex-start;flex-direction:column;padding:12px 15px}.nav{width:100%;overflow:auto;flex-wrap:nowrap}.grid{grid-template-columns:1fr}.panel{position:static}}
 @media(max-width:560px){header{width:calc(100% - 16px);margin-top:7px}.brand img{width:46px;height:40px}.hero{padding:25px 20px;border-radius:18px}.panel,.box{padding:17px;border-radius:16px}main{padding-top:22px!important}}
 </style>
+
+<style id="mobile-app-redesign-2026">
+/* School and club portal: compact header, clear forms, comfortable mobile spacing. */
+@media(max-width:800px){
+ html{scroll-padding-top:112px}
+ body{font-size:14px!important;background:#f4f6f9!important}
+ header{position:sticky!important;top:0!important;z-index:1000!important;padding:7px 0!important;background:rgba(244,246,249,.96)!important;backdrop-filter:blur(14px)!important;border-bottom:1px solid #e6edf3!important}
+ header .head{width:calc(100% - 24px)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important}
+ .brand{display:flex!important;align-items:center!important;gap:9px!important;font-size:12px!important;line-height:1.25!important}
+ .brand img{width:38px!important;height:38px!important;flex:none!important}
+ .brand small{font-size:8px!important;letter-spacing:.04em!important}
+ .nav{width:100%!important;max-width:100%!important;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 0 5px!important;scrollbar-width:none!important}
+ .nav::-webkit-scrollbar{display:none!important}
+ .nav a{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;padding:8px 11px!important;border:1px solid #e0e7ee!important;border-radius:999px!important;background:#fff!important;color:#334b62!important;font-size:11px!important;white-space:nowrap!important}
+ main.wrap{width:calc(100% - 24px)!important;padding:16px 0 38px!important}
+ .hero{padding:20px!important;margin:0 0 12px!important;border-radius:15px!important;background:linear-gradient(145deg,#102b4e,#174b7a)!important}
+ .hero h1{font-size:25px!important;line-height:1.2!important;margin:8px 0!important}
+ .hero p{font-size:13px!important;line-height:1.55!important;margin:0!important}
+ .grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .panel,.box{min-width:0!important;padding:16px!important;margin:0 0 11px!important;border:1px solid #e5ebf1!important;border-radius:15px!important;background:#fff!important;box-shadow:0 3px 14px rgba(20,40,60,.035)!important}
+ .panel h2,.box h2{font-size:17px!important;line-height:1.3!important}
+ .sectiontitle{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:8px!important}
+ .sectiontitle h2{min-width:0!important;font-size:17px!important}
+ form{min-width:0!important}
+ label{font-size:13px!important;margin:10px 0 5px!important}
+ input,select,textarea{width:100%!important;max-width:100%!important;min-height:46px!important;padding:11px 12px!important;font-size:16px!important;border-radius:10px!important}
+ textarea{min-height:110px!important}
+ button,.btn{min-height:44px!important;border-radius:10px!important}
+ .actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ .actions>*{width:100%!important;max-width:none!important}
+ .orgcard,.submission{min-width:0!important;padding:14px 0!important;overflow-wrap:anywhere!important}
+ .filelink,.status{overflow-wrap:anywhere!important}
+ .table-wrap,.table-responsive{max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
+ table{min-width:540px!important}
+}
+</style>
 </head><body>
 <header><div class="wrap head"><a class="brand" href="./index.html"><img src="./assets/logo.svg" alt="Хүчирхэг хөвгүүд"><span>ХҮЧИРХЭГ ХӨВГҮҮД<small>СУРГУУЛЬ, КЛУБИЙН ЦАХИМ ОРЧИН</small></span></a><nav class="nav"><a href="./index.html">Нүүр хуудас</a><a href="./members.html">Гишүүдийн булан</a><a href="#workspace">Ажлын хэсэг</a></nav></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">СУРГУУЛЬ · КЛУБ · ХАМТЫН АЖИЛЛАГАА</div><h1>Сургууль, клубийн булан</h1><p>Сургууль болон клубүүдийн үйл ажиллагааг нэг дороос зохион байгуулж, санал хүсэлт, тайлангаа илгээж, харьяа нэгжийн мэдээллээ удирдана.</p></section>
