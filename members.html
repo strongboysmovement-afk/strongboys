@@ -788,7 +788,7 @@ async function loadMemberProfile(){
  $("memberProfileAffiliations").value=q.other_affiliations||"";
  $("memberProfileVisible").checked=!!q.is_visible;
  memberAvatarUrl=v.avatar_url||q.avatar_url||"";
- $("memberProfileAvatar").src=memberAvatarUrl||defaultMemberAvatar;
+ $("memberProfileAvatar").src=(await resolveMemberAvatar(memberAvatarUrl))||defaultMemberAvatar;
  $("memberProfileStatus").textContent="Таны профайлын мэдээлэл ачааллаа.";
 }
 $("memberProfileForm").onsubmit=async e=>{
@@ -814,19 +814,17 @@ $("memberAvatarFile").onchange=async e=>{
  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){status.textContent="Зөвхөн JPG, PNG, WebP зураг сонгоно уу.";e.target.value="";return}
  if(file.size>2*1024*1024){status.textContent="Зургийн хэмжээ 2 MB-аас хэтэрч болохгүй.";e.target.value="";return}
  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
- const path="member-avatars/"+user.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+ const path=user.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
  try{
-  const {error:uploadError}=await db.storage.from("site-assets").upload(path,file,{contentType:file.type,cacheControl:"3600",upsert:false});
+  const {error:uploadError}=await db.storage.from("member-avatars").upload(path,file,{contentType:file.type,cacheControl:"3600",upsert:false});
   if(uploadError)throw uploadError;
-  const {data}=db.storage.from("site-assets").getPublicUrl(path);
-  const url=data.publicUrl;
-  const {error:saveError}=await db.from("member_private_profiles").upsert({user_id:user.id,avatar_url:url,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+  const {error:saveError}=await db.from("member_private_profiles").upsert({user_id:user.id,avatar_url:path,updated_at:new Date().toISOString()},{onConflict:"user_id"});
   if(saveError)throw saveError;
-  if($("memberProfileVisible").checked&&profile?.membership_status==="approved"){
-   const {error:publicAvatarError}=await db.from("member_public_profiles").upsert({user_id:user.id,is_visible:true,avatar_url:url,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+  if(profile?.membership_status==="approved"){
+   const {error:publicAvatarError}=await db.from("member_public_profiles").upsert({user_id:user.id,is_visible:$("memberProfileVisible").checked,avatar_url:path,updated_at:new Date().toISOString()},{onConflict:"user_id"});
    if(publicAvatarError)throw publicAvatarError;
   }
-  memberAvatarUrl=url;$("memberProfileAvatar").src=url;status.textContent="Профайл зураг шинэчлэгдлээ.";
+  memberAvatarUrl=path;$("memberProfileAvatar").src=(await resolveMemberAvatar(path))||defaultMemberAvatar;status.textContent="Профайл зураг шинэчлэгдлээ.";
  }catch(err){status.textContent="Зураг байршуулж чадсангүй: "+(err.message||"Алдаа")}
  e.target.value="";
 };
@@ -911,11 +909,12 @@ let chatChannel=null;
 const reportStatusLabels={received:"Хүлээн авсан",reviewing:"Хянаж байна",completed:"Шийдвэрлэсэн"};
 async function uploadMemberFile(file){
  if(file.size>25*1024*1024)throw new Error(file.name+" файл 25MB-аас их байна.");
+ const contentType=uploadMime(file);
  const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100)||"file";
  const path=user.id+"/reports/"+crypto.randomUUID()+"-"+safeName;
- const {error}=await db.storage.from("member-files").upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});
+ const {error}=await db.storage.from("member-files").upload(path,file,{contentType,upsert:false});
  if(error)throw error;
- return {path,name:file.name,type:file.type||"Файлын төрөл тодорхойгүй",size:file.size};
+ return {path,name:file.name,type:contentType,size:file.size};
 }
 
 async function loadMemberReports(){
@@ -954,7 +953,7 @@ async function showMemberPublicProfile(memberId){
  const {data:p,error:profileError}=await db.from("member_public_profiles").select("is_visible,school,grade,class_name,club,position,organization,other_affiliations,bio,interests,skills,avatar_url").eq("user_id",memberId).maybeSingle();
  content.innerHTML="";
  const head=document.createElement("div");head.className="public-profile-head";
- if(p?.avatar_url){const img=document.createElement("img");img.src=p.avatar_url;img.alt="Профайл зураг";head.append(img)}
+ if(p?.is_visible&&p?.avatar_url){const avatar=await resolveMemberAvatar(p.avatar_url);if(avatar){const img=document.createElement("img");img.src=avatar;img.alt="Профайл зураг";head.append(img)}}
  const identity=document.createElement("div"),title=document.createElement("h2");title.id="publicProfileTitle";title.textContent=person.full_name||"Гишүүн";
  const code=document.createElement("p");code.className="muted";code.textContent=person.member_code||"Гишүүн";identity.append(title,code);head.append(identity);content.append(head);
  if(profileError){const errorText=document.createElement("p");errorText.className="status bad";errorText.textContent="Профайлын дэлгэрэнгүй мэдээлэл ачаалж чадсангүй.";content.append(errorText);return}
@@ -1286,13 +1285,12 @@ function parseNewsBody(raw){
 }
 async function uploadNewsFile(file){
  const ext=(file.name.split(".").pop()||"").toLowerCase();
- const allowed=["pdf","doc","docx","xls","xlsx","ppt","pptx","csv","txt","zip","rar","png","jpg","jpeg","webp","gif","mp3","wav","mp4","mov","webm"];
- if(!allowed.includes(ext))throw new Error("Энэ төрлийн файлыг хавсаргах боломжгүй.");
+ const contentType=uploadMime(file);
  if(file.size>10*1024*1024)throw new Error(file.name+" файл 10 MB-аас их байна.");
- const path="news-files/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
- const {error}=await db.storage.from("site-assets").upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});
+ const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+ const {error}=await db.storage.from("news-files").upload(path,file,{contentType,upsert:false});
  if(error)throw error;
- return {name:file.name,url:db.storage.from("site-assets").getPublicUrl(path).data.publicUrl,type:file.type||"application/octet-stream",size:file.size};
+ return {name:file.name,url:db.storage.from("news-files").getPublicUrl(path).data.publicUrl,type:contentType,size:file.size};
 }
 async function loadAdminPosts(){
  const el=$("adminPostList");if(!el)return;
