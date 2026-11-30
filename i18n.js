@@ -166,7 +166,7 @@
   }
   function shouldTranslate(value) {
     const trimmed = value.trim();
-    if (!trimmed || trimmed.length < 2 || trimmed.length > 5000) return false;
+    if (!trimmed || trimmed.length < 2 || trimmed.length > 4000) return false;
     return /[A-Za-z\u0400-\u04FF\u3400-\u9FFF\u0600-\u06FF]/.test(trimmed);
   }
   function getOriginal(node) {
@@ -194,9 +194,9 @@
   }
   function collectAttributes(root = document.body) {
     const found = [];
-    const elements = root.querySelectorAll ? root.querySelectorAll("[placeholder],[title],[aria-label]") : [];
+    const elements = root.querySelectorAll ? root.querySelectorAll("input[placeholder],textarea[placeholder],[title],[aria-label]") : [];
     for (const el of elements) {
-      if (el.closest("script,style,input,textarea,[data-no-translate],.sb-translation-consent,.sb-language-wrap,#memberReports,#chatMessages,#directMessages")) continue;
+      if (el.closest("script,style,[data-no-translate],.sb-translation-consent,.sb-language-wrap,#memberReports,#chatMessages,#directMessages,#submissions")) continue;
       for (const attr of ["placeholder", "title", "aria-label"]) {
         if (!el.hasAttribute(attr)) continue;
         const source = getAttributeOriginal(el, attr);
@@ -213,8 +213,11 @@
       body: { targetLanguage: currentLanguage, texts: entries.map(entry => ({ text: entry, cache })) }
     });
     if (error) {
-      const message = data?.error || error.message || words().error;
-      throw new Error(message);
+      let message = data?.error;
+      if (!message && error.context && typeof error.context.json === "function") {
+        try { const body = await error.context.clone().json(); message = body?.error; } catch { /* response body may be unavailable */ }
+      }
+      throw new Error(message || error.message || words().error);
     }
     if (!data || !Array.isArray(data.translations)) throw new Error(words().error);
     return data.translations;
@@ -222,10 +225,18 @@
   async function translateNodes(nodes) {
     const unique = [...new Set(nodes.map(getOriginal).map(v => v.trim()).filter(shouldTranslate))];
     const translated = new Map();
-    for (let i = 0; i < unique.length; i += 30) {
-      const batch = unique.slice(i, i + 30);
+    let batch = [], size = 0;
+    for (const source of unique) {
+      if (batch.length && (batch.length >= 30 || size + source.length > 8500)) {
+        const results = await requestTranslations(batch, true);
+        batch.forEach((value, index) => translated.set(value, results[index]));
+        batch = []; size = 0;
+      }
+      batch.push(source); size += source.length;
+    }
+    if (batch.length) {
       const results = await requestTranslations(batch, true);
-      batch.forEach((source, index) => translated.set(source, results[index]));
+      batch.forEach((value, index) => translated.set(value, results[index]));
     }
     for (const node of nodes) {
       const original = getOriginal(node);
@@ -242,10 +253,18 @@
   async function translateAttributes(entries) {
     const unique = [...new Set(entries.map(x => x.source.trim()).filter(shouldTranslate))];
     const translated = new Map();
-    for (let i = 0; i < unique.length; i += 30) {
-      const batch = unique.slice(i, i + 30);
+    let batch = [], size = 0;
+    for (const source of unique) {
+      if (batch.length && (batch.length >= 30 || size + source.length > 8500)) {
+        const results = await requestTranslations(batch, true);
+        batch.forEach((value, index) => translated.set(value, results[index]));
+        batch = []; size = 0;
+      }
+      batch.push(source); size += source.length;
+    }
+    if (batch.length) {
       const results = await requestTranslations(batch, true);
-      batch.forEach((source, index) => translated.set(source, results[index]));
+      batch.forEach((value, index) => translated.set(value, results[index]));
     }
     for (const item of entries) {
       const result = translated.get(item.source.trim());
@@ -301,7 +320,13 @@
     const select = document.getElementById("sb-language-select");
     if (select) select.value = code;
     document.querySelectorAll("[data-sb-private-translate]").forEach(button => {
-      if (!button.dataset.sbShowingOriginal) button.textContent = words().translate;
+      const card = button.closest(".chat-message, #memberReports .item, #submissions .submission");
+      if (card && button.dataset.sbShowingOriginal === "yes") {
+        const nodes = card.classList.contains("chat-message") ? [card.querySelector("p")] : [card.querySelector("h3"), card.querySelector("p")];
+        nodes.filter(Boolean).forEach(node => { if (node.dataset.sbOriginalText !== undefined) node.textContent = node.dataset.sbOriginalText; });
+      }
+      button.dataset.sbShowingOriginal = "";
+      button.textContent = words().translate;
     });
     updateConsentText();
     if (observer) observer.disconnect();
@@ -316,7 +341,7 @@
     }
     const accepted = await ensureConsent();
     if (!accepted) return;
-    const card = button.closest(".chat-message, #memberReports .item");
+    const card = button.closest(".chat-message, #memberReports .item, #submissions .submission");
     if (!card) return;
     const nodes = card.classList.contains("chat-message")
       ? [card.querySelector("p")]
