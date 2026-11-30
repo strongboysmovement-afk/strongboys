@@ -211,7 +211,7 @@
   async function requestTranslations(entries, cache = true) {
     if (!client) throw new Error("Translation client unavailable");
     const { data, error } = await client.functions.invoke("translate-content", {
-      body: { targetLanguage: currentLanguage, texts: entries.map(entry => ({ text: entry, cache })) }
+      body: { targetLanguage: currentLanguage === "mn" ? "mn-Cyrl" : currentLanguage, texts: entries.map(entry => ({ text: entry, cache })) }
     });
     if (error) {
       let message = data?.error;
@@ -343,10 +343,6 @@
     startObserver();
   }
   async function translatePrivateButton(button) {
-    if (currentLanguage === "mn") {
-      showToast("Эхлээд орчуулах хэлээ сонгоно уу.");
-      return;
-    }
     const accepted = await ensureConsent();
     if (!accepted) return;
     const card = button.closest(".chat-message, #memberReports .item, #submissions .submission");
