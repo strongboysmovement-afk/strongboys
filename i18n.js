@@ -45,6 +45,7 @@
   let attributeTranslated = new WeakMap();
   let observer = null;
   let translating = false;
+  let rerunRequested = false;
   let consentResolver = null;
   let toastTimer = null;
 
@@ -277,7 +278,8 @@
     }
   }
   async function translatePage(root = document.body) {
-    if (currentLanguage === "mn" || translating) return;
+    if (currentLanguage === "mn") return;
+    if (translating) { rerunRequested = true; return; }
     translating = true;
     try {
       const nodes = collectTextNodes(root);
@@ -288,6 +290,10 @@
       showToast(error.message || words().error);
     } finally {
       translating = false;
+      if (rerunRequested) {
+        rerunRequested = false;
+        setTimeout(() => translatePage(document.body), 0);
+      }
     }
   }
   function restoreOriginals() {
