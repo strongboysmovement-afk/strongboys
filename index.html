@@ -405,7 +405,88 @@ footer{background:#03252c;color:#dce8eb;border-radius:26px 26px 0 0;margin-top:6
   header .menu,header #memberMenuToggle,header #schoolMenuToggle{width:42px!important;min-width:42px!important;height:42px!important}
 }
 @media(prefers-reduced-motion:reduce){header nav{scroll-behavior:auto!important;transition:none!important}}
-</style></head>
+</style>
+<style id="mobile-comfort-refresh">
+/* Mobile-first readability: calmer spacing, clearer hierarchy, less visual crowding. */
+@media (max-width:760px){
+  html{scroll-padding-top:78px!important}
+  body{font-size:15px!important;line-height:1.72!important;background:#fff!important}
+  .wrap{width:calc(100% - 36px)!important;max-width:620px!important}
+  header{top:0!important;padding:0!important;background:rgba(255,255,255,.97)!important;border-bottom:1px solid #e8edf2!important;box-shadow:0 3px 14px rgba(16,43,78,.05)!important}
+  header .head{width:calc(100% - 32px)!important;min-height:66px!important;padding:8px 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;gap:12px!important}
+  .brand{gap:9px!important;min-width:0!important}
+  .brand .mark,.brand img{width:40px!important;height:40px!important;object-fit:contain!important}
+  .brand b{font-size:12px!important;line-height:1.3!important;letter-spacing:.035em!important}
+  .brand small{font-size:8px!important;line-height:1.35!important;letter-spacing:.06em!important}
+  #menu{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;border:1px solid #dce5ed!important;border-radius:12px!important;background:#f7f9fb!important;color:#102b4e!important;font-size:21px!important}
+  nav#nav{display:none;position:absolute!important;top:100%!important;left:0!important;right:0!important;max-height:calc(100dvh - 76px)!important;overflow-y:auto!important;padding:12px 18px 18px!important;gap:3px!important;flex-direction:column!important;align-items:stretch!important;background:#fff!important;border:0!important;border-bottom:1px solid #e5ebf1!important;border-radius:0 0 16px 16px!important;box-shadow:0 14px 24px rgba(16,43,78,.10)!important}
+  nav#nav.open{display:flex!important}
+  nav#nav a{min-height:44px!important;padding:10px 12px!important;border:0!important;border-radius:9px!important;color:#24384d!important;font-size:14px!important;white-space:normal!important}
+  nav#nav a.nav-member{margin-top:6px!important;background:#102b4e!important;color:#fff!important;text-align:center!important}
+  .hero{min-height:0!important;padding:0!important}
+  .hero .wrap{padding:52px 0 48px!important}
+  .hero h1{max-width:16ch!important;margin:14px 0 16px!important;font-size:clamp(30px,8vw,38px)!important;line-height:1.16!important;letter-spacing:-.035em!important;overflow-wrap:normal!important}
+  .hero p{max-width:40ch!important;margin:0 0 22px!important;font-size:15px!important;line-height:1.72!important;color:#e3ebf2!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:4!important;overflow:hidden!important}
+  .hero .actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;max-width:360px!important}
+  .hero .actions .btn{width:100%!important;min-height:46px!important;justify-content:center!important}
+  .stats{background:#f5f8fb!important}
+  .stats .wrap{display:grid!important;grid-template-columns:1fr!important;gap:0!important;padding:12px 0!important}
+  .stat{padding:10px 0!important;border:0!important;border-bottom:1px solid #e2e9ef!important}
+  .stat:last-child{border:0!important}
+  .stat b{font-size:13px!important}
+  .stat span{font-size:12px!important}
+  main section{padding:44px 0!important}
+  .section-head{margin:0 0 22px!important;max-width:42rem!important}
+  .kicker{font-size:10px!important;letter-spacing:.13em!important}
+  .section-head h2{margin:8px 0 10px!important;font-size:clamp(24px,6.4vw,30px)!important;line-height:1.23!important}
+  .section-head p{font-size:14px!important;line-height:1.7!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;overflow:hidden!important}
+  .about-grid{display:grid!important;grid-template-columns:1fr!important;gap:18px!important}
+  .about-copy p{font-size:14px!important;line-height:1.75!important}
+  .about-copy [data-site-key="about_detail"]{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:4!important;overflow:hidden!important}
+  .quote{padding:20px!important;border-radius:14px!important;font-size:15px!important;line-height:1.65!important}
+  .cards{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+  .card{min-height:0!important;padding:19px!important;border-radius:14px!important}
+  .card h3{margin:9px 0 7px!important;font-size:17px!important}
+  .card p{font-size:13px!important;line-height:1.65!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;overflow:hidden!important}
+  .activities{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+  .activity{padding:18px!important;border-radius:14px!important}
+  .activity h3{margin:0 0 7px!important;font-size:16px!important}
+  .activity p{font-size:13px!important;line-height:1.65!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;overflow:hidden!important}
+  .news-tools{display:flex!important;flex-direction:column!important;gap:9px!important;margin:0 0 18px!important}
+  .news-tools input,.news-tools select{width:100%!important;min-height:46px!important;font-size:14px!important}
+  .news-grid{display:grid!important;grid-template-columns:1fr!important;gap:13px!important}
+  .news-card{border-radius:14px!important}
+  .news-card img{height:150px!important;object-fit:cover!important}
+  .news-body{padding:16px!important}
+  .news-body h3{font-size:16px!important;line-height:1.4!important;margin:7px 0!important}
+  .news-body p{font-size:13px!important;line-height:1.65!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;overflow:hidden!important}
+  .news-open{min-height:42px!important;padding:10px 14px!important}
+  .cta .wrap{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:16px!important}
+  .cta h2{font-size:25px!important;line-height:1.25!important}
+  .cta p{font-size:14px!important}
+  .foot{display:grid!important;grid-template-columns:1fr!important;gap:18px!important}
+  footer{padding:34px 0 18px!important}
+  .foot p,.foot a{font-size:13px!important;line-height:1.7!important}
+  .article-modal{padding:0!important}
+  .article-sheet{width:100%!important;height:100%!important;max-height:100%!important;padding:22px 18px!important;border-radius:0!important}
+  .article-sheet h1{font-size:25px!important;line-height:1.25!important}
+  .article-body{font-size:15px!important;line-height:1.8!important}
+}
+@media(max-width:390px){
+  .wrap{width:calc(100% - 30px)!important}
+  header .head{width:calc(100% - 26px)!important}
+  .brand b{font-size:11px!important}
+  .brand small{font-size:7px!important}
+  .hero .wrap{padding:44px 0 42px!important}
+  .hero h1{font-size:30px!important}
+  main section{padding:39px 0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #mobile-comfort-refresh *{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+
+</head>
 <body>
 <div class="top"><div class="wrap"><span data-site-key="top_tagline">ХҮҮХЭД, ЗАЛУУЧУУДЫН ХӨГЖИЛ · ЭРҮҮЛ ХАРИЛЦАА · ТЭГШ БОЛОМЖ</span><span data-site-key="top_right_label">ХҮЧИРХЭГ ХӨВГҮҮД ХӨТӨЛБӨР</span></div></div>
 <header><div class="wrap head">
