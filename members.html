@@ -602,6 +602,34 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
   #adminPanel{scroll-margin-top:90px!important}
   .table-wrap,.table-responsive{max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
 }
+</style><style id="admin-workspace-style">
+#adminPanel{scroll-margin-top:90px}
+.admin-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.admin-heading h2{margin:5px 0 4px}
+.admin-heading p{margin:0}
+.admin-workspace-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px;padding:7px;background:#edf3f8;border:1px solid #dce6ef;border-radius:14px}
+.admin-workspace-tabs button{border:0;border-radius:10px;padding:11px 16px;background:transparent;color:#36536d;font:inherit;font-weight:700;cursor:pointer}
+.admin-workspace-tabs button.active{background:#174b7a;color:white;box-shadow:0 3px 10px rgba(23,75,122,.16)}
+.admin-workspace-panel{display:none;min-width:0}
+.admin-workspace-panel.active{display:block}
+.admin-workspace-section{display:grid;gap:14px;min-width:0}
+.admin-workspace-section>h3{margin:5px 0 0}
+.admin-workspace-section>p{margin:0 0 4px}
+.admin-workspace-section>.admin-form,.admin-workspace-section>form,.admin-workspace-section>section{width:100%;min-width:0;box-sizing:border-box}
+.admin-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.admin-overview-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;padding:20px;border:1px solid #dce6ef;border-radius:15px;background:#fff;color:#173f63;font:inherit;cursor:pointer;min-height:145px}
+.admin-overview-grid button strong{font-size:17px}
+.admin-overview-grid button span{color:#64788b;font-size:13px;line-height:1.5}
+.admin-overview-grid button b{margin-top:auto;color:#17629a;font-size:13px}
+#adminRequestsMount,#adminContentMount,#adminSiteMount,#adminSettingsMount{display:grid;gap:14px;min-width:0}
+#adminRequestsMount>.admin-form,#adminContentMount>.admin-form,#adminSiteMount>.admin-form,#adminSettingsMount>.admin-form{margin:0}
+#adminPanel .admin-form h3{margin-top:0}
+@media(max-width:650px){
+ .admin-workspace-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-workspace-tabs button{padding:10px 7px;font-size:13px}
+ .admin-overview-grid{grid-template-columns:1fr}
+ .admin-overview-grid button{min-height:120px}
+}
 </style></head>
 <body>
 <header><div class="wrap head"><a class="brand" href="./index.html"><img src="./assets/logo.svg" alt="Хүчирхэг хөвгүүдийн албан ёсны лого"><span>ХҮЧИРХЭГ ХӨВГҮҮД<small>ГИШҮҮДИЙН ЦАХИМ БУЛАН</small></span></a><button type="button" id="memberMenuToggle" aria-label="Цэс нээх" aria-expanded="false">☰</button><nav id="memberNav" aria-label="Гишүүдийн үндсэн цэс"><a href="./index.html">Нүүр</a><a href="#dashboardArea">Миний самбар</a><a href="#calendarArea">Календарь</a><a href="#volunteerArea">Сайн дурын цаг</a><a href="#learningArea">Сургалт</a><a href="#announcementArea">Зарлал</a><a href="#pollArea">Санал асуулга</a><a href="#formsArea">Маягт</a><a href="#communityArea">Тайлан</a><a href="#memberChatArea">Мессеж</a><a href="./clubs-schools.html">Сургууль, клуб</a><a href="#adminPanel" id="adminNav" class="nav-admin hidden">Админ удирдлага</a></nav></div></header>
@@ -725,7 +753,26 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
  </div>
 </div>
 <section class="box hidden" id="adminPanel">
-<h2>Админ удирдлага</h2><div class="status good">Админ эрх баталгаажлаа. Эндээс сайт дахь мэдээллийг удирдана.</div>
+<div class="admin-heading"><div><span class="eyebrow">АДМИНЫ АЖЛЫН ОРЧИН</span><h2>Админ удирдлага</h2><p class="muted">Хүсэлт шийдвэрлэх, контент удирдах, мэдээлэл шинэчлэх, тохиргоо хийх хэсгүүд тус тусдаа байрлана.</p></div></div><div class="status good">Админ эрх баталгаажлаа. Эндээс сайт дахь мэдээллийг удирдана.</div>
+<nav class="admin-workspace-tabs" id="adminWorkspaceTabs" aria-label="Админ удирдлагын цэс">
+ <button type="button" class="active" data-admin-tab="overview">Ерөнхий</button>
+ <button type="button" data-admin-tab="requests">Хүсэлтүүд</button>
+ <button type="button" data-admin-tab="content">Контент удирдлага</button>
+ <button type="button" data-admin-tab="site">Мэдээлэл шинэчлэх</button>
+ <button type="button" data-admin-tab="settings">Тохиргоо</button>
+</nav>
+<div class="admin-workspace-panel active" data-admin-panel="overview">
+ <div class="admin-overview-grid">
+  <button type="button" data-admin-goto="requests"><strong>Хүсэлтүүд</strong><span>Гишүүнчлэл, сайн дурын цаг, батламжийн хүсэлтүүдийг шалгах</span><b>Хүсэлт шийдвэрлэх →</b></button>
+  <button type="button" data-admin-goto="content"><strong>Контент удирдлага</strong><span>Мэдээ, зарлал, сургалт, арга хэмжээ, санал асуулга</span><b>Контент засах →</b></button>
+  <button type="button" data-admin-goto="site"><strong>Мэдээлэл шинэчлэх</strong><span>Нүүр хуудасны бичвэр, лого болон зураг</span><b>Мэдээлэл шинэчлэх →</b></button>
+  <button type="button" data-admin-goto="settings"><strong>Тохиргоо</strong><span>Батламжийн түвшин болон системийн тохиргоо</span><b>Тохиргоо нээх →</b></button>
+ </div>
+</div>
+<div class="admin-workspace-panel" data-admin-panel="requests"><div class="admin-workspace-section"><h3>Хүсэлт шийдвэрлэх</h3><p class="muted">Ирсэн хүсэлтүүдийг эндээс шалгаж, зөвшөөрөх эсвэл татгалзана.</p><div id="adminRequestsMount"></div></div></div>
+<div class="admin-workspace-panel" data-admin-panel="content"><div class="admin-workspace-section"><h3>Контент удирдлага</h3><p class="muted">Нийтлэх, засах, устгах бүх үйлдэл энэ хэсэгт байна.</p><div id="adminContentMount"></div></div></div>
+<div class="admin-workspace-panel" data-admin-panel="site"><div class="admin-workspace-section"><h3>Сайтын мэдээлэл шинэчлэх</h3><p class="muted">Нүүр хуудасны текст, зураг, лого зэрэг мэдээллийг эндээс шинэчилнэ.</p><div id="adminSiteMount"></div></div></div>
+<div class="admin-workspace-panel" data-admin-panel="settings"><div class="admin-workspace-section"><h3>Системийн тохиргоо</h3><p class="muted">Сайтын ажиллагаанд нөлөөлөх босго, түвшин болон бусад тохиргоог энд удирдана.</p><div id="adminSettingsMount"></div></div></div>
 
 
 <section class="admin-form" id="siteEditor">
@@ -1930,6 +1977,49 @@ header nav#nav a.nav-admin:hover{background:#174b7a!important;color:#fff!importa
   button.setAttribute("aria-expanded","false");
   button.textContent="☰";
  }));
+})();
+</script>
+<script id="admin-workspace-organizer">
+(function(){
+ const root=document.getElementById("adminPanel");
+ if(!root)return;
+ const mounts={
+  requests:document.getElementById("adminRequestsMount"),
+  content:document.getElementById("adminContentMount"),
+  site:document.getElementById("adminSiteMount"),
+  settings:document.getElementById("adminSettingsMount")
+ };
+ const move=(selector,target,closest)=>{
+  const node=document.querySelector(selector);
+  if(!node||!target)return;
+  const block=closest?node.closest(closest):node;
+  if(block&&!block.dataset.adminMoved){block.dataset.adminMoved="1";target.appendChild(block);}
+ };
+ move("#memberList",mounts.requests,".admin-form");
+ move("#volunteerAdmin",mounts.requests,null);
+ move("#videoContentManager",mounts.content,null);
+ move("#postForm",mounts.content,null);
+ move("#adminPostList",mounts.content,".admin-form");
+ move("#announcementForm",mounts.content,null);
+ move("#adminAnnouncementList",mounts.content,".admin-form");
+ move("#pollForm",mounts.content,null);
+ move("#googleFormForm",mounts.content,null);
+ move("#eventForm",mounts.content,null);
+ move("#adminEventList",mounts.content,".admin-form");
+ move("#courseForm",mounts.content,null);
+ move("#lessonForm",mounts.content,null);
+ move("#adminCourseList",mounts.content,".admin-form");
+ move("#siteEditor",mounts.site,null);
+ const levelBlock=document.getElementById("volunteerLevelAdminList")?.closest(".volunteer-admin-block");
+ if(levelBlock&&mounts.settings){levelBlock.dataset.adminMoved="1";mounts.settings.appendChild(levelBlock);}
+ root.querySelectorAll(":scope > .admin-grid").forEach(el=>el.remove());
+ const activate=name=>{
+  root.querySelectorAll("[data-admin-tab]").forEach(btn=>btn.classList.toggle("active",btn.dataset.adminTab===name));
+  root.querySelectorAll("[data-admin-panel]").forEach(panel=>panel.classList.toggle("active",panel.dataset.adminPanel===name));
+ };
+ root.querySelectorAll("[data-admin-tab]").forEach(btn=>btn.addEventListener("click",()=>activate(btn.dataset.adminTab)));
+ root.querySelectorAll("[data-admin-goto]").forEach(btn=>btn.addEventListener("click",()=>activate(btn.dataset.adminGoto)));
+ activate("overview");
 })();
 </script>
 </body></html>
