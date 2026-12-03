@@ -599,10 +599,11 @@ renderVideoContent();
   const parseBody=raw=>{const marker="[[SB_NEWS_V2]]";if(!raw||!raw.startsWith(marker))return {content:raw||"",attachments:[],relatedUrl:"",author:""};try{const v=JSON.parse(raw.slice(marker.length));return {content:v.content||"",attachments:v.attachments||[],relatedUrl:v.relatedUrl||"",author:v.author||""}}catch{return {content:raw,attachments:[],relatedUrl:"",author:""}}};
   const modal=document.getElementById("articleModal"),articleContent=document.getElementById("articleContent");
   const articleUrl=id=>{const u=new URL(location.href);u.searchParams.set("article",id);u.hash="news";return u.toString()};
+  const shareArticleUrl=id=>"https://abfqilamcajzdlamrrfs.supabase.co/functions/v1/news-share?id="+encodeURIComponent(id);
   function openArticle(id,updateUrl=true){
    const p=allNews.find(x=>x.id===id);if(!p)return;
    const b=parseBody(p.body),date=p.published_at?new Date(p.published_at).toLocaleDateString("mn-MN"):"";
-   const url=articleUrl(id),shareUrl=encodeURIComponent(url),shareTitle=encodeURIComponent(p.title);
+   const url=shareArticleUrl(id),canonicalUrl=articleUrl(id),shareUrl=encodeURIComponent(url),shareTitle=encodeURIComponent(p.title);
    const files=(b.attachments||[]).map(a=>{const fileUrl=safeHttpsUrl(a.url);return fileUrl?'<div class="article-file"><span>📎 '+escapeHtml(a.name)+'</span><a href="'+escapeHtml(fileUrl)+'" target="_blank" rel="noopener noreferrer" download>Файл нээх / татах ↗</a></div>':""}).join("");
    const coverUrl=safeHttpsUrl(p.cover_image_url),cover=coverUrl?'<img class="article-cover" src="'+escapeHtml(coverUrl)+'" alt="'+escapeHtml(p.title)+'">':"";
    const relatedUrl=safeHttpsUrl(b.relatedUrl),related=relatedUrl?'<a class="article-related" href="'+escapeHtml(relatedUrl)+'" target="_blank" rel="noopener noreferrer">Холбоотой дэлгэрэнгүй мэдээлэл ↗</a>':"";
@@ -622,7 +623,7 @@ renderVideoContent();
    const filtered=allNews.filter(p=>(!cat||p.category===cat)&&(!q||[p.title,p.summary,p.category].join(" ").toLocaleLowerCase("mn-MN").includes(q)));
    count.textContent=filtered.length+" мэдээ";
    if(!filtered.length){newsGrid.innerHTML='<div class="news-empty">Хайлтад тохирох мэдээ олдсонгүй.</div>';return}
-   newsGrid.innerHTML=filtered.map((p,i)=>{const art=p.cover_image_url?'<img src="'+escapeHtml(p.cover_image_url)+'" alt="" loading="lazy">':'<div class="news-art">'+escapeHtml(p.category||"МЭДЭЭ")+' · '+String(i+1).padStart(2,"0")+'</div>';return '<article class="news-card">'+art+'<div class="news-body"><small>'+escapeHtml(p.category||"МЭДЭЭ")+(p.published_at?' · '+new Date(p.published_at).toLocaleDateString("mn-MN"):"")+'</small><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.summary||"")+'</p><button class="news-open" type="button" data-article="'+escapeHtml(p.id)+'">Дэлгэрэнгүй унших →</button><a class="news-share-mini" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(articleUrl(p.id))+'">Хуваалцах</a></div></article>'}).join("");
+   newsGrid.innerHTML=filtered.map((p,i)=>{const art=p.cover_image_url?'<img src="'+escapeHtml(p.cover_image_url)+'" alt="" loading="lazy">':'<div class="news-art">'+escapeHtml(p.category||"МЭДЭЭ")+' · '+String(i+1).padStart(2,"0")+'</div>';return '<article class="news-card">'+art+'<div class="news-body"><small>'+escapeHtml(p.category||"МЭДЭЭ")+(p.published_at?' · '+new Date(p.published_at).toLocaleDateString("mn-MN"):"")+'</small><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.summary||"")+'</p><button class="news-open" type="button" data-article="'+escapeHtml(p.id)+'">Дэлгэрэнгүй унших →</button><a class="news-share-mini" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(shareArticleUrl(p.id))+'">Хуваалцах</a></div></article>'}).join("");
    newsGrid.querySelectorAll("[data-article]").forEach(btn=>btn.addEventListener("click",()=>openArticle(btn.dataset.article)));
   }
   search.addEventListener("input",renderNews);category.addEventListener("change",renderNews);renderNews();
