@@ -1563,6 +1563,13 @@ async function loadVolunteerAdmin(){
   db.from("volunteer_certificates").select("id,user_id,level_id,level_name_snapshot,total_hours_snapshot,certificate_code,file_path,issued_at,email_sent_at,email_error,revoked_at,profiles(full_name,member_code)").order("issued_at",{ascending:false}),
   db.from("volunteer_certificate_levels").select("id,level_order,name,required_hours,is_active").order("level_order")
  ]);
+ const queryError=activities.error||requests.error||certs.error||levels.error;
+ if(queryError){
+  $("volunteerAdminQueue").textContent="Хүсэлт уншихад алдаа гарлаа: "+queryError.message;
+  $("volunteerCertificateQueue").textContent="Мэдээлэл уншихад алдаа гарлаа: "+queryError.message;
+  $("volunteerLevelAdminList").textContent="Тохиргоо уншихад алдаа гарлаа: "+queryError.message;
+  return;
+ }
  const a=activities.data||[],q=requests.data||[],c=certs.data||[];
  $("volunteerAdminTotal").textContent=a.length;
  $("volunteerAdminPending").textContent=a.filter(x=>x.status==="pending").length;
