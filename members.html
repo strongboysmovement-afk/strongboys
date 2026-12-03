@@ -1723,6 +1723,7 @@ db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("authForm"
   {id:'home',label:'Ерөнхий тойм',icon:'⌂',hint:'Удирдлагын хэсгийн бүх боломжийг эндээс сонгоно.'},
   {id:'site',label:'Нүүр хуудас',icon:'▣',hint:'Сайтын үндсэн бичвэр, лого болон нүүр зургийг засварлах.',items:['siteEditor']},
   {id:'news',label:'Мэдээ',icon:'▤',hint:'Нүүр хуудсанд мэдээ нийтлэх, нийтэлсэн мэдээг засах эсвэл устгах.',items:['postForm','adminPostList']},
+  {id:'videos',label:'Видео контент',icon:'▶',hint:'Сайтын видео хэсэгт видео холбоос нэмэх, нийтэлсэн видеог удирдах.',items:['videoContentManager']},
   {id:'announcements',label:'Зарлал',icon:'◉',hint:'Гишүүдэд зориулсан зарлал нийтлэх, өмнөх зарлалыг удирдах.',items:['announcementForm','adminAnnouncementList']},
   {id:'members',label:'Гишүүд',icon:'♙',hint:'Шинэ хүсэлт шалгах, гишүүнчлэлийн төлөв болон эрхийг удирдах.',items:['memberList']},
   {id:'polls',label:'Санал асуулга',icon:'☷',hint:'Гишүүдээс санал авах асуулга үүсгэх.',items:['pollForm']},
@@ -1756,6 +1757,7 @@ db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("authForm"
   pagesById[target].grid.append(node);
  }
  move('siteEditor','site');
+ move('videoContentManager','videos');
  move('postForm','news');move('adminPostList','news');
  move('announcementForm','announcements');move('adminAnnouncementList','announcements');
  move('memberList','members');
