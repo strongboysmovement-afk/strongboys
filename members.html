@@ -1506,7 +1506,8 @@ async function loadVolunteerArea(){
  }
  if(!certificateRows.length)certEl.textContent="Одоогоор батламж аваагүй байна.";
 }
-$("volunteerDate").max=new Date().toISOString().slice(0,10);
+function mongoliaDateValue(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+$("volunteerDate").max=mongoliaDateValue();
 async function uploadVolunteerEvidence(file){
  const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
  if(!allowed.includes(file.type))throw new Error("Нотлох баримтад JPG, PNG, WebP зураг эсвэл PDF файл ашиглана уу.");
@@ -1522,14 +1523,14 @@ $("volunteerActivityForm").onsubmit=async e=>{
  const btn=$("volunteerSubmit"),status=$("volunteerFormStatus"),files=Array.from($("volunteerEvidence").files||[]);
  if(files.length>5){volunteerText(status,"5 хүртэл нотлох баримт хавсаргана уу.","bad");return}
  const date=$("volunteerDate").value,hours=Number($("volunteerHours").value);
- if(!date||date>new Date().toISOString().slice(0,10)){volunteerText(status,"Өнөөдрөөс хойших огноо сонгох боломжгүй.","bad");return}
+ if(!date||date>mongoliaDateValue()){volunteerText(status,"Өнөөдрөөс хойших огноо сонгох боломжгүй.","bad");return}
  if(!Number.isFinite(hours)||hours<=0||hours>24){volunteerText(status,"Ажилласан цаг 0-24 цагийн хооронд байна.","bad");return}
  btn.disabled=true;volunteerText(status,"Хүсэлт илгээж байна…");
  try{
   const evidence=[];for(const file of files)evidence.push(await uploadVolunteerEvidence(file));
   const {error}=await db.from("volunteer_activity_submissions").insert({user_id:user.id,activity_title:$("volunteerTitle").value.trim(),category:$("volunteerCategory").value,activity_date:date,hours_requested:hours,description:$("volunteerDescription").value.trim(),evidence});
-  if(error)throw error;
-  e.target.reset();$("volunteerDate").max=new Date().toISOString().slice(0,10);
+  if(error){if(evidence.length)await db.storage.from("member-files").remove(evidence.map(file=>file.path));throw error;}
+  e.target.reset();$("volunteerDate").max=mongoliaDateValue();
   volunteerText(status,"Хүсэлт амжилттай илгээгдлээ. Админ шалгасны дараа цаг тань хуримтлагдана.","good");
   await loadVolunteerArea();
  }catch(err){volunteerText(status,"Хүсэлт илгээхэд алдаа гарлаа: "+(err.message||"Алдаа"),"bad")}
