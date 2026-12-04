@@ -620,7 +620,7 @@ renderVideoContent();
    setMeta('meta[name="twitter:card"]',image?"summary_large_image":"summary");setMeta('meta[name="twitter:title"]',p.title||"Хүчирхэг хөвгүүд");setMeta('meta[name="twitter:description"]',description);if(image)setMeta('meta[name="twitter:image"]',image);
    let schema=document.getElementById("articleStructuredData");if(!schema){schema=document.createElement("script");schema.id="articleStructuredData";schema.type="application/ld+json";document.head.appendChild(schema)}
    const data={"@context":"https://schema.org","@type":"NewsArticle","headline":p.title||"Хүчирхэг хөвгүүдийн мэдээ","description":description,"mainEntityOfPage":{"@type":"WebPage","@id":canonical},"publisher":{"@type":"Organization","name":"Хүчирхэг хөвгүүд","url":"https://strongboys.mn"}};
-   if(image)data.image=[image];if(p.published_at)data.datePublished=new Date(p.published_at).toISOString();data.author=b.author?{"@type":"Person","name":b.author}:{"@type":"Organization","name":"Хүчирхэг хөвгүүд"};schema.textContent=JSON.stringify(data);
+   if(image)data.image=[image];if(p.published_at)data.datePublished=new Date(p.published_at).toISOString();if(p.updated_at)data.dateModified=new Date(p.updated_at).toISOString();data.inLanguage="mn";data.articleSection=p.category||"Мэдээ";data.isAccessibleForFree=true;data.author=b.author?{"@type":"Person","name":b.author}:{"@type":"Organization","name":"Хүчирхэг хөвгүүд"};schema.textContent=JSON.stringify(data);
   };
   const resetArticleSEO=()=>{
    document.title=homeTitle;document.querySelector('meta[name="description"]')?.setAttribute("content",homeDescription);
@@ -628,7 +628,7 @@ renderVideoContent();
    setMeta('meta[property="og:type"]',"website");setMeta('meta[property="og:title"]',homeTitle);setMeta('meta[property="og:description"]',homeDescription);setMeta('meta[property="og:url"]',"https://strongboys.mn/");
    setMeta('meta[name="twitter:card"]',"summary");setMeta('meta[name="twitter:title"]',homeTitle);setMeta('meta[name="twitter:description"]',homeDescription);document.getElementById("articleStructuredData")?.remove();
   };
-  const articleUrl=id=>{const u=new URL(location.href);u.searchParams.set("article",id);u.hash="news";return u.toString()};
+  const articleUrl=id=>{const u=new URL(location.href);u.searchParams.set("article",id);u.hash="";return u.toString()};
   const shareArticleUrl=id=>"https://abfqilamcajzdlamrrfs.supabase.co/functions/v1/news-share?id="+encodeURIComponent(id);
   function openArticle(id,updateUrl=true){
    const p=allNews.find(x=>x.id===id);if(!p)return;
