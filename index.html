@@ -608,11 +608,32 @@ renderVideoContent();
 
   const parseBody=raw=>{const marker="[[SB_NEWS_V2]]";if(!raw||!raw.startsWith(marker))return {content:raw||"",attachments:[],relatedUrl:"",author:""};try{const v=JSON.parse(raw.slice(marker.length));return {content:v.content||"",attachments:v.attachments||[],relatedUrl:v.relatedUrl||"",author:v.author||""}}catch{return {content:raw,attachments:[],relatedUrl:"",author:""}}};
   const modal=document.getElementById("articleModal"),articleContent=document.getElementById("articleContent");
+  const homeTitle="Хүчирхэг хөвгүүд | Хөгжлийн хөтөлбөр";
+  const homeDescription="Хүчирхэг хөвгүүд — өсвөр насны хөвгүүдийг жендэрийн хэвшмэл ойлголтын дарамтаас чөлөөлж, эрүүл харилцаа, сэтгэл зүйн тогтвортой байдал, хариуцлагатай оролцоог дэмжих хөтөлбөр.";
+  const setMeta=(selector,value)=>{let el=document.head.querySelector(selector);if(!el){el=document.createElement("meta");const m=selector.match(/\[(name|property)="([^"]+)"\]/);if(m)el.setAttribute(m[1],m[2]);document.head.appendChild(el)}el.setAttribute("content",value||"")};
+  const setArticleSEO=(p,b)=>{
+   const canonical=articleUrl(p.id).split("#")[0],description=String(p.summary||b.content||p.category||homeDescription).replace(/\s+/g," ").slice(0,300),image=safeHttpsUrl(p.cover_image_url);
+   document.title=(p.title||"Мэдээ")+" | Хүчирхэг хөвгүүд";
+   document.querySelector('meta[name="description"]')?.setAttribute("content",description);
+   let canonicalTag=document.querySelector('link[rel="canonical"]');if(!canonicalTag){canonicalTag=document.createElement("link");canonicalTag.rel="canonical";document.head.appendChild(canonicalTag)}canonicalTag.href=canonical;
+   setMeta('meta[property="og:type"]',"article");setMeta('meta[property="og:title"]',p.title||"Хүчирхэг хөвгүүд");setMeta('meta[property="og:description"]',description);setMeta('meta[property="og:url"]',canonical);if(image)setMeta('meta[property="og:image"]',image);
+   setMeta('meta[name="twitter:card"]',image?"summary_large_image":"summary");setMeta('meta[name="twitter:title"]',p.title||"Хүчирхэг хөвгүүд");setMeta('meta[name="twitter:description"]',description);if(image)setMeta('meta[name="twitter:image"]',image);
+   let schema=document.getElementById("articleStructuredData");if(!schema){schema=document.createElement("script");schema.id="articleStructuredData";schema.type="application/ld+json";document.head.appendChild(schema)}
+   const data={"@context":"https://schema.org","@type":"NewsArticle","headline":p.title||"Хүчирхэг хөвгүүдийн мэдээ","description":description,"mainEntityOfPage":{"@type":"WebPage","@id":canonical},"publisher":{"@type":"Organization","name":"Хүчирхэг хөвгүүд","url":"https://strongboys.mn"}};
+   if(image)data.image=[image];if(p.published_at)data.datePublished=new Date(p.published_at).toISOString();data.author=b.author?{"@type":"Person","name":b.author}:{"@type":"Organization","name":"Хүчирхэг хөвгүүд"};schema.textContent=JSON.stringify(data);
+  };
+  const resetArticleSEO=()=>{
+   document.title=homeTitle;document.querySelector('meta[name="description"]')?.setAttribute("content",homeDescription);
+   let canonicalTag=document.querySelector('link[rel="canonical"]');if(canonicalTag)canonicalTag.href="https://strongboys.mn/";
+   setMeta('meta[property="og:type"]',"website");setMeta('meta[property="og:title"]',homeTitle);setMeta('meta[property="og:description"]',homeDescription);setMeta('meta[property="og:url"]',"https://strongboys.mn/");
+   setMeta('meta[name="twitter:card"]',"summary");setMeta('meta[name="twitter:title"]',homeTitle);setMeta('meta[name="twitter:description"]',homeDescription);document.getElementById("articleStructuredData")?.remove();
+  };
   const articleUrl=id=>{const u=new URL(location.href);u.searchParams.set("article",id);u.hash="news";return u.toString()};
   const shareArticleUrl=id=>"https://abfqilamcajzdlamrrfs.supabase.co/functions/v1/news-share?id="+encodeURIComponent(id);
   function openArticle(id,updateUrl=true){
    const p=allNews.find(x=>x.id===id);if(!p)return;
    const b=parseBody(p.body),date=p.published_at?new Date(p.published_at).toLocaleDateString("mn-MN"):"";
+   setArticleSEO(p,b);
    const url=shareArticleUrl(id),canonicalUrl=articleUrl(id),shareUrl=encodeURIComponent(url),shareTitle=encodeURIComponent(p.title);
    const files=(b.attachments||[]).map(a=>{const fileUrl=safeHttpsUrl(a.url);return fileUrl?'<div class="article-file"><span>📎 '+escapeHtml(a.name)+'</span><a href="'+escapeHtml(fileUrl)+'" target="_blank" rel="noopener noreferrer" download>Файл нээх / татах ↗</a></div>':""}).join("");
    const coverUrl=safeHttpsUrl(p.cover_image_url),cover=coverUrl?'<img class="article-cover" src="'+escapeHtml(coverUrl)+'" alt="'+escapeHtml(p.title)+'">':"";
@@ -623,7 +644,7 @@ renderVideoContent();
    document.getElementById("copyArticleLink").onclick=async()=>{try{await navigator.clipboard.writeText(url);document.getElementById("copyArticleLink").textContent="Холбоос хуулагдлаа ✓"}catch{prompt("Мэдээний холбоосыг хуулна уу",url)}};
    document.getElementById("nativeShareArticle").onclick=async()=>{if(navigator.share){try{await navigator.share({title:p.title,text:p.summary||p.title,url})}catch(e){}}else{try{await navigator.clipboard.writeText(url);alert("Мэдээний холбоос хуулагдлаа.")}catch{prompt("Холбоос",url)}}};
   }
-  function closeArticle(updateUrl=true){modal.hidden=true;document.body.style.overflow="";if(updateUrl){const u=new URL(location.href);u.searchParams.delete("article");history.pushState({},"",u)}}
+  function closeArticle(updateUrl=true){modal.hidden=true;document.body.style.overflow="";resetArticleSEO();if(updateUrl){const u=new URL(location.href);u.searchParams.delete("article");history.pushState({},"",u)}}
   modal.querySelectorAll("[data-close-article]").forEach(x=>x.addEventListener("click",()=>closeArticle()));
   window.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeArticle()});
   window.addEventListener("popstate",()=>{const id=new URL(location.href).searchParams.get("article");if(id)openArticle(id,false);else closeArticle(false)});
