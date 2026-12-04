@@ -1,6 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://strongboys.mn/</loc></url>
-  <url><loc>https://strongboys.mn/?article=4939448b-1235-476d-92b9-bc6370231b2a</loc><lastmod>2026-11-28T06:36:07Z</lastmod></url>
-  <!-- Scheduled refresh keeps this sitemap synchronized with published news. -->
-</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://strongboys.mn/</loc></url><url><loc>https://strongboys.mn/?article=4939448b-1235-476d-92b9-bc6370231b2a</loc><lastmod>2026-11-28T06:36:07.405Z</lastmod></url></urlset>
