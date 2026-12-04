@@ -814,7 +814,7 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
  <div class="admin-form"><h3>Нийтэлсэн арга хэмжээ удирдах</h3><p class="muted">Арга хэмжээг устгахад тухайн арга хэмжээнд бүртгүүлсэн оролцогчдын бүртгэл мөн устна.</p><div id="adminEventList" class="empty">Арга хэмжээ ачаалж байна.</div></div>
 <form id="courseForm" class="admin-form"><h3>Шинэ сургалт үүсгэх</h3><label>Сургалтын нэр</label><input id="courseTitle" required maxlength="160"><label>Тайлбар</label><textarea id="courseDescription" maxlength="1200"></textarea><div class="row"><div><label>Чиглэл</label><select id="courseCategory"><option>Өөрийгөө таних</option><option>Сэтгэл хөдлөл ба сэтгэл зүй</option><option>Эрүүл, хүндлэлтэй харилцаа</option><option>Жендэрийн тэгш байдал</option><option>Манлайлал</option></select></div><div><label>Түвшин</label><select id="courseLevel"><option>Анхан шат</option><option>Дунд шат</option><option>Ахисан шат</option></select></div></div><label>Үргэлжлэх хугацаа (минут)</label><input id="courseMinutes" type="number" min="1" max="10000" value="30" required><label>Нүүр зурагны URL (заавал биш)</label><input id="courseCover" type="url" placeholder="https://..."><label class="poll-option"><input id="coursePublish" type="checkbox"> Үүсгэсний дараа нийтлэх</label><button class="btn gold" style="margin-top:12px">Сургалт үүсгэх</button></form>
 <form id="lessonForm" class="admin-form"><h3>Сургалтад хичээл нэмэх</h3><label>Сургалт сонгох</label><select id="lessonCourse" required><option value="">Сургалт сонгоно уу</option></select><label>Хичээлийн нэр</label><input id="lessonTitle" required maxlength="160"><label>Хичээлийн материал</label><textarea id="lessonContent" required placeholder="Хичээлийн агуулга, тайлбар, даалгавар..."></textarea><label>Видео холбоос (заавал биш)</label><input id="lessonVideo" type="url" placeholder="https://..."><label>Дараалал</label><input id="lessonOrder" type="number" value="1" min="1"><label class="poll-option"><input id="lessonPublish" type="checkbox" checked> Нийтлэх</label><button class="btn gold" style="margin-top:12px">Хичээл нэмэх</button></form><div class="admin-form"><h3>Сургалтын жагсаалт</h3><div id="adminCourseList" class="empty">Сургалтууд ачаалж байна.</div></div>
-<div class="admin-form"><h3>Гишүүдийн хүсэлт, эрхийн удирдлага</h3><p class="muted">Бүртгүүлсэн хүний төлөвийг баталгаажуулах эсвэл цуцлах боломжтой.</p><div id="memberList" class="empty">Гишүүдийн жагсаалт ачаалж байна.</div></div>
+<div class="admin-form"><h3>Гишүүдийн хүсэлт, эрхийн удирдлага</h3><p class="muted">Гишүүний төлөв, эрхийг удирдах, шаардлагатай үед бүртгэлийг түр хасах боломжтой. Хассан бүртгэлийг буцаан сэргээж болно.</p><label class="poll-option" style="margin:12px 0"><input id="showDeletedMembers" type="checkbox"> Хассан гишүүдийг харах</label><div id="memberList" class="empty">Гишүүдийн жагсаалт ачаалж байна.</div></div>
 </div>
 </div>
 <section class="admin-form" id="volunteerAdmin">
@@ -1235,40 +1235,70 @@ async function loadEvents(){
 }
 async function loadMembers(){
  const el=$("memberList");
- const {data,error}=await db.from("profiles").select("id,full_name,member_code,role,membership_status,created_at").order("created_at",{ascending:false});
+ if(!el||profile?.role!=="admin"||profile?.membership_status!=="approved")return;
+ const showDeleted=$("showDeletedMembers")?.checked===true;
+ let query=db.from("profiles").select("id,full_name,member_code,role,membership_status,created_at,deleted_at").order("created_at",{ascending:false});
+ query=showDeleted?query.not("deleted_at","is",null):query.is("deleted_at",null);
+ const {data,error}=await query;
  if(error){el.textContent=error.message;return}
  el.innerHTML="";
  for(const m of data||[]){
   const row=document.createElement("div");row.className="member-row";
   const details=document.createElement("div");
-  details.innerHTML="<b>"+esc(m.full_name||"Нэргүй гишүүн")+"</b><small>"+esc(m.member_code||"")+" · "+esc(m.role)+" · "+esc(statusText[m.membership_status]||m.membership_status)+"</small>";
+  details.innerHTML="<b>"+esc(m.full_name||"Нэргүй гишүүн")+"</b><small>"+esc(m.member_code||"")+" · "+esc(m.role)+" · "+(m.deleted_at?"Хассан бүртгэл":esc(statusText[m.membership_status]||m.membership_status))+"</small>";
   const controls=document.createElement("div");controls.className="member-actions";
-  const statusSelect=document.createElement("select");
-  statusSelect.innerHTML="<option value='pending'>Хүлээгдэж буй</option><option value='approved'>Батлах</option><option value='rejected'>Татгалзах</option><option value='suspended'>Түр зогсоох</option>";
-  statusSelect.value=m.membership_status;
-  const statusSave=document.createElement("button");statusSave.className="btn secondary";statusSave.textContent="Төлөв хадгалах";
-  statusSave.onclick=async()=>{statusSave.disabled=true;const {error}=await db.from("profiles").update({membership_status:statusSelect.value}).eq("id",m.id);statusSave.disabled=false;if(error)alert(error.message);else{alert("Гишүүний төлөв шинэчлэгдлээ.");await loadMembers()}};
-  controls.append(statusSelect,statusSave);
-  const roleSelect=document.createElement("select");
-  roleSelect.innerHTML="<option value='member'>Энгийн гишүүн</option><option value='admin'>Админ</option>";
-  roleSelect.value=m.role;
-  const roleSave=document.createElement("button");roleSave.className="btn gold";roleSave.textContent="Эрх хадгалах";
-  if(m.id===user.id){roleSelect.disabled=true;roleSave.disabled=true;roleSave.title="Өөрийн эрхийг өөрчлөх боломжгүй"}
-  roleSave.onclick=async()=>{
-   if(m.membership_status!=="approved"){alert("Эхлээд энэ гишүүний төлөвийг Батлах болгож хадгална уу.");return}
-   const action=roleSelect.value==="admin"?"админ болгох":"админ эрхийг нь цуцлах";
-   if(!confirm((m.full_name||"Энэ гишүүн")+"-ийг "+action+" уу?"))return;
-   roleSave.disabled=true;
-   const {error}=await db.rpc("set_member_role",{p_user_id:m.id,p_role:roleSelect.value});
-   roleSave.disabled=false;
-   if(error)alert("Эрх өөрчилж чадсангүй: "+error.message);
-   else{alert("Гишүүний эрх шинэчлэгдлээ.");await loadMembers()}
-  };
-  controls.append(roleSelect,roleSave);
+  if(m.deleted_at){
+   const restore=document.createElement("button");restore.type="button";restore.className="btn gold";restore.textContent="Сэргээх";
+   restore.onclick=async()=>{
+    if(!confirm((m.full_name||"Энэ гишүүн")+"-ий бүртгэлийг сэргээх үү? Сэргээсний дараа гишүүнчлэл дахин баталгаажуулах шаардлагатай."))return;
+    restore.disabled=true;
+    const {data:restored,error:restoreError}=await db.from("profiles").update({deleted_at:null,membership_status:"pending"}).eq("id",m.id).not("deleted_at","is",null).select("id").maybeSingle();
+    if(restoreError||!restored){alert("Бүртгэл сэргээж чадсангүй: "+(restoreError?.message||"Бүртгэл олдсонгүй."));restore.disabled=false;return}
+    alert("Гишүүний бүртгэл сэргээгдлээ. Баталгаажуулалтыг дахин хийнэ үү.");
+    await loadMembers();
+   };
+   controls.append(restore);
+  }else{
+   const statusSelect=document.createElement("select");
+   statusSelect.innerHTML="<option value='pending'>Хүлээгдэж буй</option><option value='approved'>Батлах</option><option value='rejected'>Татгалзах</option><option value='suspended'>Түр зогсоох</option>";
+   statusSelect.value=m.membership_status;
+   const statusSave=document.createElement("button");statusSave.type="button";statusSave.className="btn secondary";statusSave.textContent="Төлөв хадгалах";
+   statusSave.onclick=async()=>{statusSave.disabled=true;const {error}=await db.from("profiles").update({membership_status:statusSelect.value}).eq("id",m.id).is("deleted_at",null);statusSave.disabled=false;if(error)alert(error.message);else{alert("Гишүүний төлөв шинэчлэгдлээ.");await loadMembers()}};
+   controls.append(statusSelect,statusSave);
+   const roleSelect=document.createElement("select");
+   roleSelect.innerHTML="<option value='member'>Энгийн гишүүн</option><option value='admin'>Админ</option>";
+   roleSelect.value=m.role;
+   const roleSave=document.createElement("button");roleSave.type="button";roleSave.className="btn gold";roleSave.textContent="Эрх хадгалах";
+   if(m.id===user.id){roleSelect.disabled=true;roleSave.disabled=true;roleSave.title="Өөрийн эрхийг өөрчлөх боломжгүй"}
+   roleSave.onclick=async()=>{
+    if(m.membership_status!=="approved"){alert("Эхлээд энэ гишүүний төлөвийг Батлах болгож хадгална уу.");return}
+    const action=roleSelect.value==="admin"?"админ болгох":"админ эрхийг нь цуцлах";
+    if(!confirm((m.full_name||"Энэ гишүүн")+"-ийг "+action+" уу?"))return;
+    roleSave.disabled=true;
+    const {error}=await db.rpc("set_member_role",{p_user_id:m.id,p_role:roleSelect.value});
+    roleSave.disabled=false;
+    if(error)alert("Эрх өөрчилж чадсангүй: "+error.message);
+    else{alert("Гишүүний эрх шинэчлэгдлээ.");await loadMembers()}
+   };
+   controls.append(roleSelect,roleSave);
+   const remove=document.createElement("button");remove.type="button";remove.className="btn danger";remove.textContent="Устгах";
+   if(m.id===user.id){remove.disabled=true;remove.title="Өөрийн бүртгэлийг устгах боломжгүй"}
+   remove.onclick=async()=>{
+    if(m.id===user.id)return;
+    if(!confirm("“"+(m.full_name||"Нэргүй гишүүн")+"” гишүүний бүртгэлийг жагсаалтаас хасах уу? Бүртгэлийг бүрмөсөн устгахгүй бөгөөд дараа нь сэргээж болно."))return;
+    remove.disabled=true;
+    const {data:removed,error:removeError}=await db.from("profiles").update({deleted_at:new Date().toISOString(),membership_status:"suspended"}).eq("id",m.id).is("deleted_at",null).select("id").maybeSingle();
+    if(removeError||!removed){alert("Гишүүн хасаж чадсангүй: "+(removeError?.message||"Бүртгэл олдсонгүй."));remove.disabled=false;return}
+    alert("Гишүүнийг жагсаалтаас хаслаа. “Хассан гишүүдийг харах” хэсгээс сэргээж болно.");
+    await loadMembers();
+   };
+   controls.append(remove);
+  }
   row.append(details,controls);el.append(row);
  }
- if(!data?.length)el.textContent="Бүртгэлтэй гишүүн алга.";
+ if(!data?.length)el.textContent=showDeleted?"Хассан гишүүн алга.":"Бүртгэлтэй гишүүн алга.";
 }
+$("showDeletedMembers")?.addEventListener("change",loadMembers);
 
 const siteFieldDefs=[
  ["top_tagline","Дээд мөрийн бичвэр","text"],
