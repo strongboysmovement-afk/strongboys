@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://strongboys.mn/sitemap.xml
+Sitemap: https://strongboys.mn/news-sitemap.xml
