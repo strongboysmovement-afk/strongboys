@@ -632,7 +632,7 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
 }
 </style></head>
 <body>
-<header><div class="wrap head"><a class="brand" href="./index.html"><img src="./assets/logo.svg" alt="Хүчирхэг хөвгүүдийн албан ёсны лого"><span>ХҮЧИРХЭГ ХӨВГҮҮД<small>ГИШҮҮДИЙН ЦАХИМ БУЛАН</small></span></a><button type="button" id="memberMenuToggle" aria-label="Цэс нээх" aria-expanded="false">☰</button><nav id="memberNav" aria-label="Гишүүдийн үндсэн цэс"><a href="./index.html">Нүүр</a><a href="#dashboardArea">Миний самбар</a><a href="#calendarArea">Календарь</a><a href="#volunteerArea">Сайн дурын цаг</a><a href="#learningArea">Сургалт</a><a href="#announcementArea">Зарлал</a><a href="#pollArea">Санал асуулга</a><a href="#formsArea">Маягт</a><a href="#communityArea">Тайлан</a><a href="#memberChatArea">Мессеж</a><a href="./clubs-schools.html">Сургууль, клуб</a><a href="#adminPanel" id="adminNav" class="nav-admin hidden">Админ удирдлага</a></nav></div></header>
+<header><div class="wrap head"><a class="brand" href="./index.html"><img src="./assets/logo.svg" alt="Хүчирхэг хөвгүүдийн албан ёсны лого"><span>ХҮЧИРХЭГ ХӨВГҮҮД<small>ГИШҮҮДИЙН ЦАХИМ БУЛАН</small></span></a><button type="button" id="memberMenuToggle" aria-label="Цэс нээх" aria-expanded="false">☰</button><nav id="memberNav" aria-label="Гишүүдийн үндсэн цэс"><a href="./index.html">Нүүр</a><a href="#dashboardArea">Миний самбар</a><a href="#calendarArea">Календарь</a><a href="#volunteerArea">Сайн дурын цаг</a><a href="#learningArea">Сургалт</a><a href="#announcementArea">Зарлал</a><a href="#pollArea">Санал асуулга</a><a href="#formsArea">Маягт</a><a href="#communityArea">Тайлан</a><a href="#memberChatArea">Мессеж</a><a href="./clubs-schools.html">Сургууль, клуб</a><a href="#adminPanel" id="adminNav" class="nav-admin hidden">Админ удирдлага</a><a href="#journalistPanel" id="journalistNav" class="nav-admin hidden">Сэтгүүлчийн хэсэг</a></nav></div></header>
 <main class="wrap">
 <div class="intro"><h1>Гишүүдийн булан</h1><p>Нэг дороос бүртгэлээ удирдаж, зарлал уншиж, санал асуулгад оролцож, арга хэмжээнд бүртгүүлнэ.</p></div>
 <div class="layout">
@@ -752,6 +752,25 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
   <div id="memberPublicProfileContent"><div class="empty">Профайл ачаалж байна…</div></div>
  </div>
 </div>
+<section class="box hidden" id="journalistPanel">
+ <div class="admin-heading"><div><span class="eyebrow">РЕДАКЦЫН АЖЛЫН ОРЧИН</span><h2>Сэтгүүлчийн хэсэг</h2><p class="muted">Мэдээ, сурвалжилга болон видео бичлэгээ нийтэлж, өөрийн нийтэлсэн контентыг удирдана.</p></div></div>
+ <div class="admin-form"><h3>📰 Шинэ мэдээ нийтлэх</h3><form id="journalistNewsForm">
+ <label>Мэдээний гарчиг</label><input id="journalistNewsTitle" required maxlength="160">
+ <label>Товч тайлбар</label><textarea id="journalistNewsSummary" maxlength="500"></textarea>
+ <label>Мэдээний агуулга</label><textarea id="journalistNewsBody" required></textarea>
+ <label>Ангилал</label><select id="journalistNewsCategory"><option>Мэдээ</option><option>Сургалт</option><option>Үйл ажиллагаа</option><option>Зарлал</option></select>
+ <label>Нүүр зурагны URL (заавал биш)</label><input id="journalistNewsImage" type="url" placeholder="https://...">
+ <label>Эх сурвалж / зохиогч</label><input id="journalistNewsAuthor" maxlength="120" placeholder="Сэтгүүлчийн нэр">
+ <button class="btn gold" style="margin-top:12px">Мэдээ нийтлэх</button><div id="journalistNewsStatus" class="status" role="status"></div>
+ </form></div>
+ <div class="admin-form"><h3>🎬 Видео бичлэг нийтлэх</h3><form id="journalistVideoForm">
+ <label>Бичлэгийн гарчиг</label><input id="journalistVideoTitle" required maxlength="160">
+ <label>Товч тайлбар (заавал биш)</label><textarea id="journalistVideoSummary" maxlength="500"></textarea>
+ <label>YouTube, Vimeo эсвэл MP4 холбоос</label><input id="journalistVideoUrl" type="url" required placeholder="https://www.youtube.com/watch?v=...">
+ <button class="btn gold" style="margin-top:12px">Видео нийтлэх</button><div id="journalistVideoStatus" class="status" role="status"></div>
+ </form></div>
+ <div class="admin-form"><h3>Миний нийтэлсэн мэдээ, бичлэг</h3><div id="journalistOwnPosts" class="empty">Контент ачаалж байна…</div></div>
+</section>
 <section class="box hidden" id="adminPanel">
 <div class="admin-heading"><div><span class="eyebrow">АДМИНЫ АЖЛЫН ОРЧИН</span><h2>Админ удирдлага</h2><p class="muted">Хүсэлт шийдвэрлэх, контент удирдах, мэдээлэл шинэчлэх, тохиргоо хийх хэсгүүд тус тусдаа байрлана.</p></div></div><div class="status good">Админ эрх баталгаажлаа. Эндээс сайт дахь мэдээллийг удирдана.</div>
 <nav class="admin-workspace-tabs" id="adminWorkspaceTabs" aria-label="Админ удирдлагын цэс">
@@ -954,7 +973,7 @@ async function refresh(){const {data:{user:u}}=await db.auth.getUser();user=u;$(
 const {data:p,error}=await db.from("profiles").select("id,full_name,member_code,role,membership_status,created_at,deleted_at").eq("id",user.id).maybeSingle();if(error){$("profileStatus").textContent=error.message;return}if(p?.deleted_at){await db.auth.signOut();user=null;profile=null;$("logout").classList.add("hidden");$("authForm").classList.remove("hidden");$("adminPanel").classList.add("hidden");$("adminNav").classList.add("hidden");$("profileStatus").textContent="Таны гишүүний бүртгэл түр хасагдсан байна. Админтай холбогдоно уу.";msg("Таны гишүүний бүртгэл хасагдсан тул нэвтрэх эрх түр хаагдсан байна.",true);return}profile=p;
 await loadMemberProfile();await loadVolunteerArea();
 $("profileStatus").innerHTML="<b>"+esc(p?.full_name||user.email)+"</b><br>Гишүүний код: "+esc(p?.member_code||"Олгогдоогүй")+"<br>Төлөв: "+esc(statusText[p?.membership_status]||"Хүлээгдэж байна");
-const approved=p?.membership_status==="approved",admin=approved&&p?.role==="admin";$("adminPanel").classList.toggle("hidden",!admin);$("adminNav").classList.toggle("hidden",!admin);
+const approved=p?.membership_status==="approved",admin=approved&&p?.role==="admin",journalist=approved&&p?.role==="journalist";$("adminPanel").classList.toggle("hidden",!admin);$("adminNav").classList.toggle("hidden",!admin);$("journalistPanel").classList.toggle("hidden",!journalist);$("journalistNav").classList.toggle("hidden",!journalist);
 if(!approved){["announcements","polls","googleForms"].forEach(id=>$(id).textContent="Энэ хэсэг зөвхөн баталгаажсан гишүүдэд нээлттэй.");}
 if(!approved){
  $("reportStatus").textContent="Тайлан илгээх болон чат ашиглахын тулд админ гишүүнчлэлийг баталгаажуулна.";
@@ -970,7 +989,7 @@ if(!approved){
  }
 }
 await Promise.all([loadAnnouncements(),loadPolls(),loadForms(),loadEvents(),loadLearningCourses(),loadDashboard()]);
-if(admin){await loadMembers();await loadSiteEditor();await loadAdminPosts();await loadAdminVideos();await loadAdminAnnouncements();await loadAdminEvents();await loadAdminCourses();await loadVolunteerAdmin();}
+if(admin){await loadMembers();await loadSiteEditor();await loadAdminPosts();await loadAdminVideos();await loadAdminAnnouncements();await loadAdminEvents();await loadAdminCourses();await loadVolunteerAdmin();}if(journalist){await loadJournalistPosts();}
 }
 async function loadAnnouncements(){const el=$("announcements");if(!profile||profile.membership_status!=="approved")return;const {data,error}=await db.from("announcements").select("title,body,created_at").order("created_at",{ascending:false});el.innerHTML=error?esc(error.message):(data||[]).map(x=>'<article class="item"><small class="muted">'+new Date(x.created_at).toLocaleDateString("mn-MN")+'</small><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p></article>').join("")||'<div class="empty">Одоогоор зарлал алга.</div>'}
 async function loadAdminEvents(){
@@ -1266,13 +1285,13 @@ async function loadMembers(){
    statusSave.onclick=async()=>{statusSave.disabled=true;const {error}=await db.from("profiles").update({membership_status:statusSelect.value}).eq("id",m.id).is("deleted_at",null);statusSave.disabled=false;if(error)alert(error.message);else{alert("Гишүүний төлөв шинэчлэгдлээ.");await loadMembers()}};
    controls.append(statusSelect,statusSave);
    const roleSelect=document.createElement("select");
-   roleSelect.innerHTML="<option value='member'>Энгийн гишүүн</option><option value='admin'>Админ</option>";
+   roleSelect.innerHTML="<option value='member'>Энгийн гишүүн</option><option value='journalist'>Сэтгүүлч</option><option value='admin'>Админ</option>";
    roleSelect.value=m.role;
    const roleSave=document.createElement("button");roleSave.type="button";roleSave.className="btn gold";roleSave.textContent="Эрх хадгалах";
    if(m.id===user.id){roleSelect.disabled=true;roleSave.disabled=true;roleSave.title="Өөрийн эрхийг өөрчлөх боломжгүй"}
    roleSave.onclick=async()=>{
     if(m.membership_status!=="approved"){alert("Эхлээд энэ гишүүний төлөвийг Батлах болгож хадгална уу.");return}
-    const action=roleSelect.value==="admin"?"админ болгох":"админ эрхийг нь цуцлах";
+    const action=roleSelect.value==="admin"?"админ болгох":roleSelect.value==="journalist"?"сэтгүүлчийн эрх өгөх":"энгийн гишүүн болгох";
     if(!confirm((m.full_name||"Энэ гишүүн")+"-ийг "+action+" уу?"))return;
     roleSave.disabled=true;
     const {error}=await db.rpc("set_member_role",{p_user_id:m.id,p_role:roleSelect.value});
@@ -2159,4 +2178,48 @@ header nav#nav a.nav-admin:hover{background:#174b7a!important;color:#fff!importa
 (()=>{const svg=document.querySelector(".scene-landscape");if(!svg)return;const desktop="0 0 1600 700",mobile="760 0 840 700";const apply=()=>svg.setAttribute("viewBox",innerWidth<=760?mobile:desktop);apply();addEventListener("resize",apply,{passive:true});})();
 </script>
 
+<script id="journalist-workspace">
+async function loadJournalistPosts(){
+ const el=$("journalistOwnPosts");
+ if(!el||!user||profile?.membership_status!=="approved"||profile?.role!=="journalist")return;
+ const {data,error}=await db.from("posts").select("id,title,category,created_at,status").eq("author_id",user.id).order("created_at",{ascending:false}).limit(100);
+ if(error){el.textContent="Нийтэлсэн контент ачаалж чадсангүй: "+error.message;return}
+ el.innerHTML="";
+ for(const post of data||[]){
+  const row=document.createElement("article");row.className="item";
+  const title=document.createElement("b");title.textContent=post.title||"Гарчиггүй";
+  const meta=document.createElement("small");meta.className="muted";meta.textContent=(post.category==="Видео"?"Видео":"Мэдээ")+" · "+new Date(post.created_at).toLocaleString("mn-MN")+" · "+(post.status==="published"?"Нийтэлсэн":"Ноорог");
+  const del=document.createElement("button");del.type="button";del.className="btn danger";del.textContent="Устгах";
+  del.onclick=async()=>{if(!confirm("“"+post.title+"” контентыг устгах уу?"))return;del.disabled=true;const {error}=await db.from("posts").delete().eq("id",post.id).eq("author_id",user.id);if(error){alert("Устгаж чадсангүй: "+error.message);del.disabled=false;return}await loadJournalistPosts();};
+  row.append(title,meta,del);el.append(row);
+ }
+ if(!data?.length)el.textContent="Та одоогоор мэдээ, бичлэг нийтлээгүй байна.";
+}
+$("journalistNewsForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!user||profile?.role!=="journalist"||profile?.membership_status!=="approved"){alert("Сэтгүүлчийн эрх шаардлагатай.");return}
+ const form=e.currentTarget,button=form.querySelector("button"),status=$("journalistNewsStatus");button.disabled=true;status.textContent="Мэдээ нийтэлж байна…";status.className="status";
+ try{
+  const title=$("journalistNewsTitle").value.trim(),summary=$("journalistNewsSummary").value.trim(),content=$("journalistNewsBody").value.trim(),imageUrl=$("journalistNewsImage").value.trim()||null,author=$("journalistNewsAuthor").value.trim();
+  if(imageUrl&&!imageUrl.startsWith("https://"))throw new Error("Зургийн холбоос HTTPS байх шаардлагатай.");
+  const body=NEWS_BODY_MARKER+JSON.stringify({content,attachments:[],relatedUrl:"",author});
+  const {error}=await db.from("posts").insert({title,summary,body,category:$("journalistNewsCategory").value,cover_image_url:imageUrl,status:"published",published_at:new Date().toISOString(),author_id:user.id});
+  if(error)throw error;
+  form.reset();status.textContent="Мэдээ амжилттай нийтлэгдлээ.";status.className="status good";await loadJournalistPosts();
+ }catch(err){status.textContent="Нийтлэхэд алдаа гарлаа: "+err.message;status.className="status bad"}
+ finally{button.disabled=false}
+});
+$("journalistVideoForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!user||profile?.role!=="journalist"||profile?.membership_status!=="approved"){alert("Сэтгүүлчийн эрх шаардлагатай.");return}
+ const form=e.currentTarget,button=form.querySelector("button"),status=$("journalistVideoStatus"),url=$("journalistVideoUrl").value.trim();button.disabled=true;status.textContent="Видео нийтэлж байна…";status.className="status";
+ try{
+  if(!videoEmbedUrl(url))throw new Error("YouTube, Vimeo эсвэл .mp4 видеоны хүчинтэй HTTPS холбоос оруулна уу.");
+  const {error}=await db.from("posts").insert({title:$("journalistVideoTitle").value.trim(),summary:$("journalistVideoSummary").value.trim(),body:url,category:"Видео",status:"published",published_at:new Date().toISOString(),author_id:user.id});
+  if(error)throw error;
+  form.reset();status.textContent="Видео амжилттай нийтлэгдлээ.";status.className="status good";await loadJournalistPosts();
+ }catch(err){status.textContent="Нийтлэхэд алдаа гарлаа: "+err.message;status.className="status bad"}
+ finally{button.disabled=false}
+});
+</script>
 </body></html>
