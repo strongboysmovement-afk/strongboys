@@ -1,0 +1,74 @@
+name: Update search engine sitemaps
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-sitemaps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Generate sitemap files from published news
+        env:
+          SUPABASE_URL: https://abfqilamcajzdlamrrfs.supabase.co
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const site = "https://strongboys.mn";
+          const index = fs.readFileSync("index.html", "utf8");
+          const keyMatch = index.match(/createClient\("https:\/\/[^\"]+","([^\"]+)"\)/);
+          if (!keyMatch) throw new Error("Supabase public key was not found in index.html");
+          const key = keyMatch[1];
+          const endpoint = new URL(process.env.SUPABASE_URL + "/rest/v1/posts");
+          endpoint.searchParams.set("select", "id,title,category,published_at,updated_at,slug");
+          endpoint.searchParams.set("status", "eq.published");
+          endpoint.searchParams.set("order", "published_at.desc");
+          endpoint.searchParams.set("limit", "1000");
+          const escapeXml = (value) => String(value ?? "").replace(/[<>&'\"]/g, (c) => ({
+            "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;"
+          })[c]);
+          (async () => {
+            const response = await fetch(endpoint, { headers: { apikey: key, Authorization: "Bearer " + key } });
+            if (!response.ok) throw new Error("Supabase query failed: " + response.status);
+            const rows = await response.json();
+            const posts = rows.filter((p) => p.id && p.category !== "Видео" && p.slug !== "__site_content__");
+            const entries = ["<url><loc>" + site + "/</loc></url>", ...posts.map((p) => {
+              const loc = site + "/?article=" + encodeURIComponent(p.id);
+              const modified = p.updated_at || p.published_at;
+              return "<url><loc>" + escapeXml(loc) + "</loc>" + (modified ? "<lastmod>" + escapeXml(new Date(modified).toISOString()) + "</lastmod>" : "") + "</url>";
+            })];
+            const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries.join("") + "</urlset>\n";
+            fs.writeFileSync("sitemap.xml", sitemap);
+            const cutoff = Date.now() - 48 * 60 * 60 * 1000;
+            const recent = posts.filter((p) => p.title && p.published_at && new Date(p.published_at).getTime() >= cutoff);
+            const newsEntries = recent.map((p) => {
+              const loc = site + "/?article=" + encodeURIComponent(p.id);
+              return "<url><loc>" + escapeXml(loc) + "</loc><news:news><news:publication><news:name>Хүчирхэг хөвгүүд</news:name><news:language>mn</news:language></news:publication><news:publication_date>" + escapeXml(new Date(p.published_at).toISOString()) + "</news:publication_date><news:title>" + escapeXml(p.title) + "</news:title></news:news></url>";
+            });
+            const news = '<?xml version="1.0" encoding="UTF-8"?>\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">' + newsEntries.join("") + "</urlset>\n";
+            fs.writeFileSync("news-sitemap.xml", news);
+            console.log("Published articles in sitemap: " + posts.length);
+            console.log("Recent articles in news sitemap: " + recent.length);
+          })().catch((error) => { console.error(error); process.exit(1); });
+          NODE
+      - name: Commit sitemap updates
+        run: |
+          if git diff --quiet -- sitemap.xml news-sitemap.xml; then
+            echo "Sitemaps are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml news-sitemap.xml
+          git commit -m "Update search engine sitemaps"
+          git push
