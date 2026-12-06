@@ -19,21 +19,27 @@ main{padding:20px 0 40px}.game-layout{display:grid;grid-template-columns:minmax(
 </style></head>
 <body>
 <header><div class="wrap head"><a class="brand" href="./index.html">ХҮЧИРХЭГ ХӨВГҮҮД<small>ӨӨРЧЛӨЛТ БОЛ БИДНИЙ ГАРТ</small></a><a class="back" href="./index.html">← Үндсэн сайт</a></div></header>
-<div class="hero"><div class="wrap hero-row"><div><div class="eyebrow">2D EXPLORATION · СУРАЛЦАХ СИМУЛЯЦИ</div><h1>ӨӨРЧЛӨЛТ</h1><p>Дүрээ өөрөө удирдаж сургуулиар аял. Хүмүүстэй ярилцаж, тулгарсан асуудлыг шийдэн илүү аюулгүй орчин бүтээгээрэй.</p></div></div></div>
-<main class="wrap"><div class="game-layout"><section class="game-shell"><div class="canvas-wrap"><canvas id="world" width="960" height="600" aria-label="Дүрээ удирдан хөдөлгөх 2D сургуулийн тоглоом"></canvas><div class="hud"><span id="location">🏫 Сургуулийн хашаа</span><span id="counter">ДААЛГАВАР 0 / 3</span></div><div class="overlay" id="startOverlay"><div class="dialog"><span class="tag">ТОГЛООМ ЭХЭЛЛЭЭ</span><h2>Сургуулийн орчинд тавтай морил!</h2><p>Чи сурагчдын зөвлөлийн шинэ гишүүн. Сургуулиар чөлөөтэй явж, тэмдэгтэй хүмүүстэй ярилцан 3 даалгавар гүйцэтгээрэй.</p><p><b>Компьютер:</b> WASD эсвэл суман товчоор хөдөлнө. E эсвэл SPACE — ярилцах.</p><p><b>Утас:</b> Хашаан дотор очих газраа товшиж явж болно. Эсвэл доорх сумыг дарж хөдөлнө. ★ тэмдэгтэй сурагч дээр очоод ЯРИЛЦАХ товч дар.</p><p><b>Эхний алхам:</b> Доорх Тэмүүлэн рүү очоод ярилц.</p><button class="primary" id="startBtn">ТОГЛООМ ЭХЛҮҮЛЭХ →</button></div></div><div class="overlay hidden" id="dialogOverlay"><div class="dialog" id="dialogBox"></div></div></div><div class="mobile-controls"><div class="dpad"><button data-dir="up" aria-label="Дээш">▲</button><button data-dir="left" aria-label="Зүүн">◀</button><button data-dir="down" aria-label="Доош">▼</button><button data-dir="right" aria-label="Баруун">▶</button></div><button class="action-btn" id="interactBtn">ЯРИЛЦАХ<br>●</button></div><div class="hint"><span>⌨ WASD / ← ↑ ↓ → — Хөдөлгөөн</span><span>E / SPACE — Харилцах</span><span>★ — Даалгаврын дүр</span></div></section>
+<div class="hero"><div class="wrap hero-row"><div><div class="eyebrow">2D EXPLORATION · СУРАЛЦАХ СИМУЛЯЦИ</div><h1>ӨӨРЧЛӨЛТ</h1><p>Сургуулийн том хотхоноор чөлөөтэй аял. Барилга, номын сан, цайны газар, цэцэрлэгт хүрээлэн, спортын талбайгаар явж, хүмүүстэй уулзаарай.</p></div></div></div>
+<main class="wrap"><div class="game-layout"><section class="game-shell"><div class="canvas-wrap"><canvas id="world" width="960" height="600" aria-label="Дүрээ удирдан хөдөлгөх 2D сургуулийн тоглоом"></canvas><div class="hud"><span id="location">🏫 Сургуулийн хашаа</span><span id="counter">ДААЛГАВАР 0 / 3</span></div><div class="overlay" id="startOverlay"><div class="dialog"><span class="tag">ТОГЛООМ ЭХЭЛЛЭЭ</span><h2>Сургуулийн орчинд тавтай морил!</h2><p>Чи сурагчдын зөвлөлийн шинэ гишүүн. Сургуулиар чөлөөтэй явж, тэмдэгтэй хүмүүстэй ярилцан 3 даалгавар гүйцэтгээрэй.</p><p><b>Компьютер:</b> WASD эсвэл суман товчоор хөдөлнө. E эсвэл SPACE — ярилцах.</p><p><b>Утас:</b> Том хотхоны газрын зураг дотор товшиж яв. Доорх сумнуудаар ч хөдөлж болно. ★ тэмдэгтэй сурагч дээр очоод ЯРИЛЦАХ товч дар.</p><p><b>Эхний алхам:</b> Доорх Тэмүүлэн рүү очоод ярилц.</p><button class="primary" id="startBtn">ТОГЛООМ ЭХЛҮҮЛЭХ →</button></div></div><div class="overlay hidden" id="dialogOverlay"><div class="dialog" id="dialogBox"></div></div></div><div class="mobile-controls"><div class="dpad"><button data-dir="up" aria-label="Дээш">▲</button><button data-dir="left" aria-label="Зүүн">◀</button><button data-dir="down" aria-label="Доош">▼</button><button data-dir="right" aria-label="Баруун">▶</button></div><button class="action-btn" id="interactBtn">ЯРИЛЦАХ<br>●</button></div><div class="hint"><span>⌨ WASD / ← ↑ ↓ → — Хөдөлгөөн</span><span>E / SPACE — Харилцах</span><span>★ — Даалгаврын дүр</span></div></section>
 <aside class="side"><div class="card"><h3>Чиний зорилго</h3><div class="objective" id="objective">Сургуулийн хашаанд байгаа сурагчтай ярилцаж эхний даалгавраа аваарай.</div><div id="missionList"><div class="mission" id="m0"><b>1</b><span>Цахим дээрэлхэлт</span></div><div class="mission" id="m1"><b>2</b><span>Жендэрийн хэвшмэл ойлголт</span></div><div class="mission" id="m2"><b>3</b><span>Хувийн хил хязгаар</span></div></div></div><div class="card"><h3>Сургуулийн үзүүлэлт</h3><div class="meter"><div class="meter-line"><span>Аюулгүй байдал</span><b id="safeVal">50</b></div><div class="bar"><span id="safeBar"></span></div></div><div class="meter"><div class="meter-line"><span>Итгэлцэл</span><b id="trustVal">50</b></div><div class="bar"><span id="trustBar"></span></div></div><div class="meter"><div class="meter-line"><span>Тэгш оролцоо</span><b id="equalVal">50</b></div><div class="bar"><span id="equalBar"></span></div><p class="footnote">Үзүүлэлт нь тоглоомын сургалтын загвар болохоос бодит үнэлгээ биш.</p></div></div></aside></div></main>
 <script>
 const canvas=document.getElementById("world"),ctx=canvas.getContext("2d");
 // Older mobile browsers may not implement CanvasRenderingContext2D.roundRect.
 if(!ctx.roundRect){ctx.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.beginPath();this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();};}
-const W=960,H=600,keys={},touch={up:false,down:false,left:false,right:false};
-const player={x:470,y:505,r:13,speed:2.65,face:"up",step:0};let tapTarget=null,autoInteract=false;
+const W=2600,H=1900,VIEW_W=960,VIEW_H=600,keys={},touch={up:false,down:false,left:false,right:false};
+const camera={x:0,y:0};
+const player={x:1300,y:1510,r:13,speed:3.05,face:"up",step:0};let tapTarget=null,autoInteract=false;
 const stats={safe:50,trust:50,equal:50};let completed=0,activeDialog=false,started=false,nearby=null,lastTime=0;
 const people=[
-{x:265,y:310,name:"Тэмүүлэн",role:"Сурагч",color:"#d69b62",hair:"#26384b",mission:0,done:false,icon:"★"},
-{x:690,y:210,name:"Номин",role:"Сурагч",color:"#c98772",hair:"#332b35",mission:1,done:false,icon:"★"},
-{x:765,y:465,name:"Анужин",role:"Сурагч",color:"#e0b37e",hair:"#3d3030",mission:2,done:false,icon:"★"},
-{x:485,y:170,name:"Багш",role:"Зөвлөх багш",color:"#8aa7bd",hair:"#26384b",mission:-1,done:false,icon:"i"}
+{x:980,y:820,name:"Тэмүүлэн",role:"Сурагч",color:"#d69b62",hair:"#26384b",mission:0,done:false,icon:"★"},
+{x:1900,y:560,name:"Номин",role:"Сурагч",color:"#c98772",hair:"#332b35",mission:1,done:false,icon:"★"},
+{x:430,y:1390,name:"Анужин",role:"Сурагч",color:"#e0b37e",hair:"#3d3030",mission:2,done:false,icon:"★"},
+{x:1320,y:500,name:"Багш",role:"Зөвлөх багш",color:"#8aa7bd",hair:"#26384b",mission:-1,done:false,icon:"i"},
+{x:710,y:690,name:"Билгүүн",role:"Сурагч",color:"#7fa9c5",hair:"#332b35",mission:-1,done:false,icon:"•"},
+{x:1650,y:760,name:"Саруул",role:"Сурагч",color:"#d8a0a0",hair:"#3d3030",mission:-1,done:false,icon:"•"},
+{x:2130,y:1160,name:"Энхжин",role:"Сурагч",color:"#9bba8b",hair:"#26384b",mission:-1,done:false,icon:"•"},
+{x:1180,y:1270,name:"Мөнх",role:"Сурагч",color:"#c8a878",hair:"#332b35",mission:-1,done:false,icon:"•"},
+{x:520,y:1020,name:"Ариунзаяа",role:"Сурагч",color:"#b39acb",hair:"#3d3030",mission:-1,done:false,icon:"•"}
 ];
 const missions=[
 {tag:"ДААЛГАВАР 1 · ЦАХИМ ДЭЭРЭЛХЭЛТ",title:"Ангийн групп чат",story:"Манай ангийн чатад нэг сурагчийн зургийг зөвшөөрөлгүй тарааж, доромжилсон байна. Тэр сурагч чатаас гарч, сургуульдаа ирэх дургүй болжээ. Чи яаж туслах вэ?",choices:[
@@ -49,36 +55,46 @@ const missions=[
 {text:"Хардалт бол хайр гэж хэлээд тоохгүй байх.",result:"Хяналтыг хайр гэж зөвтгөх нь эрүүл бус зан үйлийг хэвийн мэт ойлгуулж болзошгүй.",s:-12,t:-8,e:-10},
 {text:"Итгэмжлэгдсэн насанд хүрэгч эсвэл сургуулийн зөвлөхтэй нууцлалыг хамгаалан холбох.",result:"Аюулгүй байдлыг үнэлж, мэргэжлийн дэмжлэг авах боломж нээх нь зөв алхам. Тухайн хүний оролцоо, нууцлалыг хүндэтгээрэй.",s:10,t:10,e:8}]}
 ];
-const obstacles=[{x:0,y:0,w:960,h:38},{x:0,y:0,w:34,h:600},{x:926,y:0,w:34,h:600},{x:0,y:566,w:960,h:34},{x:70,y:75,w:255,h:125},{x:635,y:70,w:250,h:125},{x:390,y:70,w:170,h:82},{x:95,y:430,w:175,h:65},{x:390,y:390,w:180,h:60},{x:650,y:355,w:200,h:55}];
+const obstacles=[
+{x:180,y:180,w:390,h:250},{x:1000,y:160,w:520,h:260},{x:1810,y:210,w:430,h:250},
+{x:250,y:900,w:360,h:260},{x:1750,y:900,w:470,h:300},{x:1000,y:1240,w:380,h:180}
+];
 function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
 function drawTree(x,y){ctx.fillStyle="#77563b";ctx.fillRect(x-5,y,10,24);ctx.fillStyle="#4d895f";ctx.beginPath();ctx.arc(x,y-8,23,0,Math.PI*2);ctx.fill();ctx.fillStyle="#6aa16e";ctx.beginPath();ctx.arc(x-10,y-15,12,0,Math.PI*2);ctx.fill();}
 function drawBuilding(x,y,w,h,title,windows=3){rounded(x+5,y+8,w,h,10,"#7790a1");rounded(x,y,w,h,10,"#f3ead7","#d3c7b2");ctx.fillStyle="#174b7a";ctx.beginPath();ctx.moveTo(x-12,y+12);ctx.lineTo(x+w/2,y-24);ctx.lineTo(x+w+12,y+12);ctx.closePath();ctx.fill();ctx.fillStyle="#fff";ctx.font="bold 14px Inter";ctx.textAlign="center";ctx.fillText(title,x+w/2,y+38);for(let i=0;i<windows;i++){rounded(x+18+i*(w-50)/(windows-1||1),y+55,30,27,4,"#8db8cf","#dce9ef")}rounded(x+w/2-15,y+h-48,30,48,5,"#a77b51");}
-function drawWorld(){ctx.clearRect(0,0,W,H);ctx.fillStyle="#9fc391";ctx.fillRect(0,0,W,H);
- // tiled courtyard paths
- ctx.fillStyle="#d8d0b7";ctx.fillRect(330,0,300,600);ctx.fillRect(0,250,960,125);ctx.fillRect(420,200,120,400);
- ctx.strokeStyle="#c2b99f";ctx.lineWidth=2;for(let y=0;y<600;y+=42){ctx.beginPath();ctx.moveTo(330,y);ctx.lineTo(630,y);ctx.stroke()}for(let x=0;x<960;x+=48){ctx.beginPath();ctx.moveTo(x,250);ctx.lineTo(x,375);ctx.stroke()}
- // lawn detail
- for(let i=0;i<22;i++){let x=42+(i*137)%870,y=45+(i*83)%500;if((x<315&&y<210)||(x>640&&y<205))continue;ctx.fillStyle="#8bb77d";ctx.fillRect(x,y,3,3)}
- drawBuilding(70,75,255,125,"НОМЫН САН",3);drawBuilding(635,70,250,125,"СУРГАЛТЫН ӨРӨӨ",3);drawBuilding(390,70,170,82,"СУРГУУЛЬ",2);
- // garden and trees
- [[55,250],[295,220],[360,470],[600,465],[900,270],[890,520],[55,500],[610,225]].forEach(p=>drawTree(...p));
- // benches
- [[130,390],[700,320],[450,510]].forEach(([x,y])=>{rounded(x,y,72,15,5,"#9a7049");ctx.fillStyle="#745238";ctx.fillRect(x+7,y+15,7,12);ctx.fillRect(x+58,y+15,7,12)});
- // goal markers + characters
- people.forEach(p=>{if(p.done)return;ctx.fillStyle="#f3cf71";ctx.beginPath();ctx.arc(p.x,p.y-34,13,0,Math.PI*2);ctx.fill();ctx.fillStyle="#183a5c";ctx.font="bold 14px Inter";ctx.textAlign="center";ctx.fillText(p.icon,p.x,p.y-29);drawPerson(p.x,p.y,p.color,p.hair,false,0);ctx.fillStyle="#17324d";ctx.font="bold 12px Inter";ctx.fillText(p.name,p.x,p.y+27)});
+function drawWorld(){
+ ctx.clearRect(0,0,VIEW_W,VIEW_H);ctx.fillStyle="#9fc391";ctx.fillRect(0,0,VIEW_W,VIEW_H);
+ camera.x=Math.max(0,Math.min(W-VIEW_W,player.x-VIEW_W/2));camera.y=Math.max(0,Math.min(H-VIEW_H,player.y-VIEW_H/2));
+ ctx.save();ctx.translate(-camera.x,-camera.y);
+ ctx.fillStyle="#a6c995";ctx.fillRect(0,0,W,H);
+ // Road network and sidewalks
+ ctx.fillStyle="#777f82";ctx.fillRect(0,630,W,62);ctx.fillRect(0,1420,W,58);ctx.fillRect(900,0,62,H);ctx.fillRect(1680,0,62,H);
+ ctx.strokeStyle="#eee6c9";ctx.lineWidth=4;ctx.setLineDash([24,22]);[660,1450].forEach(y=>{ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()});[930,1710].forEach(x=>{ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()});ctx.setLineDash([]);
+ ctx.fillStyle="#d8d0b7";ctx.fillRect(760,850,1050,500);ctx.fillRect(970,420,620,300);
+ for(let y=860;y<1350;y+=48){ctx.strokeStyle="#c3b99f";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(760,y);ctx.lineTo(1810,y);ctx.stroke()}
+ drawBuilding(180,180,390,250,"УРЛАГИЙН ТӨВ",4);drawBuilding(1000,160,520,260,"ЕРӨНХИЙ БОЛОВСРОЛЫН СУРГУУЛЬ",5);drawBuilding(1810,210,430,250,"НОМЫН САН",4);drawBuilding(250,900,360,260,"СУРГУУЛИЙН ЦАЙНЫ ГАЗАР",4);drawBuilding(1750,900,470,300,"СПОРТ ЗААЛ",4);drawBuilding(1000,1240,380,180,"СУРАГЧДЫН КЛУБ",4);
+ // Sports field
+ rounded(1850,1320,560,330,22,"#6ca777","#e8f1df");ctx.strokeStyle="#eaf3df";ctx.lineWidth=4;ctx.strokeRect(1880,1350,500,270);ctx.beginPath();ctx.moveTo(2130,1350);ctx.lineTo(2130,1620);ctx.stroke();ctx.beginPath();ctx.arc(2130,1485,62,0,Math.PI*2);ctx.stroke();
+ // Basketball court and park pond
+ rounded(250,1330,430,290,18,"#c99562","#f5e8d3");ctx.strokeStyle="#fff0d8";ctx.lineWidth=4;ctx.strokeRect(275,1355,380,240);ctx.beginPath();ctx.moveTo(465,1355);ctx.lineTo(465,1595);ctx.stroke();ctx.beginPath();ctx.arc(465,1475,48,0,Math.PI*2);ctx.stroke();
+ rounded(700,280,220,260,55,"#80b6c4","#d7eee8");ctx.fillStyle="#9ed0d7";ctx.beginPath();ctx.ellipse(810,410,75,95,0,0,Math.PI*2);ctx.fill();
+ [[780,930],[1500,970],[1450,560],[700,1530],[2320,800],[1100,980]].forEach(([x,y])=>{rounded(x,y,76,15,5,"#9a7049");ctx.fillStyle="#745238";ctx.fillRect(x+7,y+15,7,12);ctx.fillRect(x+62,y+15,7,12)});
+ for(let i=0;i<46;i++){let x=130+(i*173)%2320,y=520+(i*127)%1120;if((x>160&&x<590&&y>170&&y<450)||(x>990&&x<1540&&y>150&&y<450)||(x>1800&&x<2250&&y>200&&y<470)||(x>1750&&x<2240&&y>900&&y<1220))continue;drawTree(x,y)}
+ for(let i=0;i<14;i++){let x=120+(i*181)%2300,y=600+(i*97)%1050;ctx.fillStyle="#596d70";ctx.fillRect(x-3,y-18,6,24);ctx.fillStyle="#f5e7a8";ctx.beginPath();ctx.arc(x,y-20,7,0,Math.PI*2);ctx.fill()}
+ people.forEach(p=>{if(p.done)return;ctx.fillStyle=p.mission>=0?"#f3cf71":"#e8f0f4";ctx.beginPath();ctx.arc(p.x,p.y-34,13,0,Math.PI*2);ctx.fill();ctx.fillStyle="#183a5c";ctx.font="bold 14px Inter";ctx.textAlign="center";ctx.fillText(p.icon,p.x,p.y-29);drawPerson(p.x,p.y,p.color,p.hair,false,0);ctx.fillStyle="#17324d";ctx.font="bold 12px Inter";ctx.fillText(p.name,p.x,p.y+27)});
  drawPerson(player.x,player.y,"#2b6c9d","#26384b",true,player.step);
- // nearby prompt
- if(tapTarget&&!activeDialog){ctx.strokeStyle="#ffffff";ctx.lineWidth=3;ctx.beginPath();ctx.arc(tapTarget.x,tapTarget.y,10,0,Math.PI*2);ctx.stroke();}if(nearby&&!activeDialog){rounded(player.x-75,player.y-65,150,27,9,"#102b4e");ctx.fillStyle="#fff";ctx.font="bold 11px Inter";ctx.textAlign="center";ctx.fillText("E  ·  ЯРИЛЦАХ",player.x,player.y-47)}
-}
-function drawPerson(x,y,shirt,hair,isPlayer,step){ctx.save();ctx.translate(x,y);let bob=isPlayer&&Math.abs(step)>0?Math.sin(step)*2:0;ctx.fillStyle="#25384b22";ctx.beginPath();ctx.ellipse(0,12,14,6,0,0,Math.PI*2);ctx.fill();ctx.translate(0,bob);
+ if(tapTarget&&!activeDialog){ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.beginPath();ctx.arc(tapTarget.x,tapTarget.y,13,0,Math.PI*2);ctx.stroke()}
+ if(nearby&&!activeDialog){rounded(player.x-75,player.y-65,150,27,9,"#102b4e");ctx.fillStyle="#fff";ctx.font="bold 11px Inter";ctx.textAlign="center";ctx.fillText("E  ·  ЯРИЛЦАХ",player.x,player.y-47)}
+ ctx.restore();
+}function drawPerson(x,y,shirt,hair,isPlayer,step){ctx.save();ctx.translate(x,y);let bob=isPlayer&&Math.abs(step)>0?Math.sin(step)*2:0;ctx.fillStyle="#25384b22";ctx.beginPath();ctx.ellipse(0,12,14,6,0,0,Math.PI*2);ctx.fill();ctx.translate(0,bob);
  // legs
  ctx.strokeStyle="#26394c";ctx.lineWidth=6;ctx.lineCap="round";let swing=isPlayer?Math.sin(step)*4:0;ctx.beginPath();ctx.moveTo(-4,4);ctx.lineTo(-5+swing,13);ctx.moveTo(4,4);ctx.lineTo(5-swing,13);ctx.stroke();
  // body
  rounded(-10,-13,20,22,7,shirt);ctx.fillStyle="#e9b88f";ctx.beginPath();ctx.arc(0,-22,10,0,Math.PI*2);ctx.fill();ctx.fillStyle=hair;ctx.beginPath();ctx.arc(0,-25,10,Math.PI,Math.PI*2);ctx.lineTo(9,-22);ctx.quadraticCurveTo(0,-31,-9,-22);ctx.fill();
  ctx.fillStyle="#273747";ctx.beginPath();ctx.arc(-3,-22,1.1,0,Math.PI*2);ctx.arc(3,-22,1.1,0,Math.PI*2);ctx.fill();ctx.restore();}
 function updateMeters(){for(const [k,id] of [["safe","safe"],["trust","trust"],["equal","equal"]]){document.getElementById(id+"Val").textContent=stats[k];document.getElementById(id+"Bar").style.width=stats[k]+"%"}document.getElementById("counter").textContent="ДААЛГАВАР "+completed+" / 3";missions.forEach((m,i)=>{const el=document.getElementById("m"+i);if(people[i].done){el.classList.add("done");el.querySelector("b").textContent="✓"}})}
-function move(dt){if(!started||activeDialog)return;let dx=0,dy=0;if(keys.ArrowLeft||keys.a||touch.left)dx--;if(keys.ArrowRight||keys.d||touch.right)dx++;if(keys.ArrowUp||keys.w||touch.up)dy--;if(keys.ArrowDown||keys.s||touch.down)dy++;if(!dx&&!dy&&tapTarget){let tx=tapTarget.x-player.x,ty=tapTarget.y-player.y,dist=Math.hypot(tx,ty);if(dist<8)tapTarget=null;else{dx=tx/dist;dy=ty/dist;}}if(dx&&dy){dx*=.707;dy*=.707}if(dx||dy){player.face=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");player.step+=dt*.012;let nx=player.x+dx*player.speed*dt/16,ny=player.y+dy*player.speed*dt/16;if(!blocked(nx,player.y))player.x=nx;if(!blocked(player.x,ny))player.y=ny;}nearby=null;let min=72;people.forEach(p=>{if(p.done)return;let d=Math.hypot(p.x-player.x,p.y-player.y);if(d<min){min=d;nearby=p}});if(autoInteract&&nearby){autoInteract=false;tapTarget=null;interact()}document.getElementById("location").textContent=player.y<230?"🏫 Сургуулийн байр":player.x<330?"🌳 Номын сангийн талбай":player.x>630?"🤝 Сурагчдын уулзах хэсэг":"🏫 Сургуулийн хашаа";}
-function blocked(x,y){if(x<50||x>910||y<45||y>550)return true;return obstacles.slice(4).some(o=>x>o.x-17&&x<o.x+o.w+17&&y>o.y-12&&y<o.y+o.h+12)}
+function move(dt){if(!started||activeDialog)return;let dx=0,dy=0;if(keys.ArrowLeft||keys.a||touch.left)dx--;if(keys.ArrowRight||keys.d||touch.right)dx++;if(keys.ArrowUp||keys.w||touch.up)dy--;if(keys.ArrowDown||keys.s||touch.down)dy++;if(!dx&&!dy&&tapTarget){let tx=tapTarget.x-player.x,ty=tapTarget.y-player.y,dist=Math.hypot(tx,ty);if(dist<10)tapTarget=null;else{dx=tx/dist;dy=ty/dist;}}if(dx&&dy){dx*=.707;dy*=.707}if(dx||dy){player.face=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");player.step+=dt*.012;let nx=player.x+dx*player.speed*dt/16,ny=player.y+dy*player.speed*dt/16;if(!blocked(nx,player.y))player.x=nx;if(!blocked(player.x,ny))player.y=ny;}nearby=null;let min=72;people.forEach(p=>{if(p.done)return;let d=Math.hypot(p.x-player.x,p.y-player.y);if(d<min){min=d;nearby=p}});if(autoInteract&&nearby){autoInteract=false;tapTarget=null;interact()}document.getElementById("location").textContent=player.y<620?"🏫 Сургуулийн төв":player.y>1300&&player.x>1800?"⚽ Спортын талбай":player.x<700?"🌳 Цэцэрлэгт хүрээлэн":player.x>1750?"📚 Номын сан, спорт заал":"🏫 Сургуулийн хотхон";}
+function blocked(x,y){if(x<125||x>2475||y<125||y>1755)return true;return obstacles.some(o=>x>o.x-17&&x<o.x+o.w+17&&y>o.y-12&&y<o.y+o.h+12)}
 function interact(){if(!started||activeDialog)return;if(!nearby){const target=people.filter(p=>!p.done&&p.mission>=0).sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];if(target){tapTarget={x:target.x,y:target.y};autoInteract=true;document.getElementById("objective").textContent=target.name+" руу автоматаар ойртож байна. Ойртмогц ярилцлага нээгдэнэ.";}else{document.getElementById("objective").textContent="Одоогоор ярилцах даалгавар үлдээгүй байна."}return}if(nearby.mission<0){showGuide();return}showMission(nearby)}
 function showGuide(){activeDialog=true;const el=document.getElementById("dialogOverlay");el.classList.remove("hidden");document.getElementById("dialogBox").innerHTML='<span class="tag">ЗӨВЛӨХ БАГШ</span><h2>Сайн байна уу!</h2><p>Сурагчидтай тайван ярилцаж, асуудлыг нууцлалтай, аюулгүй аргаар шийдвэрлэх нь чухал. ★ тэмдэгтэй гурван сурагчтай ярилцаарай.</p><button class="primary" id="closeDialog">Ойлголоо</button>';document.getElementById("closeDialog").addEventListener("pointerup",e=>{e.preventDefault();closeDialog()})}
 function showMission(person){activeDialog=true;const m=missions[person.mission],el=document.getElementById("dialogOverlay");el.classList.remove("hidden");document.getElementById("dialogBox").innerHTML='<span class="tag">'+m.tag+'</span><h2>'+person.name+' — '+m.title+'</h2><p>'+m.story+'</p><div id="answers">'+m.choices.map((c,i)=>'<button class="dialog-choice" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. '+c.text+'</button>').join("")+'</div><div id="answerResult"></div>';document.querySelectorAll("[data-answer]").forEach(btn=>{const choose=e=>{e.preventDefault();if(btn.dataset.answered)return;btn.dataset.answered="1";answer(person,Number(btn.dataset.answer))};btn.addEventListener("pointerup",choose);btn.addEventListener("click",choose)});}
@@ -93,8 +109,8 @@ const interactButton=document.getElementById("interactBtn");
 interactButton.addEventListener("pointerup",e=>{e.preventDefault();interact()});
 interactButton.addEventListener("click",interact);
 // Tap/click an open spot in the schoolyard to walk there (especially useful on phones).
-canvas.addEventListener("pointerdown",e=>{if(!started||activeDialog)return;const r=canvas.getBoundingClientRect();tapTarget={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};});
-function startGame(e){if(e){e.preventDefault();e.stopPropagation()}if(started)return;started=true;document.getElementById("startOverlay").classList.add("hidden");document.getElementById("objective").textContent="★ тэмдэгтэй Тэмүүлэн рүү оч. Түүнтэй ойртоод E эсвэл ЯРИЛЦАХ товч дар.";}
+canvas.addEventListener("pointerdown",e=>{if(!started||activeDialog)return;const r=canvas.getBoundingClientRect();tapTarget={x:(e.clientX-r.left)*VIEW_W/r.width+camera.x,y:(e.clientY-r.top)*VIEW_H/r.height+camera.y};});
+function startGame(e){if(e){e.preventDefault();e.stopPropagation()}if(started)return;started=true;document.getElementById("startOverlay").classList.add("hidden");document.getElementById("objective").textContent="Том хотхон доторх ★ тэмдэгтэй сурагчидтай уулз. Дэлгэцэн дээр товшиж чиглэлээ сонго.";}
 const startButton=document.getElementById("startBtn");
 startButton.onclick=startGame;
 startButton.addEventListener("touchend",startGame,{passive:false});
