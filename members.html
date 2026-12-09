@@ -632,7 +632,7 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
 }
 </style></head>
 <body>
-<header><div class="wrap head"><a class="brand" href="./index.html"><img src="./assets/logo.svg" alt="Хүчирхэг хөвгүүдийн албан ёсны лого"><span>ХҮЧИРХЭГ ХӨВГҮҮД<small>ГИШҮҮДИЙН ЦАХИМ БУЛАН</small></span></a><button type="button" id="memberMenuToggle" aria-label="Цэс нээх" aria-expanded="false">☰</button><nav id="memberNav" aria-label="Гишүүдийн үндсэн цэс"><a href="./index.html">Нүүр хуудас</a><a href="#dashboardArea">Миний самбар</a><a href="#calendarArea">Календарь</a><a href="#volunteerArea">Сайн дурын цаг</a><a href="#learningArea">Сургалтууд</a><a href="#announcementArea">Зарлал</a><a href="#pollArea">Санал асуулга</a><a href="#formsArea">Маягт</a><a href="#communityArea">Тайлан</a><a href="#memberChatArea">Мессеж</a><a href="./clubs-schools.html">Сургууль, клуб</a><a href="#adminPanel" id="adminNav" class="nav-admin hidden">Админ удирдлага</a><a href="#journalistPanel" id="journalistNav" class="nav-admin hidden">Сэтгүүлчийн хэсэг</a></nav></div></header>
+<header><div class="wrap head"><a class="brand" href="./index.html"><img src="./assets/logo.svg" alt="Хүчирхэг хөвгүүдийн албан ёсны лого"><span>ХҮЧИРХЭГ ХӨВГҮҮД<small>ГИШҮҮДИЙН ЦАХИМ БУЛАН</small></span></a><button type="button" id="memberMenuToggle" aria-label="Цэс нээх" aria-expanded="false">☰</button><nav id="memberNav" aria-label="Гишүүдийн үндсэн цэс"><a href="./index.html">Нүүр хуудас</a><a href="#dashboardArea">Миний самбар</a><a href="#calendarArea">Календарь</a><a href="#volunteerArea">Сайн дурын ажлын цаг</a><a href="#learningArea">Сургалтууд</a><a href="#announcementArea">Зарлал</a><a href="#pollArea">Санал асуулга</a><a href="#formsArea">Маягт</a><a href="#communityArea">Тайлан</a><a href="#memberChatArea">Мессеж</a><a href="./clubs-schools.html">Сургууль, клуб</a><a href="#adminPanel" id="adminNav" class="nav-admin hidden">Админ удирдлага</a><a href="#journalistPanel" id="journalistNav" class="nav-admin hidden">Сэтгүүлчийн хэсэг</a></nav></div></header>
 <main class="wrap">
 <div class="intro"><h1>Гишүүдийн орчин</h1><p>Эндээс өөрийн мэдээллээ шинэчилж, зарлал уншиж, санал асуулгад оролцон, арга хэмжээнд бүртгүүлээрэй.</p></div>
 <div class="layout">
@@ -858,7 +858,7 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-if(!window.supabase){$("authMessage").textContent="Нэвтрэлтийн үйлчилгээ ачаалсангүй. Интернэт холболтоо шалгаад хуудсыг дахин нээнэ үү.";throw new Error("Supabase client library did not load");}
+if(!window.supabase){$("authMessage").textContent="Нэвтрэх хэсэг одоогоор холбогдож чадсангүй. Интернэтээ шалгаад хуудсаа дахин ачаалаарай.";throw new Error("Supabase client library did not load");}
 const db=window.supabase.createClient("https://abfqilamcajzdlamrrfs.supabase.co","sb_publishable_aHhBHFnEvuYsnxerEaFywQ_toRHrdZ5");
 let mode="login",user=null,profile=null;
 const $=id=>document.getElementById(id);
@@ -898,9 +898,9 @@ const statusText={pending:"Баталгаажуулалт хүлээж байн�
 function msg(t,bad=false){$("authMessage").textContent=t;$("authMessage").className="status "+(bad?"bad":"")}
 $("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
 function setMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("signupTab").classList.toggle("active",m==="signup");$("nameField").classList.toggle("hidden",m!=="signup");$("fullName").required=m==="signup";$("authSubmit").textContent=m==="login"?"Нэвтрэх":"Гишүүнээр элсэх";$("password").autocomplete=m==="login"?"current-password":"new-password"}
-$("authForm").onsubmit=async e=>{e.preventDefault();$("authSubmit").disabled=true;try{const email=$("email").value.trim(),password=$("password").value;let r;if(mode==="signup"){if(!$("fullName").value.trim())throw new Error("Овог, нэрээ оруулна уу.");r=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{full_name:$("fullName").value.trim()}}});if(r.error)throw r.error;msg(r.data.session?"Бүртгэл амжилттай. Гишүүнчлэл баталгаажихыг хүлээнэ үү.":"Бүртгэл үүслээ. И-мэйлээ баталгаажуулаад нэвтэрнэ үү.");}else{r=await db.auth.signInWithPassword({email,password});if(r.error)throw r.error;msg("Амжилттай нэвтэрлээ.");await refresh()}}catch(err){msg(err.message||"Алдаа гарлаа.",true)}finally{$("authSubmit").disabled=false}};
-$("forgotPassword").onclick=async()=>{const email=$("email").value.trim();if(!email){msg("Нууц үг сэргээх и-мэйл хаягаа эхлээд оруулна уу.",true);$("email").focus();return}const b=$("forgotPassword");b.disabled=true;try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;msg("Нууц үг сэргээх холбоосыг таны и-мэйл рүү илгээлээ. Ирсэн захидлын холбоосыг нээгээд шинэ нууц үгээ тохируулна уу.")}catch(err){msg(err.message||"Сэргээх хүсэлт илгээж чадсангүй.",true)}finally{b.disabled=false}};
-$("recoveryForm").onsubmit=async e=>{e.preventDefault();const password=$("newPassword").value;if(password.length<8){msg("Нууц үг 8-аас доошгүй тэмдэгт байх ёстой.",true);return}const {error}=await db.auth.updateUser({password});if(error){msg(error.message,true);return}$("recoveryForm").classList.add("hidden");$("authForm").classList.remove("hidden");$("forgotPassword").classList.remove("hidden");msg("Нууц үг амжилттай шинэчлэгдлээ. Шинэ нууц үгээрээ нэвтэрнэ үү.")};
+$("authForm").onsubmit=async e=>{e.preventDefault();$("authSubmit").disabled=true;try{const email=$("email").value.trim(),password=$("password").value;let r;if(mode==="signup"){if(!$("fullName").value.trim())throw new Error("Овог, нэрээ бичнэ үү.");r=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{full_name:$("fullName").value.trim()}}});if(r.error)throw r.error;msg(r.data.session?"Бүртгэл тань амжилттай үүслээ. Манай баг гишүүнчлэлийг тань баталгаажуулах хүртэл түр хүлээгээрэй.":"Бүртгэл үүслээ. И-мэйлээ шалгаад баталгаажуулах холбоосоор орсны дараа нэвтэрнэ үү.");}else{r=await db.auth.signInWithPassword({email,password});if(r.error)throw r.error;msg("Тавтай морил! Амжилттай нэвтэрлээ.");await refresh()}}catch(err){msg(err.message||"Уучлаарай, алдаа гарлаа. Дахин оролдоно уу.",true)}finally{$("authSubmit").disabled=false}};
+$("forgotPassword").onclick=async()=>{const email=$("email").value.trim();if(!email){msg("Эхлээд бүртгэлтэй и-мэйл хаягаа оруулна уу.",true);$("email").focus();return}const b=$("forgotPassword");b.disabled=true;try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;msg("Нууц үг шинэчлэх холбоосыг и-мэйл рүү тань илгээлээ. Захидлаа нээгээд холбоосоор орж шинэ нууц үгээ тохируулаарай.")}catch(err){msg(err.message||"Хүсэлтийг илгээж чадсангүй. Түр хүлээгээд дахин оролдоно уу.",true)}finally{b.disabled=false}};
+$("recoveryForm").onsubmit=async e=>{e.preventDefault();const password=$("newPassword").value;if(password.length<8){msg("Нууц үг дор хаяж 8 тэмдэгттэй байх хэрэгтэй.",true);return}const {error}=await db.auth.updateUser({password});if(error){msg(error.message,true);return}$("recoveryForm").classList.add("hidden");$("authForm").classList.remove("hidden");$("forgotPassword").classList.remove("hidden");msg("Нууц үг шинэчлэгдлээ. Одоо шинэ нууц үгээрээ нэвтэрч болно.")};
 $("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
 let memberAvatarUrl="";
 const defaultMemberAvatar=$("memberProfileAvatar").src;
@@ -942,9 +942,9 @@ $("memberProfileForm").onsubmit=async e=>{
   const {error:privateError}=await db.from("member_private_profiles").upsert(values,{onConflict:"user_id"});if(privateError)throw privateError;
   if(profile?.membership_status==="approved"){
    const {error:publicError}=await db.from("member_public_profiles").upsert(publicValues,{onConflict:"user_id"});if(publicError)throw publicError;
-   $("memberProfileStatus").textContent=publicValues.is_visible?"Мэдээ, мэдээлэллэл хадгалагдлаа. Профайл баталгаажсан гишүүдэд харагдана.":"Мэдээ, мэдээлэллэл хадгалагдлаа. Нийтэд харагдах профайл одоогоор унтраалттай.";
+   $("memberProfileStatus").textContent=publicValues.is_visible?"Мэдээ, мэдээлэллэл хадгалагдлаа. Профайл баталгаажсан гишүүдэд харагдана.":"Мэдээлэл хадгалагдлаа. Таны профайл одоогоор бусад гишүүнд харагдахгүй байна.";
   }else{
-   $("memberProfileStatus").textContent="Хувийн мэдээлэл хадгалагдлаа. Гишүүнчлэл баталгаажсаны дараа нийтэд харагдах профайлаа идэвхжүүлээрэй.";
+   $("memberProfileStatus").textContent="Мэдээлэл тань хадгалагдлаа. Гишүүнчлэл баталгаажсаны дараа хүсвэл профайлаа бусад гишүүнд харуулах боломжтой.";
   }
   $("memberProfileStatus").className="status good";
  }catch(err){$("memberProfileStatus").textContent="Хадгалж чадсангүй: "+(err.message||"Алдаа");$("memberProfileStatus").className="status bad"}finally{b.disabled=false}
@@ -969,16 +969,16 @@ $("memberAvatarFile").onchange=async e=>{
  }catch(err){status.textContent="Зураг байршуулж чадсангүй: "+(err.message||"Алдаа")}
  e.target.value="";
 };
-async function refresh(){const {data:{user:u}}=await db.auth.getUser();user=u;$("logout").classList.toggle("hidden",!user);$("authForm").classList.toggle("hidden",!!user);if(!user){profile=null;setDashboardCounts();$("volunteerActivityForm").classList.add("hidden");$("volunteerActivityList").textContent="Сайн дурын цагийн бүртгэл ашиглахын тулд нэвтэрнэ үү.";$("volunteerLevels").textContent="Бүртгэлээ нэвтэрч баталгаажуулсны дараа түвшнүүд харагдана.";$("volunteerCertificates").textContent="Батламжаа эндээс харах боломжтой.";$("dashboardGreeting").textContent="Тавтай морилно уу";$("profileStatus").textContent="Нэвтэрсний дараа таны гишүүний төлөв харагдана.";$("learningCourses").textContent="Сургалтуудыг үзэхийн тулд гишүүнээр нэвтэрнэ үү.";$("adminNav").classList.add("hidden");["announcements","polls","googleForms","events"].forEach(id=>$(id).textContent="Энэ хэсгийг үзэхийн тулд нэвтэрнэ үү.");$("adminPanel").classList.add("hidden");return}
-const {data:p,error}=await db.from("profiles").select("id,full_name,member_code,role,membership_status,created_at,deleted_at").eq("id",user.id).maybeSingle();if(error){$("profileStatus").textContent=error.message;return}if(p?.deleted_at){await db.auth.signOut();user=null;profile=null;$("logout").classList.add("hidden");$("authForm").classList.remove("hidden");$("adminPanel").classList.add("hidden");$("adminNav").classList.add("hidden");$("profileStatus").textContent="Таны гишүүний бүртгэл түр хасагдсан байна. Админтай холбогдоно уу.";msg("Таны гишүүний бүртгэл хасагдсан тул нэвтрэх эрх түр хаагдсан байна.",true);return}profile=p;
+async function refresh(){const {data:{user:u}}=await db.auth.getUser();user=u;$("logout").classList.toggle("hidden",!user);$("authForm").classList.toggle("hidden",!!user);if(!user){profile=null;setDashboardCounts();$("volunteerActivityForm").classList.add("hidden");$("volunteerActivityList").textContent="Сайн дурын ажлын цагийн бүртгэл ашиглахын тулд нэвтэрнэ үү.";$("volunteerLevels").textContent="Бүртгэлээ нэвтэрч баталгаажуулсны дараа түвшнүүд харагдана.";$("volunteerCertificates").textContent="Батламжаа эндээс харах боломжтой.";$("dashboardGreeting").textContent="Тавтай морилно уу";$("profileStatus").textContent="Нэвтэрсний дараа таны гишүүний төлөв харагдана.";$("learningCourses").textContent="Сургалтуудыг үзэхийн тулд гишүүнээр нэвтэрнэ үү.";$("adminNav").classList.add("hidden");["announcements","polls","googleForms","events"].forEach(id=>$(id).textContent="Энэ хэсгийг үзэхийн тулд эхлээд нэвтэрнэ үү.");$("adminPanel").classList.add("hidden");return}
+const {data:p,error}=await db.from("profiles").select("id,full_name,member_code,role,membership_status,created_at,deleted_at").eq("id",user.id).maybeSingle();if(error){$("profileStatus").textContent=error.message;return}if(p?.deleted_at){await db.auth.signOut();user=null;profile=null;$("logout").classList.add("hidden");$("authForm").classList.remove("hidden");$("adminPanel").classList.add("hidden");$("adminNav").classList.add("hidden");$("profileStatus").textContent="Таны гишүүнчлэл түр зогссон байна. Дэлгэрэнгүйг админтай холбогдож лавлаарай.";msg("Гишүүнчлэлийн бүртгэл тань идэвхгүй болсон тул нэвтрэх эрх түр хаагдсан байна. Админтай холбогдоорой.",true);return}profile=p;
 await loadMemberProfile();await loadVolunteerArea();
 $("profileStatus").innerHTML="<b>"+esc(p?.full_name||user.email)+"</b><br>Гишүүний код: "+esc(p?.member_code||"Олгогдоогүй")+"<br>Төлөв: "+esc(statusText[p?.membership_status]||"Хүлээгдэж байна");
 const approved=p?.membership_status==="approved",admin=approved&&p?.role==="admin",journalist=approved&&p?.role==="journalist";$("adminPanel").classList.toggle("hidden",!admin);$("adminNav").classList.toggle("hidden",!admin);$("journalistPanel").classList.toggle("hidden",!journalist);$("journalistNav").classList.toggle("hidden",!journalist);
-if(!approved){["announcements","polls","googleForms"].forEach(id=>$(id).textContent="Энэ хэсэг зөвхөн баталгаажсан гишүүдэд нээлттэй.");}
+if(!approved){["announcements","polls","googleForms"].forEach(id=>$(id).textContent="Энэ хэсэг баталгаажсан гишүүдэд зориулагдсан.");}
 if(!approved){
- $("reportStatus").textContent="Тайлан илгээх болон чат ашиглахын тулд админ гишүүнчлэлийг баталгаажуулна.";
- $("chatMessages").textContent="Баталгаажсан гишүүдийн чат.";
- $("memberReports").textContent="Баталгаажсан гишүүд тайлан илгээж, өөрийн тайлангаа харна.";
+ $("reportStatus").textContent="Тайлан илгээх, чат ашиглахын тулд гишүүнчлэлээ баталгаажуулсан байх шаардлагатай.";
+ $("chatMessages").textContent="Гишүүд хоорондоо холбогдох чат.";
+ $("memberReports").textContent="Гишүүд тайлангаа илгээж, өмнө нь илгээсэн тайлангаа эндээс харах боломжтой.";
 }else{
  await Promise.all([loadMemberReports(),loadMemberChat(),loadMemberDirectory()]);
  if(!chatChannel){
@@ -1043,8 +1043,8 @@ async function loadAdminAnnouncements(){
  if(!data?.length)el.textContent="Одоогоор зарлал нийтлээгүй байна.";
 }
 
-async function loadPolls(){const el=$("polls");if(!profile||profile.membership_status!=="approved")return;const {data:polls,error}=await db.from("polls").select("id,title,description,closes_at").eq("is_published",true).order("created_at",{ascending:false});if(error){el.textContent=error.message;return}el.innerHTML="";for(const p of polls||[]){const [{data:opts,error:oe},{data:myVotes}]=await Promise.all([db.from("poll_options").select("id,option_text").eq("poll_id",p.id),db.from("poll_votes").select("option_id").eq("poll_id",p.id).eq("user_id",user.id)]);const f=document.createElement("form");f.className="item";const already=(myVotes||[]).length>0,closed=p.closes_at&&new Date(p.closes_at)<new Date();f.innerHTML='<h3>'+esc(p.title)+'</h3><p>'+esc(p.description||"")+'</p>'+((opts||[]).map(o=>'<label class="poll-option"><input type="radio" name="opt" value="'+esc(o.id)+'" '+(already?"disabled":"")+' required> '+esc(o.option_text)+'</label>').join(""))+'<button class="btn secondary" '+(already||closed?"disabled":"")+'>'+(already?"Санал өгсөн":closed?"Хаагдсан":"Санал өгөх")+'</button><div class="muted" aria-live="polite">'+(already?"Таны санал бүртгэгдсэн.":closed?"Санал авах хугацаа дууссан.":oe?esc(oe.message):"")+'</div>';f.onsubmit=async e=>{e.preventDefault();const chosen=f.querySelector("input:checked");if(!chosen)return;const {error}=await db.from("poll_votes").insert({poll_id:p.id,option_id:chosen.value,user_id:user.id});if(error)f.querySelector(".muted").textContent=error.code==="23505"?"Та энэ санал асуулгад өмнө нь санал өгсөн байна.":error.message;else{f.querySelector(".muted").textContent="Таны санал амжилттай бүртгэгдлээ.";f.querySelectorAll("input,button").forEach(x=>x.disabled=true);f.querySelector("button").textContent="Санал өгсөн"}};el.append(f)}if(!polls?.length)el.innerHTML='<div class="empty">Одоогоор идэвхтэй санал асуулга алга.</div>'}
-async function loadForms(){const el=$("googleForms");if(!profile||profile.membership_status!=="approved")return;const {data,error}=await db.from("google_forms_links").select("title,form_url,created_at").eq("is_published",true).order("created_at",{ascending:false});el.innerHTML=error?esc(error.message):(data||[]).map(x=>'<article class="item"><h3>'+esc(x.title)+'</h3><a class="btn secondary" target="_blank" rel="noopener noreferrer" href="'+esc(x.form_url)+'">Google Forms нээх ↗</a></article>').join("")||'<div class="empty">Одоогоор нийтлэгдсэн Google Forms байхгүй.</div>'}
+async function loadPolls(){const el=$("polls");if(!profile||profile.membership_status!=="approved")return;const {data:polls,error}=await db.from("polls").select("id,title,description,closes_at").eq("is_published",true).order("created_at",{ascending:false});if(error){el.textContent=error.message;return}el.innerHTML="";for(const p of polls||[]){const [{data:opts,error:oe},{data:myVotes}]=await Promise.all([db.from("poll_options").select("id,option_text").eq("poll_id",p.id),db.from("poll_votes").select("option_id").eq("poll_id",p.id).eq("user_id",user.id)]);const f=document.createElement("form");f.className="item";const already=(myVotes||[]).length>0,closed=p.closes_at&&new Date(p.closes_at)<new Date();f.innerHTML='<h3>'+esc(p.title)+'</h3><p>'+esc(p.description||"")+'</p>'+((opts||[]).map(o=>'<label class="poll-option"><input type="radio" name="opt" value="'+esc(o.id)+'" '+(already?"disabled":"")+' required> '+esc(o.option_text)+'</label>').join(""))+'<button class="btn secondary" '+(already||closed?"disabled":"")+'>'+(already?"Санал өгсөн":closed?"Хаагдсан":"Санал өгөх")+'</button><div class="muted" aria-live="polite">'+(already?"Санал тань амжилттай бүртгэгдлээ. Баярлалаа!":closed?"Энэ санал асуулгын хугацаа дууссан байна.":oe?esc(oe.message):"")+'</div>';f.onsubmit=async e=>{e.preventDefault();const chosen=f.querySelector("input:checked");if(!chosen)return;const {error}=await db.from("poll_votes").insert({poll_id:p.id,option_id:chosen.value,user_id:user.id});if(error)f.querySelector(".muted").textContent=error.code==="23505"?"Та энэ санал асуулгад аль хэдийн оролцжээ.":error.message;else{f.querySelector(".muted").textContent="Санал өгсөнд баярлалаа! Таны хариулт бүртгэгдлээ.";f.querySelectorAll("input,button").forEach(x=>x.disabled=true);f.querySelector("button").textContent="Санал өгсөн"}};el.append(f)}if(!polls?.length)el.innerHTML='<div class="empty">Одоогоор санал асуулга нээлттэй алга байна.</div>'}
+async function loadForms(){const el=$("googleForms");if(!profile||profile.membership_status!=="approved")return;const {data,error}=await db.from("google_forms_links").select("title,form_url,created_at").eq("is_published",true).order("created_at",{ascending:false});el.innerHTML=error?esc(error.message):(data||[]).map(x=>'<article class="item"><h3>'+esc(x.title)+'</h3><a class="btn secondary" target="_blank" rel="noopener noreferrer" href="'+esc(x.form_url)+'">Google Forms нээх ↗</a></article>').join("")||'<div class="empty">Одоогоор бөглөх маягт нэмэгдээгүй байна.</div>'}
 
 let chatChannel=null;
 const reportStatusLabels={received:"Хүлээн авсан",reviewing:"Хянаж байна",completed:"Шийдвэрлэсэн"};
@@ -1083,14 +1083,14 @@ async function loadMemberReports(){
   }
   el.append(card);
  }
- if(!data?.length)el.textContent="Одоогоор тайлан илгээгээгүй байна.";
+ if(!data?.length)el.textContent="Та одоогоор тайлан илгээгээгүй байна.";
 }
 async function showMemberPublicProfile(memberId){
  const modal=$("memberPublicProfileModal"),content=$("memberPublicProfileContent");
  if(!modal||!memberId)return;
  modal.hidden=false;document.body.style.overflow="hidden";content.innerHTML='<div class="empty">Профайлыг нээж байна…</div>';
  const {data:person,error}=await db.from("profiles").select("id,full_name,member_code,membership_status").eq("id",memberId).maybeSingle();
- if(error||!person||person.membership_status!=="approved"){content.textContent="Энэ гишүүний мэдээллийг үзэх боломжгүй байна.";return}
+ if(error||!person||person.membership_status!=="approved"){content.textContent="Энэ гишүүний профайлыг одоогоор нээх боломжгүй байна.";return}
  const {data:p,error:profileError}=await db.from("member_public_profiles").select("is_visible,school,grade,class_name,club,position,organization,other_affiliations,bio,interests,skills,avatar_url").eq("user_id",memberId).maybeSingle();
  content.innerHTML="";
  const head=document.createElement("div");head.className="public-profile-head";
@@ -1144,7 +1144,7 @@ function renderMemberDirectory(){
   const code=document.createElement("small");code.textContent=p.member_code||"Баталгаажсан гишүүн";
   copy.append(name,code);b.append(avatar,copy);b.onclick=()=>openDirectChat(p);el.append(b);
  }
- if(!rows.length)el.innerHTML='<div class="messenger-empty">Тохирох гишүүн олдсонгүй.</div>';
+ if(!rows.length)el.innerHTML='<div class="messenger-empty">Хайсан гишүүн олдсонгүй.</div>';
 }
 async function openDirectChat(person){
  selectedDirectMember=person;renderMemberDirectory();
@@ -1165,7 +1165,7 @@ async function loadDirectMessages(){
   const time=document.createElement("small");time.textContent=new Date(m.created_at).toLocaleString("mn-MN");
   card.append(body,time);el.append(card);
  }
- if(!data?.length)el.innerHTML='<div class="empty">Энэ гишүүнтэй яриа эхлээгүй байна. Эхний мессежээ илгээгээрэй.</div>';
+ if(!data?.length)el.innerHTML='<div class="empty">Та хоёрын яриа хараахан эхлээгүй байна. Эхний мессежээ бичээрэй.</div>';
  el.scrollTop=el.scrollHeight;
 }
 $("memberSearch").addEventListener("input",renderMemberDirectory);
@@ -1227,7 +1227,7 @@ async function loadLearningCourses(){
    const bar=document.createElement("div");bar.className="learning-progress";bar.innerHTML='<span style="width:'+pct+'%"></span>';body.append(bar);
    const count=document.createElement("small");count.className="muted";count.textContent=done+" / "+list.length+" хичээл дууссан";body.append(count);
    const box=document.createElement("div");box.className="learning-lessons";
-   if(!list.length)box.textContent="Энэ сургалтад хичээл хараахан нэмэгдээгүй байна.";
+   if(!list.length)box.textContent="Энэ сургалтад одоогоор хичээл нэмээгүй байна.";
    for(const lesson of list){const completed=progress.some(x=>x.lesson_id===lesson.id),row=document.createElement("div");row.className="lesson-row";const copy=document.createElement("div");copy.style.minWidth="0";const name=document.createElement("b");name.textContent=(completed?"✓ ":"")+lesson.title;copy.append(name);if(lesson.content){const txt=document.createElement("p");txt.className="lesson-content";txt.textContent=lesson.content;copy.append(txt)}if(lesson.video_url&&/^https:\/\//i.test(lesson.video_url)){const a=document.createElement("a");a.href=lesson.video_url;a.target="_blank";a.rel="noopener noreferrer";a.className="report-file";a.textContent="Видео үзэх ↗";copy.append(a)}row.append(copy);if(!completed){const b=document.createElement("button");b.className="btn secondary";b.textContent="Дуусгасан";b.onclick=async()=>{b.disabled=true;const {error}=await db.from("lesson_progress").insert({lesson_id:lesson.id,user_id:user.id});if(error){b.disabled=false;alert(error.message)}else{await loadLearningCourses();await loadDashboard()}};row.append(b)}else{const doneTag=document.createElement("small");doneTag.className="event-status";doneTag.textContent="Дууссан";row.append(doneTag)}box.append(row)}
    body.append(box);
   }
@@ -1240,7 +1240,7 @@ async function loadAdminCourses(){
  const select=$("lessonCourse");select.innerHTML='<option value="">Сургалтууд сонгоно уу</option>';for(const x of cr.data||[]){const o=document.createElement("option");o.value=x.id;o.textContent=x.title;select.append(o)}
  const el=$("adminCourseList");el.innerHTML="";
  for(const x of cr.data||[]){const row=document.createElement("div");row.className="course-admin-row";const h=document.createElement("b");h.textContent=x.title;row.append(h);const ls=(lr.data||[]).filter(l=>l.course_id===x.id),p=document.createElement("p");p.className="muted";p.textContent=(x.is_published?"Нийтэлсэн":"Ноорог")+" · "+ls.length+" хичээл";row.append(p);const b=document.createElement("button");b.className="btn secondary";b.textContent=x.is_published?"Нийтлэлийг цуцлах":"Нийтлэх";b.onclick=async()=>{b.disabled=true;const {error}=await db.from("learning_courses").update({is_published:!x.is_published,updated_at:new Date().toISOString()}).eq("id",x.id);if(error)alert(error.message);await loadAdminCourses();await loadLearningCourses()};row.append(b);ls.forEach(l=>{const s=document.createElement("small");s.className="muted";s.style.display="block";s.textContent=(l.is_published?"• ":"◦ ")+l.title;row.append(s)});el.append(row)}
- if(!cr.data?.length)el.textContent="Одоогоор сургалт үүсгээгүй байна.";
+ if(!cr.data?.length)el.textContent="Одоогоор сургалт алга байна. Удахгүй шинэ сургалт нэмэгдэнэ.";
 }
 $("calendarPrev").onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);loadEvents()};
 $("calendarNext").onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);loadEvents()};
@@ -1272,8 +1272,8 @@ async function loadMembers(){
     if(!confirm((m.full_name||"Энэ гишүүн")+"-ий бүртгэлийг сэргээх үү? Сэргээсний дараа гишүүнчлэл дахин баталгаажуулах шаардлагатай."))return;
     restore.disabled=true;
     const {data:restored,error:restoreError}=await db.from("profiles").update({deleted_at:null,membership_status:"pending"}).eq("id",m.id).not("deleted_at","is",null).select("id").maybeSingle();
-    if(restoreError||!restored){alert("Бүртгэл сэргээж чадсангүй: "+(restoreError?.message||"Бүртгэл олдсонгүй."));restore.disabled=false;return}
-    alert("Гишүүний бүртгэл сэргээгдлээ. Баталгаажуулалтыг дахин хийнэ үү.");
+    if(restoreError||!restored){alert("Бүртгэл сэргээж чадсангүй: "+(restoreError?.message||"Ийм бүртгэл олдсонгүй."));restore.disabled=false;return}
+    alert("Гишүүний бүртгэлийг сэргээлээ. Дахин баталгаажуулах шаардлагатай.");
     await loadMembers();
    };
    controls.append(restore);
@@ -1301,13 +1301,13 @@ async function loadMembers(){
    };
    controls.append(roleSelect,roleSave);
    const remove=document.createElement("button");remove.type="button";remove.className="btn danger";remove.textContent="Устгах";
-   if(m.id===user.id){remove.disabled=true;remove.title="Өөрийн бүртгэлийг устгах боломжгүй"}
+   if(m.id===user.id){remove.disabled=true;remove.title="Өөрийн админ бүртгэлийг эндээс устгах боломжгүй."}
    remove.onclick=async()=>{
     if(m.id===user.id)return;
     if(!confirm("“"+(m.full_name||"Нэргүй гишүүн")+"” гишүүний бүртгэлийг жагсаалтаас хасах уу? Бүртгэлийг бүрмөсөн устгахгүй бөгөөд дараа нь сэргээж болно."))return;
     remove.disabled=true;
     const {data:removed,error:removeError}=await db.from("profiles").update({deleted_at:new Date().toISOString(),membership_status:"suspended"}).eq("id",m.id).is("deleted_at",null).select("id").maybeSingle();
-    if(removeError||!removed){alert("Гишүүн хасаж чадсангүй: "+(removeError?.message||"Бүртгэл олдсонгүй."));remove.disabled=false;return}
+    if(removeError||!removed){alert("Гишүүн хасаж чадсангүй: "+(removeError?.message||"Ийм бүртгэл олдсонгүй."));remove.disabled=false;return}
     alert("Гишүүнийг жагсаалтаас хаслаа. “Хассан гишүүдийг харах” хэсгээс сэргээж болно.");
     await loadMembers();
    };
@@ -1315,7 +1315,7 @@ async function loadMembers(){
   }
   row.append(details,controls);el.append(row);
  }
- if(!data?.length)el.textContent=showDeleted?"Хассан гишүүн алга.":"Бүртгэлтэй гишүүн алга.";
+ if(!data?.length)el.textContent=showDeleted?"Хассан гишүүн алга.":"Одоогоор бүртгэлтэй гишүүн алга байна.";
 }
 $("showDeletedMembers")?.addEventListener("change",loadMembers);
 
@@ -1474,7 +1474,7 @@ async function loadAdminPosts(){
   const del=document.createElement("button");del.type="button";del.className="btn danger";del.textContent="Устгах";
   const controls=document.createElement("div");controls.className="row";controls.append(edit,del);
   const fields=document.createElement("div");fields.className="hidden";
-  const parsed=parseNewsBody(post.body);fields.innerHTML='<label>Гарчиг</label><input class="edit-title"><label>Уншигчдад хүргэх товч танилцуулга</label><textarea class="edit-summary"></textarea><label>Агуулга</label><textarea class="edit-body"></textarea><label>Ангилал</label><input class="edit-category"><label>Зургийн URL</label><input class="edit-image" type="url"><label>Шинэ зураг оруулах</label><input class="edit-file" type="file" accept="image/png,image/jpeg,image/webp"><label>Нэмэлт файл хавсаргах</label><input class="edit-attachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip,.rar,.png,.jpg,.jpeg,.webp,.gif,.mp3,.wav,.mp4,.mov,.webm"><label>Холбоотой холбоос</label><input class="edit-related" type="url"><label>Эх сурвалж / зохиогч</label><input class="edit-author"><p class="muted existing-files"></p><label>Төлөв</label><select class="edit-status"><option value="published">Нийтлэх</option><option value="draft">Ноорог</option></select><button type="button" class="btn gold save-edit">Өөрчлөлт хадгалах</button>';
+  const parsed=parseNewsBody(post.body);fields.innerHTML='<label>Гарчиг</label><input class="edit-title"><label>Уншигчдад хүргэх товч танилцуулга</label><textarea class="edit-summary"></textarea><label>Агуулга</label><textarea class="edit-body"></textarea><label>Ангилал</label><input class="edit-category"><label>Зургийн URL</label><input class="edit-image" type="url"><label>Шинэ зураг оруулах</label><input class="edit-file" type="file" accept="image/png,image/jpeg,image/webp"><label>Нэмэлт файл хавсаргах</label><input class="edit-attachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip,.rar,.png,.jpg,.jpeg,.webp,.gif,.mp3,.wav,.mp4,.mov,.webm"><label>Холбоотой холбоос</label><input class="edit-related" type="url"><label>Эх сурвалж / зохиогч</label><input class="edit-author"><p class="muted existing-files"></p><label>Төлөв</label><select class="edit-status"><option value="published">Нийтлэх</option><option value="draft">Ноорог</option></select><button type="button" class="btn gold save-edit">Өөрчлөлтөө хадгалах</button>';
   fields.querySelector(".edit-title").value=post.title;fields.querySelector(".edit-summary").value=post.summary||"";fields.querySelector(".edit-body").value=parsed.content;fields.querySelector(".edit-category").value=post.category;fields.querySelector(".edit-image").value=post.cover_image_url||"";fields.querySelector(".edit-status").value=post.status;fields.querySelector(".edit-related").value=parsed.relatedUrl||"";fields.querySelector(".edit-author").value=parsed.author||"";fields.querySelector(".existing-files").textContent=(parsed.attachments||[]).map(a=>a.name).join(" · ")||"Одоогоор хавсаргасан файлгүй.";
   edit.onclick=()=>fields.classList.toggle("hidden");
   fields.querySelector(".save-edit").onclick=async()=>{
@@ -1555,7 +1555,7 @@ async function loadVolunteerArea(){
   db.from("volunteer_certificate_requests").select("id,level_id,level_name_snapshot,required_hours_snapshot,total_hours_snapshot,status,requested_at,review_note").eq("user_id",user.id).order("requested_at",{ascending:false}),
   db.from("volunteer_certificates").select("id,level_id,level_name_snapshot,required_hours_snapshot,total_hours_snapshot,certificate_code,file_path,issued_at,email_sent_at,revoked_at").eq("user_id",user.id).order("issued_at",{ascending:false})
  ]);
- if(activities.error||levels.error||requests.error||certs.error){$("volunteerActivityList").textContent="Сайн дурын ажлын мэдээлэл ачаалж чадсангүй. "+(activities.error?.message||levels.error?.message||requests.error?.message||certs.error?.message);return}
+ if(activities.error||levels.error||requests.error||certs.error){$("volunteerActivityList").textContent="Сайн дурын ажлын мэдээллийг нээж чадсангүй. Дахин оролдоно уу. "+(activities.error?.message||levels.error?.message||requests.error?.message||certs.error?.message);return}
  const rows=activities.data||[],total=rows.filter(x=>x.status==="approved").reduce((sum,x)=>sum+Number(x.approved_hours||0),0);
  $("volunteerTotalHours").textContent=volunteerHours(total)+" цаг";
  $("volunteerPendingCount").textContent=rows.filter(x=>x.status==="pending").length;
@@ -1586,10 +1586,10 @@ async function loadVolunteerArea(){
   if(existing){b.textContent="Батламж олгогдсон";b.disabled=true}
   else if(pending){b.textContent="Хүсэлт шалгаж байна";b.disabled=true}
   else if(total<Number(level.required_hours)){b.textContent="Цаг хүрээгүй";b.disabled=true}
-  else{b.textContent=rejected?"Дахин хүсэлт илгээх":"Батламж хүсэх";b.onclick=async()=>{if(!confirm(level.name+" батламж авах хүсэлт илгээх үү?"))return;b.disabled=true;const {data,error}=await db.rpc("request_volunteer_certificate",{p_level_id:level.id});if(error){alert("Хүсэлт илгээж чадсангүй: "+error.message);b.disabled=false}else{alert("Батламжийн хүсэлт амжилттай илгээгдлээ.");await loadVolunteerArea()}}}
+  else{b.textContent=rejected?"Дахин хүсэлт илгээх":"Батламж хүсэх";b.onclick=async()=>{if(!confirm(level.name+" батламж авах хүсэлт илгээх үү?"))return;b.disabled=true;const {data,error}=await db.rpc("request_volunteer_certificate",{p_level_id:level.id});if(error){alert("Хүсэлт илгээж чадсангүй: "+error.message);b.disabled=false}else{alert("Батламж авах хүсэлтийг тань хүлээн авлаа. Манай баг шалгаад хариу мэдэгдэнэ.");await loadVolunteerArea()}}}
   card.append(h,p,b);levelsEl.append(card);
  }
- if(!(levels.data||[]).length)levelsEl.textContent="Одоогоор идэвхтэй батламжийн түвшин тохируулаагүй байна.";
+ if(!(levels.data||[]).length)levelsEl.textContent="Одоогоор батламжийн түвшин тохируулаагүй байна.";
  const certEl=$("volunteerCertificates");certEl.innerHTML="";
  for(const cert of certificateRows){
   const row=document.createElement("article");row.className="volunteer-entry";
@@ -1628,7 +1628,7 @@ $("volunteerActivityForm").onsubmit=async e=>{
   const {error}=await db.from("volunteer_activity_submissions").insert({user_id:user.id,activity_title:$("volunteerTitle").value.trim(),category:$("volunteerCategory").value,activity_date:date,hours_requested:hours,description:$("volunteerDescription").value.trim(),evidence});
   if(error){if(evidence.length)await db.storage.from("member-files").remove(evidence.map(file=>file.path));throw error;}
   e.target.reset();$("volunteerDate").max=mongoliaDateValue();
-  volunteerText(status,"Хүсэлт амжилттай илгээгдлээ. Админ шалгасны дараа цаг тань хуримтлагдана.","good");
+  volunteerText(status,"Хүсэлт тань очлоо. Админ баталгаажуулсны дараа сайн дурын цагт тань нэмэгдэнэ.","good");
   await loadVolunteerArea();
  }catch(err){volunteerText(status,"Бүртгэлээ илгээхэд алдаа гарлаа: "+(err.message||"Алдаа"),"bad")}
  finally{btn.disabled=false}
@@ -1713,7 +1713,7 @@ async function loadVolunteerAdmin(){
   reject.onclick=async()=>{if(!confirm("Энэ батламжийн хүсэлтийг татгалзах уу?"))return;approve.disabled=true;reject.disabled=true;const {error}=await db.rpc("review_volunteer_certificate_request",{p_request_id:req.id,p_decision:"reject",p_note:note.value.trim()});if(error){alert(error.message);approve.disabled=false;reject.disabled=false}else await loadVolunteerAdmin()};
   row.append(head,meta,note,actions);actions.append(approve,reject);certQueue.append(row);
  }
- if(!q.some(x=>x.status==="pending"))certQueue.textContent="Хүлээгдэж буй батламжийн хүсэлт алга.";
+ if(!q.some(x=>x.status==="pending"))certQueue.textContent="Шийдвэр хүлээж буй батламжийн хүсэлт одоогоор алга.";
  const levelList=$("volunteerLevelAdminList");levelList.innerHTML="";
  for(const level of levels.data||[]){
   const row=document.createElement("div");row.className="volunteer-level-admin-row";
@@ -1735,7 +1735,7 @@ async function loadVolunteerAdmin(){
   button.onclick=async()=>{button.disabled=true;try{await sendVolunteerCertificateEmail(cert,cert.profiles?.full_name||"Гишүүн");alert("Батламж и-мэйлээр илгээгдлээ.");await loadVolunteerAdmin();await loadVolunteerArea()}catch(err){alert("И-мэйл илгээж чадсангүй: "+(err.message||"Алдаа"));button.disabled=false}};
   row.append(h,meta);if(cert.revoked_at){const badge=document.createElement("span");badge.className="volunteer-status rejected";badge.textContent="Хүчингүй";row.append(badge)}else row.append(button);issued.append(row);
  }
- if(!c.length)issued.textContent="Олгосон батламж хараахан алга.";
+ if(!c.length)issued.textContent="Одоогоор батламж олгоогүй байна.";
 }
 $("volunteerNewLevelForm").onsubmit=async e=>{
  e.preventDefault();const status=$("volunteerLevelAdminStatus");volunteerText(status,"Түвшин нэмж байна…");
@@ -1779,7 +1779,7 @@ db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("authForm"
   {id:'forms',label:'Цахим маягт',icon:'↗',hint:'Google Forms холбоосыг гишүүдэд хүргэх.',items:['googleFormForm']},
   {id:'events',label:'Арга хэмжээ',icon:'▦',hint:'Календарьт харагдах арга хэмжээ болон бүртгэлийн хугацааг тохируулах.',items:['eventForm']},
   {id:'learning',label:'Сургалтуудын төв',icon:'◫',hint:'Сургалтууд, хичээл үүсгэх болон нийтлэгдсэн сургалтыг удирдах.',items:['courseForm','lessonForm','adminCourseList']},
-   {id:'volunteer',label:'Сайн дурын цаг',icon:'◷',hint:'Гишүүдийн цагийн хүсэлт, батламж болон босгын тохиргоог удирдах.',items:['volunteerAdmin']}
+   {id:'volunteer',label:'Сайн дурын ажлын цаг',icon:'◷',hint:'Гишүүдийн цагийн хүсэлт, батламж болон босгын тохиргоог удирдах.',items:['volunteerAdmin']}
  ];
  const pagesById={};
  function openPage(id){
@@ -1843,7 +1843,7 @@ db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("authForm"
 (function(){
  const root=document.getElementById('memberArea');if(!root||root.dataset.portalNavReady)return;root.dataset.portalNavReady='1';
  const ids=['dashboardArea','memberProfileArea','volunteerArea','calendarArea','learningArea','announcementArea','pollArea','formsArea','communityArea','memberChatArea'];
- const labels=['Миний самбар','Миний профайл','Сайн дурын цаг','Календарь','Сургалтууд','Зарлал','Санал асуулга','Маягт','Тайлан','Мессеж'];
+ const labels=['Миний самбар','Миний профайл','Сайн дурын ажлын цаг','Календарь','Сургалтууд','Зарлал','Санал асуулга','Маягт','Тайлан','Мессеж'];
  const nav=document.createElement('nav');nav.className='portal-nav';nav.setAttribute('aria-label','Гишүүдийн хэсгүүд');
  ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.textContent=labels[i];b.dataset.target=id;b.addEventListener('click',()=>show(id));nav.append(b)});
  const first=document.getElementById(ids[0]);if(first)root.insertBefore(nav,first);
