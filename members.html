@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b4e">
 <meta name="description" content="Хүчирхэг хөвгүүд хөтөлбөрийн гишүүдийн цахим булан.">
-<title>Гишүүдийн булан | Хүчирхэг хөвгүүд</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Гишүүдийн орчин | Хүчирхэг хөвгүүд</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#102b4e;--blue:#174b7a;--gold:#d5b56f;--ink:#1c2b3a;--muted:#64748b;--line:#dce5ed;--paper:#f5f8fb;--green:#eaf6ef;--red:#fff0ef}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}header{background:var(--navy);color:white;padding:17px 0}.head{display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}.brand img{width:64px;height:45px;object-fit:contain;flex:none}.brand small{display:block;color:#c8d5e2;font-size:10px;font-weight:400}nav{display:flex;gap:18px;font-size:13px}nav a.nav-admin{background:var(--gold);color:var(--navy);padding:7px 11px;border-radius:6px;font-weight:700}nav a:hover{color:var(--gold)}main{padding:40px 0 70px}.intro{margin-bottom:24px}.intro h1{font-size:34px;color:var(--navy);margin:0 0 6px}.intro p{color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}.panel,.box{background:white;border:1px solid var(--line);border-radius:12px;padding:21px;box-shadow:0 8px 24px #102b4e08}.panel{position:sticky;top:15px}.panel h2,.box h2{font-size:19px;color:var(--navy);margin:0 0 14px}.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button,.btn{border:0;border-radius:7px;padding:10px 13px;background:var(--navy);color:white;font-weight:700;cursor:pointer}.tabs button{background:#eaf0f5;color:var(--navy)}.tabs button.active{background:var(--navy);color:white}label{display:block;font-size:12px;font-weight:700;color:#45576b;margin:12px 0 5px}input,textarea,select{width:100%;border:1px solid #cbd6e0;border-radius:7px;padding:10px;font:inherit;background:white}textarea{min-height:90px;resize:vertical}.btn.gold{background:var(--gold);color:var(--navy)}.btn.secondary{background:#eaf0f5;color:var(--navy)}.btn.danger{background:#8f3535}.btn:disabled{opacity:.55;cursor:not-allowed}.muted{color:var(--muted);font-size:13px}.status{padding:11px 13px;border-radius:7px;background:#eef4f8;color:var(--navy);font-size:13px;margin:12px 0}.status.good{background:var(--green)}.status.bad{background:var(--red)}.hidden{display:none!important}.box{margin-bottom:16px}.item{border-top:1px solid var(--line);padding:14px 0}.item:first-of-type{border-top:0}.item h3{font-size:16px;color:var(--navy);margin:0 0 5px}.item p{margin:0 0 9px;color:var(--muted);font-size:13px;white-space:pre-wrap}.tag{display:inline-block;background:#edf3f8;color:#355675;border-radius:20px;padding:3px 9px;font-size:11px;margin-bottom:7px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:0}.poll-option{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:400}.poll-option input{width:auto}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.admin-form{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.admin-form h3{font-size:15px;color:var(--navy);margin:0 0 8px}.member-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:center}.member-row small{display:block;color:var(--muted)}.member-actions{display:flex;gap:6px;align-items:center}.member-actions select{width:auto;min-width:120px;padding:7px}.foot{text-align:center;color:#8a98a8;font-size:12px;margin-top:25px}.empty{padding:12px 0;color:var(--muted);font-size:13px}
@@ -632,22 +632,22 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
 }
 </style></head>
 <body>
-<header><div class="wrap head"><a class="brand" href="./index.html"><img src="./assets/logo.svg" alt="Хүчирхэг хөвгүүдийн албан ёсны лого"><span>ХҮЧИРХЭГ ХӨВГҮҮД<small>ГИШҮҮДИЙН ЦАХИМ БУЛАН</small></span></a><button type="button" id="memberMenuToggle" aria-label="Цэс нээх" aria-expanded="false">☰</button><nav id="memberNav" aria-label="Гишүүдийн үндсэн цэс"><a href="./index.html">Нүүр</a><a href="#dashboardArea">Миний самбар</a><a href="#calendarArea">Календарь</a><a href="#volunteerArea">Сайн дурын цаг</a><a href="#learningArea">Сургалт</a><a href="#announcementArea">Зарлал</a><a href="#pollArea">Санал асуулга</a><a href="#formsArea">Маягт</a><a href="#communityArea">Тайлан</a><a href="#memberChatArea">Мессеж</a><a href="./clubs-schools.html">Сургууль, клуб</a><a href="#adminPanel" id="adminNav" class="nav-admin hidden">Админ удирдлага</a><a href="#journalistPanel" id="journalistNav" class="nav-admin hidden">Сэтгүүлчийн хэсэг</a></nav></div></header>
+<header><div class="wrap head"><a class="brand" href="./index.html"><img src="./assets/logo.svg" alt="Хүчирхэг хөвгүүдийн албан ёсны лого"><span>ХҮЧИРХЭГ ХӨВГҮҮД<small>ГИШҮҮДИЙН ЦАХИМ БУЛАН</small></span></a><button type="button" id="memberMenuToggle" aria-label="Цэс нээх" aria-expanded="false">☰</button><nav id="memberNav" aria-label="Гишүүдийн үндсэн цэс"><a href="./index.html">Нүүр хуудас</a><a href="#dashboardArea">Миний самбар</a><a href="#calendarArea">Календарь</a><a href="#volunteerArea">Сайн дурын цаг</a><a href="#learningArea">Сургалтууд</a><a href="#announcementArea">Зарлал</a><a href="#pollArea">Санал асуулга</a><a href="#formsArea">Маягт</a><a href="#communityArea">Тайлан</a><a href="#memberChatArea">Мессеж</a><a href="./clubs-schools.html">Сургууль, клуб</a><a href="#adminPanel" id="adminNav" class="nav-admin hidden">Админ удирдлага</a><a href="#journalistPanel" id="journalistNav" class="nav-admin hidden">Сэтгүүлчийн хэсэг</a></nav></div></header>
 <main class="wrap">
-<div class="intro"><h1>Гишүүдийн булан</h1><p>Нэг дороос бүртгэлээ удирдаж, зарлал уншиж, санал асуулгад оролцож, арга хэмжээнд бүртгүүлнэ.</p></div>
+<div class="intro"><h1>Гишүүдийн орчин</h1><p>Эндээс өөрийн мэдээллээ шинэчилж, зарлал уншиж, санал асуулгад оролцон, арга хэмжээнд бүртгүүлээрэй.</p></div>
 <div class="layout">
 <aside class="panel" id="authPanel">
-<h2>Нэвтрэх / Бүртгүүлэх</h2>
-<div class="tabs"><button id="loginTab" class="active" type="button">Нэвтрэх</button><button id="signupTab" type="button">Бүртгүүлэх</button></div>
+<h2>Нэвтрэх эсвэл нэгдэх</h2>
+<div class="tabs"><button id="loginTab" class="active" type="button">Нэвтрэх</button><button id="signupTab" type="button">Гишүүнээр элсэх</button></div>
 <form id="authForm"><div id="nameField" class="hidden"><label>Овог, нэр</label><input id="fullName" autocomplete="name" maxlength="100"></div><label>И-мэйл</label><input id="email" type="email" required autocomplete="email"><label>Нууц үг</label><input id="password" type="password" minlength="8" required autocomplete="current-password"><button class="btn gold" style="width:100%;margin-top:16px" id="authSubmit">Нэвтрэх</button></form><button id="forgotPassword" type="button" class="btn secondary" style="width:100%;margin-top:9px">Нууц үг мартсан?</button><form id="recoveryForm" class="hidden" style="margin-top:14px"><label>Шинэ нууц үг (8-аас доошгүй тэмдэгт)</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><button class="btn gold" style="width:100%;margin-top:10px">Нууц үг шинэчлэх</button></form>
-<button id="logout" class="btn secondary hidden" style="width:100%;margin-top:10px">Гарах</button>
-<div id="authMessage" class="status" role="status">Гишүүнээр бүртгүүлээд админы баталгаажуулалтыг хүлээнэ үү.</div>
-<p class="muted">Нууц үг тань хамгаалагдсан нэвтрэлтийн системд хадгалагдана. Нууц үгээ бусдад бүү дамжуулаарай.</p>
+<button id="logout" class="btn secondary hidden" style="width:100%;margin-top:10px">Системээс гарах</button>
+<div id="authMessage" class="status" role="status">Бүртгэлээ илгээгээрэй. Манай баг мэдээллийг шалгаад гишүүнчлэлийг тань баталгаажуулна.</div>
+<p class="muted">Нууц үгээ бусадтай хуваалцахгүй байгаарай. Бид нэвтрэлтийн мэдээллийг хамгаалагдсан системээр удирддаг.</p>
 </aside>
 <div id="memberArea">
-<section class="box member-dashboard" id="dashboardArea"><div class="dashboard-welcome"><div><span class="eyebrow">ГИШҮҮНИЙ ХУВИЙН ОРЧИН</span><h2 id="dashboardGreeting">Тавтай морилно уу</h2><p class="muted">Таны сургалт, оролцоо, шинэ үйл ажиллагаа нэг дор.</p></div><span class="dashboard-mark">SB</span></div><div id="profileStatus" class="status">Нэвтэрсний дараа таны гишүүнчлэлийн төлөв харагдана.</div><div class="dashboard-stats"><article><small>Миний сургалт</small><b id="dashCourses">—</b></article><article><small>Дуусгасан хичээл</small><b id="dashLessons">—</b></article><article><small>Арга хэмжээнд бүртгүүлсэн</small><b id="dashEvents">—</b></article></div><div class="dashboard-shortcuts"><a href="#calendarArea">Календарь харах <span>→</span></a><a href="#learningArea">Сургалтаа үргэлжлүүлэх <span>→</span></a><a href="#announcementArea">Шинэ зарлал <span>→</span></a></div></section>
+<section class="box member-dashboard" id="dashboardArea"><div class="dashboard-welcome"><div><span class="eyebrow">ГИШҮҮНИЙ ХУВИЙН ОРЧИН</span><h2 id="dashboardGreeting">Тавтай морилно уу</h2><p class="muted">Сургалт, оролцоо, шинэ зарлал гээд танд хэрэгтэй зүйлс энд байна.</p></div><span class="dashboard-mark">SB</span></div><div id="profileStatus" class="status">Нэвтэрмэгц гишүүнчлэлийн төлөв болон өөрийн мэдээллээ харах боломжтой.</div><div class="dashboard-stats"><article><small>Миний сургалт</small><b id="dashCourses">—</b></article><article><small>Дуусгасан хичээл</small><b id="dashLessons">—</b></article><article><small>Арга хэмжээнд бүртгүүлсэн</small><b id="dashEvents">—</b></article></div><div class="dashboard-shortcuts"><a href="#calendarArea">Календарь харах <span>→</span></a><a href="#learningArea">Сургалтуудаа үргэлжлүүлэх <span>→</span></a><a href="#announcementArea">Шинэ зарлал <span>→</span></a></div></section>
 <section class="box" id="memberProfileArea">
- <div class="section-title-row"><div><span class="eyebrow">МИНИЙ БҮРТГЭЛ</span><h2>Миний профайл</h2><p class="muted">Профайлаа шинэчилнэ үү. Утас, хот, дүүрэг зөвхөн танд харагдана. Харин доорх сонголтыг идэвхжүүлбэл сургууль, клуб, албан тушаал зэрэг мэдээлэл баталгаажсан гишүүдэд харагдана.</p></div></div>
+ <div class="section-title-row"><div><span class="eyebrow">МИНИЙ БҮРТГЭЛ</span><h2>Миний профайл</h2><p class="muted">Өөрийн мэдээллээ шинэчлээрэй. Утас, хот, дүүрэг тань зөвхөн танд харагдана. Харин зөвшөөрвөл сургууль, клуб, албан тушаал зэрэг сонгосон мэдээллийг бусад баталгаажсан гишүүн харах боломжтой.</p></div></div>
  <div class="profile-editor">
   <div class="profile-avatar-panel">
    <img id="memberProfileAvatar" class="member-profile-avatar" alt="Миний профайл зураг" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%23e6edf4'/%3E%3Ccircle cx='60' cy='43' r='22' fill='%2395a9bc'/%3E%3Cpath d='M20 112c3-25 19-38 40-38s37 13 40 38' fill='%2395a9bc'/%3E%3C/svg%3E">
@@ -668,56 +668,56 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
    <label for="memberProfileOrganization">Байгууллага</label><input id="memberProfileOrganization" maxlength="180" placeholder="Оролцдог байгууллага, хөдөлгөөн">
    <label for="memberProfileAffiliations">Бусад оролцоо</label><textarea id="memberProfileAffiliations" maxlength="500" placeholder="Сайн дурын ажил, төсөл, зөвлөл гэх мэт"></textarea>
    <label class="public-profile-toggle"><input id="memberProfileVisible" type="checkbox"> Профайлын мэдээллээ бусад баталгаажсан гишүүдэд харуулах</label>
-   <p class="muted">Зөвхөн дээрх нийтэд харагдах сонголтод багтсан мэдээлэл харагдана. Утас, и-мэйл, хот/дүүрэг нийтэд гарахгүй.</p>
-   <button class="btn gold" id="memberProfileSave" type="submit">Мэдээлэл хадгалах</button>
-   <div id="memberProfileStatus" class="status" role="status">Профайлын мэдээллээ бөглөөд хадгална уу.</div>
-   <p class="muted">Нууц үг, банкны мэдээлэл, гэрийн нарийн хаяг зэрэг эмзэг мэдээллийг энд бүү оруулаарай. И-мэйл хаяг нь нэвтрэх бүртгэлтэй холбоотой тул эндээс өөрчлөгдөхгүй.</p>
+   <p class="muted">Зөвшөөрсөн мэдээлэл л бусад гишүүнд харагдана. Утас, и-мэйл, хот, дүүргийг нийтэд харуулахгүй.</p>
+   <button class="btn gold" id="memberProfileSave" type="submit">Мэдээ, мэдээлэллэл хадгалах</button>
+   <div id="memberProfileStatus" class="status" role="status">Мэдээллээ бөглөсний дараа хадгалаарай.</div>
+   <p class="muted">Нууц үг, банкны мэдээлэл, гэрийн нарийн хаяг зэрэг хувийн мэдээллээ энд бичих хэрэггүй. Нэвтрэхэд ашигладаг и-мэйл хаягийг энэ хэсгээс өөрчлөх боломжгүй.</p>
   </form>
  </div>
 </section>
 
 <section class="box" id="volunteerArea">
- <div class="section-title-row"><div><span class="eyebrow">МИНИЙ ОРОЛЦОО</span><h2>Сайн дурын ажлын цаг</h2><p class="muted">Оролцсон үйл ажиллагаагаа бүртгүүлж, админаар баталгаажуулан цаг хуримтлуулаарай.</p></div></div>
+ <div class="section-title-row"><div><span class="eyebrow">МИНИЙ ОРОЛЦОО</span><h2>Сайн дурын ажлын цаг</h2><p class="muted">Оролцсон ажлаа бүртгүүлээрэй. Манай баг баталгаажуулсны дараа сайн дурын цагт тань нэмэгдэнэ.</p></div></div>
  <div class="volunteer-stats">
-  <article><small>Баталгаажсан нийт цаг</small><b id="volunteerTotalHours">0 цаг</b></article>
-  <article><small>Хянагдаж буй хүсэлт</small><b id="volunteerPendingCount">0</b></article>
+  <article><small>Баталгаажсан цагийн нийлбэр</small><b id="volunteerTotalHours">0 цаг</b></article>
+  <article><small>Шалгаж буй хүсэлт</small><b id="volunteerPendingCount">0</b></article>
   <article><small>Авсан батламж</small><b id="volunteerCertificateCount">0</b></article>
  </div>
- <div class="volunteer-level-panel"><div><b id="volunteerNextLevel">Дараагийн батламжийн түвшин</b><p id="volunteerNextHint" class="muted">Баталгаажсан цаг хуримтлуулахад дараагийн түвшин нээгдэнэ.</p></div><div class="volunteer-progress"><span id="volunteerProgressBar"></span></div><small id="volunteerProgressText" class="muted">0 цаг</small></div>
+ <div class="volunteer-level-panel"><div><b id="volunteerNextLevel">Дараагийн батламжийн түвшин</b><p id="volunteerNextHint" class="muted">Шаардлагатай цагийн босгод хүрмэгц дараагийн батламжийн түвшин нээгдэнэ.</p></div><div class="volunteer-progress"><span id="volunteerProgressBar"></span></div><small id="volunteerProgressText" class="muted">0 цаг</small></div>
  <div class="volunteer-columns">
   <form id="volunteerActivityForm" class="admin-form volunteer-form">
-   <h3>Оролцсон үйл ажиллагаагаа бүртгүүлэх</h3>
-   <p class="muted">Зөвхөн бодитоор оролцсон үйл ажиллагаагаа бүртгүүлнэ үү. Админ нотлох баримтыг шалгаж цагийг баталгаажуулна.</p>
-   <label for="volunteerTitle">Үйл ажиллагааны нэр</label><input id="volunteerTitle" required maxlength="180" placeholder="Жишээ: Үе тэнгийн дээрэлхэлтийн эсрэг сургалт">
-   <div class="row"><div><label for="volunteerCategory">Үйл ажиллагааны төрөл</label><select id="volunteerCategory"><option>Сургалт</option><option>Өдөрлөг, арга хэмжээ</option><option>Сайн дурын ажил</option><option>Судалгаа, сурталчилгаа</option><option>Бусад</option></select></div><div><label for="volunteerDate">Оролцсон огноо</label><input id="volunteerDate" type="date" required></div></div>
+   <h3>Оролцсон ажлаа бүртгүүлэх</h3>
+   <p class="muted">Өөрийн биеэр оролцсон ажлаа л бүртгүүлээрэй. Манай баг хавсаргасан мэдээллийг шалгаж, цагийг баталгаажуулна.</p>
+   <label for="volunteerTitle">Бидний ажилны нэр</label><input id="volunteerTitle" required maxlength="180" placeholder="Жишээ: Үе тэнгийн дээрэлхэлтийн эсрэг сургалт">
+   <div class="row"><div><label for="volunteerCategory">Бидний ажилны төрөл</label><select id="volunteerCategory"><option>Сургалтууд</option><option>Өдөрлөг, арга хэмжээ</option><option>Сайн дурын ажил</option><option>Судалгаа, сурталчилгаа</option><option>Бусад</option></select></div><div><label for="volunteerDate">Оролцсон огноо</label><input id="volunteerDate" type="date" required></div></div>
    <label for="volunteerHours">Ажилласан цаг</label><input id="volunteerHours" type="number" min="0.5" max="24" step="0.5" required placeholder="Жишээ: 3.5">
-   <label for="volunteerDescription">Гүйцэтгэсэн үүрэг, ажлын тайлбар</label><textarea id="volunteerDescription" required minlength="5" maxlength="3000" placeholder="Ямар ажил хийсэн, ямар үүрэг гүйцэтгэсэн талаараа бичнэ үү."></textarea>
+   <label for="volunteerDescription">Ямар ажил хийж, ямар үүрэг гүйцэтгэснээ бичээрэй</label><textarea id="volunteerDescription" required minlength="5" maxlength="3000" placeholder="Ямар ажил хийсэн, ямар үүрэг гүйцэтгэсэн талаараа бичнэ үү."></textarea>
    <label for="volunteerEvidence">Нотлох баримт хавсаргах</label><input id="volunteerEvidence" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf">
    <small class="muted">5 хүртэл зураг эсвэл PDF файл · нэг файл 10 MB хүртэл</small>
-   <button class="btn gold" id="volunteerSubmit" type="submit">Хүсэлт илгээх</button>
+   <button class="btn gold" id="volunteerSubmit" type="submit">Бүртгэлээ илгээх</button>
    <div id="volunteerFormStatus" class="status" role="status"></div>
   </form>
-  <div class="admin-form volunteer-list-panel"><h3>Миний бүртгүүлсэн ажлууд</h3><div id="volunteerActivityList" class="empty">Мэдээлэл ачаалж байна.</div></div>
+  <div class="admin-form volunteer-list-panel"><h3>Миний бүртгүүлсэн ажлууд</h3><div id="volunteerActivityList" class="empty">Мэдээ, мэдээлэллэл ачаалж байна.</div></div>
  </div>
- <div class="admin-form volunteer-certificate-panel"><h3>Батламжийн түвшин</h3><p class="muted">Нийт баталгаажсан цагийн хуримтлалаар батламжийн түвшин нээгдэнэ. Босгод хүрсэн үед хүсэлт илгээнэ.</p><div id="volunteerLevels" class="volunteer-levels">Түвшний мэдээлэл ачаалж байна.</div></div>
+ <div class="admin-form volunteer-certificate-panel"><h3>Батламжийн түвшин</h3><p class="muted">Баталгаажсан цагийн нийлбэрээс хамаарч батламжийн түвшин нээгдэнэ. Шаардлагатай цагтаа хүрвэл хүсэлт илгээгээрэй.</p><div id="volunteerLevels" class="volunteer-levels">Түвшний мэдээлэл ачаалж байна.</div></div>
  <div class="admin-form volunteer-certificate-panel"><h3>Миний батламжууд</h3><div id="volunteerCertificates" class="empty">Батламжийн мэдээлэл ачаалж байна.</div></div>
 </section>
- <section class="box" id="calendarArea"><div class="section-title-row"><div><span class="eyebrow">ОРОЛЦОО</span><h2>Үйл ажиллагааны календарь</h2><p class="muted">Удахгүй болох сургалт, уулзалт, арга хэмжээг хараад бүртгүүлээрэй.</p></div><div class="calendar-controls"><button type="button" class="btn secondary" id="calendarPrev" aria-label="Өмнөх сар">‹</button><b id="calendarMonth">Календарь</b><button type="button" class="btn secondary" id="calendarNext" aria-label="Дараагийн сар">›</button></div></div><div id="events" class="event-calendar muted">Арга хэмжээ ачаалж байна.</div></section>
-<section class="box" id="learningArea"><div class="section-title-row"><div><span class="eyebrow">ӨӨРИЙГӨӨ ХӨГЖҮҮЛЬЕ</span><h2>Сургалтын төв</h2><p class="muted">Өөрийн хурдаар суралцаж, дуусгасан хичээлээ тэмдэглээрэй.</p></div></div><div id="learningCourses" class="learning-grid muted">Сургалтууд ачаалж байна.</div></section>
-<section class="box" id="announcementArea"><h2>Гишүүдэд зориулсан зарлал</h2><div id="announcements" class="muted">Баталгаажсан гишүүд зарлалыг үзнэ.</div></section>
-<section class="box" id="pollArea"><h2>Санал асуулга</h2><div id="polls" class="muted">Баталгаажсан гишүүд санал өгнө.</div></section>
-<section class="box" id="formsArea"><h2>Google Forms</h2><div id="googleForms" class="muted">Баталгаажсан гишүүдэд зориулсан холбоосууд энд харагдана.</div></section>
+ <section class="box" id="calendarArea"><div class="section-title-row"><div><span class="eyebrow">ОРОЛЦОО</span><h2>Бидний ажилны календарь</h2><p class="muted">Удахгүй болох сургалт, уулзалт, арга хэмжээг эндээс хараад өөрт тохирохдоо бүртгүүлээрэй.</p></div><div class="calendar-controls"><button type="button" class="btn secondary" id="calendarPrev" aria-label="Өмнөх сар">‹</button><b id="calendarMonth">Календарь</b><button type="button" class="btn secondary" id="calendarNext" aria-label="Дараагийн сар">›</button></div></div><div id="events" class="event-calendar muted">Удахгүй болох арга хэмжээнүүдийг ачаалж байна…</div></section>
+<section class="box" id="learningArea"><div class="section-title-row"><div><span class="eyebrow">ӨӨРИЙГӨӨ ХӨГЖҮҮЛЬЕ</span><h2>Сургалтуудын төв</h2><p class="muted">Өөрт тохирсон цагтаа суралцаарай. Дуусгасан хичээлээ тэмдэглэж болно.</p></div></div><div id="learningCourses" class="learning-grid muted">Сургалтуудууд ачаалж байна.</div></section>
+<section class="box" id="announcementArea"><h2>Гишүүдэд зориулсан зарлал</h2><div id="announcements" class="muted">Гишүүдэд зориулсан шинэ зарлал энд харагдана.</div></section>
+<section class="box" id="pollArea"><h2>Санал асуулга</h2><div id="polls" class="muted">Санал асуулгад оролцож, өөрийн бодлоо хуваалцаарай.</div></section>
+<section class="box" id="formsArea"><h2>Google Forms</h2><div id="googleForms" class="muted">Гишүүдэд хэрэгтэй маягт, холбоосуудыг эндээс олоорой.</div></section>
 
 
 <section class="box" id="communityArea">
  <h2>Тайлан илгээх</h2>
- <p class="muted">Үйл ажиллагааны тайлан, санал хүсэлт болон холбогдох зураг, PDF, Word, Excel, PowerPoint, видео, аудио зэрэг файлаа хавсаргана. Тайланг зөвхөн та болон админ удирдлага харна.</p>
+ <p class="muted">Бидний ажилны тайлан, санал хүсэлт болон холбогдох зураг, PDF, Word, Excel, PowerPoint, видео, аудио зэрэг файлаа хавсаргана. Тайланг зөвхөн та болон админ удирдлага харна.</p>
  <form id="memberReportForm">
   <label>Тайлангийн гарчиг</label><input id="reportTitle" required maxlength="180" placeholder="Жишээ: 11-р сарын үйл ажиллагааны тайлан">
   <label>Тайлбар, тайлангийн агуулга</label><textarea id="reportContent" placeholder="Хийсэн ажил, үр дүн, оролцогчдын тоо, санал хүсэлтээ бичнэ үү."></textarea>
   <label>Зураг, баримт бичиг болон бусад файл хавсаргах (нэг файл 25MB хүртэл)</label>
   <input id="reportFiles" type="file" multiple>
-  <p class="muted">Олон файл зэрэг сонгож болно. Хувийн нууцтай мэдээлэл, бусдын зөвшөөрөлгүй зураг бүү оруулаарай.</p>
+  <p class="muted">Хэд хэдэн файл зэрэг хавсаргаж болно. Бусдын зөвшөөрөлгүй зураг болон хувийн мэдээлэл оруулахгүй байгаарай.</p>
   <button class="btn gold" id="reportSubmit">Тайлан илгээх</button>
   <div id="reportStatus" class="status" role="status">Тайлан илгээхийн тулд баталгаажсан гишүүнээр нэвтэрнэ үү.</div>
  </form>
@@ -727,7 +727,7 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
 
 
 <section class="box" id="memberChatArea">
- <div class="messenger-heading"><div><h2>Мессеж</h2><p class="muted">Гишүүдтэй группээр болон хувиараа харилцах хэсэг.</p></div><span class="messenger-online">● Гишүүдийн орчин</span></div>
+ <div class="messenger-heading"><div><h2>Мессеж</h2><p class="muted">Бусад гишүүнтэй группээр эсвэл хувиараа холбогдож, санал бодлоо хуваалцаарай.</p></div><span class="messenger-online">● Гишүүдийн орчин</span></div>
  <div class="messenger-tabs"><button type="button" class="active" id="groupChatTab">Групп чат</button><button type="button" id="directChatTab">Хувийн чат</button></div>
  <div id="groupChatPane">
   <div class="chat-messages" id="chatMessages"><div class="empty">Чат үзэхийн тулд баталгаажсан гишүүнээр нэвтэрнэ үү.</div></div>
@@ -735,7 +735,7 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
  </div>
  <div id="directChatPane" class="hidden">
   <div class="messenger-layout">
-   <aside class="messenger-people"><div class="messenger-search"><input id="memberSearch" type="search" placeholder="Гишүүн хайх…"></div><div id="directPeople"><div class="empty">Гишүүд ачаалж байна.</div></div></aside>
+   <aside class="messenger-people"><div class="messenger-search"><input id="memberSearch" type="search" placeholder="Гишүүн хайх…"></div><div id="directPeople"><div class="empty">Гишүүдийн мэдээллийг ачаалж байна…</div></div></aside>
    <div class="messenger-thread">
     <div class="thread-head" id="threadHead"><b>Хувийн чат</b><small>Ярилцах гишүүнээ сонгоно уу.</small></div>
     <div id="directMessages" class="chat-messages"><div class="empty">Зүүн жагсаалтаас гишүүн сонгоно уу.</div></div>
@@ -743,29 +743,29 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
    </div>
   </div>
  </div>
- <div id="chatStatus" class="muted" aria-live="polite">Зөв харилцаж, бусдын хувийн мэдээллийг хамгаална уу.</div>
+ <div id="chatStatus" class="muted" aria-live="polite">Бие биетэйгээ хүндэтгэлтэй харилцаж, хувийн мэдээллийг нь хамгаалаарай.</div>
 </section>
 <div id="memberPublicProfileModal" class="member-profile-modal" hidden role="dialog" aria-modal="true" aria-labelledby="publicProfileTitle">
  <div class="member-profile-backdrop" data-close-public-profile></div>
  <div class="member-profile-dialog">
   <button type="button" class="member-profile-close" data-close-public-profile aria-label="Хаах">×</button>
-  <div id="memberPublicProfileContent"><div class="empty">Профайл ачаалж байна…</div></div>
+  <div id="memberPublicProfileContent"><div class="empty">Профайлыг нээж байна…</div></div>
  </div>
 </div>
 <section class="box hidden" id="journalistPanel">
- <div class="admin-heading"><div><span class="eyebrow">РЕДАКЦЫН АЖЛЫН ОРЧИН</span><h2>Сэтгүүлчийн хэсэг</h2><p class="muted">Мэдээ, сурвалжилга болон видео бичлэгээ нийтэлж, өөрийн нийтэлсэн контентыг удирдана.</p></div></div>
+ <div class="admin-heading"><div><span class="eyebrow">РЕДАКЦЫН АЖЛЫН ОРЧИН</span><h2>Сэтгүүлчийн хэсэг</h2><p class="muted">Мэдээ, мэдээлэл, сурвалжилга болон видео бичлэгээ нийтэлж, өөрийн нийтэлсэн контентыг удирдана.</p></div></div>
  <div class="admin-form"><h3>📰 Шинэ мэдээ нийтлэх</h3><form id="journalistNewsForm">
- <label>Мэдээний гарчиг</label><input id="journalistNewsTitle" required maxlength="160">
- <label>Товч тайлбар</label><textarea id="journalistNewsSummary" maxlength="500"></textarea>
- <label>Мэдээний агуулга</label><textarea id="journalistNewsBody" required></textarea>
- <label>Ангилал</label><select id="journalistNewsCategory"><option>Мэдээ</option><option>Сургалт</option><option>Үйл ажиллагаа</option><option>Зарлал</option></select>
- <label>Нүүр зурагны URL (заавал биш)</label><input id="journalistNewsImage" type="url" placeholder="https://...">
+ <label>Мэдээ, мэдээлэлний гарчиг</label><input id="journalistNewsTitle" required maxlength="160">
+ <label>Уншигчдад хүргэх товч танилцуулга</label><textarea id="journalistNewsSummary" maxlength="500"></textarea>
+ <label>Мэдээ, мэдээлэлний агуулга</label><textarea id="journalistNewsBody" required></textarea>
+ <label>Ангилал</label><select id="journalistNewsCategory"><option>Мэдээ, мэдээлэл</option><option>Сургалтууд</option><option>Бидний ажил</option><option>Зарлал</option></select>
+ <label>Нүүр хуудас зурагны URL (заавал биш)</label><input id="journalistNewsImage" type="url" placeholder="https://...">
  <label>Эх сурвалж / зохиогч</label><input id="journalistNewsAuthor" maxlength="120" placeholder="Сэтгүүлчийн нэр">
- <button class="btn gold" style="margin-top:12px">Мэдээ нийтлэх</button><div id="journalistNewsStatus" class="status" role="status"></div>
+ <button class="btn gold" style="margin-top:12px">Мэдээ, мэдээлэл нийтлэх</button><div id="journalistNewsStatus" class="status" role="status"></div>
  </form></div>
  <div class="admin-form"><h3>🎬 Видео бичлэг нийтлэх</h3><form id="journalistVideoForm">
  <label>Бичлэгийн гарчиг</label><input id="journalistVideoTitle" required maxlength="160">
- <label>Товч тайлбар (заавал биш)</label><textarea id="journalistVideoSummary" maxlength="500"></textarea>
+ <label>Уншигчдад хүргэх товч танилцуулга (заавал биш)</label><textarea id="journalistVideoSummary" maxlength="500"></textarea>
  <label>YouTube, Vimeo эсвэл MP4 холбоос</label><input id="journalistVideoUrl" type="url" required placeholder="https://www.youtube.com/watch?v=...">
  <button class="btn gold" style="margin-top:12px">Видео нийтлэх</button><div id="journalistVideoStatus" class="status" role="status"></div>
  </form></div>
@@ -777,41 +777,41 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
  <button type="button" class="active" data-admin-tab="overview">Ерөнхий</button>
  <button type="button" data-admin-tab="requests">Хүсэлтүүд</button>
  <button type="button" data-admin-tab="content">Контент удирдлага</button>
- <button type="button" data-admin-tab="site">Мэдээлэл шинэчлэх</button>
+ <button type="button" data-admin-tab="site">Мэдээ, мэдээлэллэл шинэчлэх</button>
  <button type="button" data-admin-tab="settings">Тохиргоо</button>
 </nav>
 <div class="admin-workspace-panel active" data-admin-panel="overview">
  <div class="admin-overview-grid">
-  <button type="button" data-admin-goto="requests"><strong>Хүсэлтүүд</strong><span>Гишүүнчлэл, сайн дурын цаг, батламжийн хүсэлтүүдийг шалгах</span><b>Хүсэлт шийдвэрлэх →</b></button>
-  <button type="button" data-admin-goto="content"><strong>Контент удирдлага</strong><span>Мэдээ, зарлал, сургалт, арга хэмжээ, санал асуулга</span><b>Контент засах →</b></button>
-  <button type="button" data-admin-goto="site"><strong>Мэдээлэл шинэчлэх</strong><span>Нүүр хуудасны бичвэр, лого болон зураг</span><b>Мэдээлэл шинэчлэх →</b></button>
-  <button type="button" data-admin-goto="settings"><strong>Тохиргоо</strong><span>Батламжийн түвшин болон системийн тохиргоо</span><b>Тохиргоо нээх →</b></button>
+  <button type="button" data-admin-goto="requests"><strong>Хүсэлтүүд</strong><span>Гишүүнчлэл, сайн дурын цаг, батламжийн хүсэлтүүдийг эндээс шалгана.</span><b>Хүсэлт шийдвэрлэх →</b></button>
+  <button type="button" data-admin-goto="content"><strong>Контент удирдлага</strong><span>Мэдээ, мэдээлэл, зарлал, сургалт, арга хэмжээ, санал асуулга</span><b>Контент засах →</b></button>
+  <button type="button" data-admin-goto="site"><strong>Мэдээ, мэдээлэллэл шинэчлэх</strong><span>Нүүр хуудас хуудасны бичвэр, лого болон зураг</span><b>Мэдээ, мэдээлэллэл шинэчлэх →</b></button>
+  <button type="button" data-admin-goto="settings"><strong>Тохиргоо</strong><span>Батламжийн түвшин, системийн тохиргоог эндээс өөрчилнө.</span><b>Тохиргоо нээх →</b></button>
  </div>
 </div>
-<div class="admin-workspace-panel" data-admin-panel="requests"><div class="admin-workspace-section"><h3>Хүсэлт шийдвэрлэх</h3><p class="muted">Ирсэн хүсэлтүүдийг эндээс шалгаж, зөвшөөрөх эсвэл татгалзана.</p><div id="adminRequestsMount"></div></div></div>
-<div class="admin-workspace-panel" data-admin-panel="content"><div class="admin-workspace-section"><h3>Контент удирдлага</h3><p class="muted">Нийтлэх, засах, устгах бүх үйлдэл энэ хэсэгт байна.</p><div id="adminContentMount"></div></div></div>
-<div class="admin-workspace-panel" data-admin-panel="site"><div class="admin-workspace-section"><h3>Сайтын мэдээлэл шинэчлэх</h3><p class="muted">Нүүр хуудасны текст, зураг, лого зэрэг мэдээллийг эндээс шинэчилнэ.</p><div id="adminSiteMount"></div></div></div>
-<div class="admin-workspace-panel" data-admin-panel="settings"><div class="admin-workspace-section"><h3>Системийн тохиргоо</h3><p class="muted">Сайтын ажиллагаанд нөлөөлөх босго, түвшин болон бусад тохиргоог энд удирдана.</p><div id="adminSettingsMount"></div></div></div>
+<div class="admin-workspace-panel" data-admin-panel="requests"><div class="admin-workspace-section"><h3>Хүсэлт шийдвэрлэх</h3><p class="muted">Ирсэн хүсэлт бүрийг нягталж үзээд зөвшөөрөх эсвэл татгалзах шийдвэр гаргана.</p><div id="adminRequestsMount"></div></div></div>
+<div class="admin-workspace-panel" data-admin-panel="content"><div class="admin-workspace-section"><h3>Контент удирдлага</h3><p class="muted">Мэдээ, зарлал болон бусад контентыг эндээс нийтэлж, засаж, устгана.</p><div id="adminContentMount"></div></div></div>
+<div class="admin-workspace-panel" data-admin-panel="site"><div class="admin-workspace-section"><h3>Сайтын мэдээлэл шинэчлэх</h3><p class="muted">Нүүр хуудас хуудасны текст, зураг, лого зэрэг мэдээллийг эндээс шинэчилнэ.</p><div id="adminSiteMount"></div></div></div>
+<div class="admin-workspace-panel" data-admin-panel="settings"><div class="admin-workspace-section"><h3>Системийн тохиргоо</h3><p class="muted">Сайтын ажиллагаатай холбоотой босго, түвшин болон бусад тохиргоог эндээс удирдана.</p><div id="adminSettingsMount"></div></div></div>
 
 
 <section class="admin-form" id="siteEditor">
-<h3>Нүүр хуудасны мэдээлэл засах</h3>
-<p class="muted">Бичвэрээ ангиллаас сонгоод дээр нь дарж тус тусад нь засна. Бичвэр бүрийг хадгалахад шууд шинэчлэгдэнэ. Зөвхөн админ засварлана.</p>
+<h3>Нүүр хуудас хуудасны мэдээлэл засах</h3>
+<p class="muted">Засах бичвэрээ ангиллаас сонгоод дарна уу. Өөрчлөлтөө хадгалмагц сайт дээр шинэчлэгдэнэ. Энэ хэсэг зөвхөн админд харагдана.</p>
 <form id="siteEditorForm">
 <div id="siteFields" class="admin-grid"></div>
 <div class="admin-grid">
 <div><label>Лого зураг солих</label><input id="siteLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div>
-<div><label>Нүүр хэсгийн арын зураг солих</label><input id="siteHeroFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div><label>Нүүр хуудас хэсгийн арын зураг солих</label><input id="siteHeroFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
 </div>
 <button class="btn gold" style="margin-top:14px">Лого, арын зургийг хадгалах</button>
-<div id="siteEditorStatus" class="status" role="status">Мэдээлэл ачаалж байна.</div>
+<div id="siteEditorStatus" class="status" role="status">Мэдээ, мэдээлэллэл ачаалж байна.</div>
 </form>
 </section>
 <div class="admin-grid">
 <div>
 <section class="admin-form" id="videoContentManager">
 <h3>🎬 Видео контент нэмэх</h3>
-<p class="muted">Энэ хэсэгт зөвхөн видео холбоос оруулна. YouTube, Vimeo эсвэл MP4 видеоны шууд холбоос ашиглана. Бичвэр нийтлэхгүй.</p>
+<p class="muted">Энд YouTube, Vimeo эсвэл MP4 видеоны холбоос нэмнэ. Видеоноос өөр төрлийн нийтлэл энэ хэсэгт оруулахгүй.</p>
 <form id="videoContentForm" class="hidden" aria-hidden="true">
 <label>Видео холбоос</label>
 <input id="videoContentUrl" type="url" required placeholder="https://www.youtube.com/watch?v=..." autocomplete="url">
@@ -819,26 +819,26 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
 <div id="videoContentStatus" class="status" role="status"></div>
 </form>
 <h3 style="margin-top:22px">Нийтэлсэн видеонууд</h3>
-<div id="adminVideoList" class="empty">Видео ачаалж байна…</div>
+<div id="adminVideoList" class="empty">Видеонуудыг бэлдэж байна…</div>
 </section>
-<form id="postForm" class="admin-form hidden" aria-hidden="true"><h3>Нүүр хуудсанд мэдээ нийтлэх</h3><label>Гарчиг</label><input id="postTitle" required maxlength="160"><label>Товч тайлбар</label><textarea id="postSummary" maxlength="500"></textarea><label>Мэдээний агуулга</label><textarea id="postBody" required></textarea><label>Ангилал</label><select id="postCategory"><option>Мэдээ</option><option>Сургалт</option><option>Үйл ажиллагаа</option><option>Зарлал</option></select><label>Зурагны URL (заавал биш)</label><input id="postImage" type="url" placeholder="https://..."><label>Эсвэл төхөөрөмжөөс үндсэн зураг оруулах</label><input id="postImageFile" type="file" accept="image/png,image/jpeg,image/webp"><label>Нэмэлт файл хавсаргах (PDF, Word, Excel, PowerPoint, зураг, аудио, видео, ZIP)</label><input id="postAttachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip,.rar,.png,.jpg,.jpeg,.webp,.gif,.mp3,.wav,.mp4,.mov,.webm"><p class="muted">Нэг файл 10 MB хүртэл. Нэг мэдээнд 8 хүртэл файл хавсаргаж болно.</p><label>Холбоотой гадаад холбоос (заавал биш)</label><input id="postRelatedUrl" type="url" placeholder="https://..."><label>Мэдээний эх сурвалж / зохиогч</label><input id="postAuthor" maxlength="120" placeholder="Хүчирхэг хөвгүүд"><button class="btn gold" style="margin-top:12px">Мэдээ нийтлэх</button></form>
-<div class="admin-form"><h3>Нийтэлсэн мэдээ засах, устгах</h3><div id="adminPostList" class="empty">Мэдээ ачаалж байна.</div></div>
-<form id="announcementForm" class="admin-form"><h3>Гишүүдэд зарлал хүргэх</h3><label>Гарчиг</label><input id="announcementTitle" required maxlength="160"><label>Мэдээлэл</label><textarea id="announcementBody" required></textarea><button class="btn gold" style="margin-top:12px">Зарлал нийтлэх</button></form>
-<div class="admin-form"><h3>Нийтэлсэн зарлал удирдах</h3><p class="muted">Эндээс гишүүдэд хүргэсэн зарлалыг устгаж болно.</p><div id="adminAnnouncementList" class="empty">Зарлал ачаалж байна.</div></div>
+<form id="postForm" class="admin-form hidden" aria-hidden="true"><h3>Нүүр хуудас хуудсанд мэдээ нийтлэх</h3><label>Гарчиг</label><input id="postTitle" required maxlength="160"><label>Уншигчдад хүргэх товч танилцуулга</label><textarea id="postSummary" maxlength="500"></textarea><label>Мэдээ, мэдээлэлний агуулга</label><textarea id="postBody" required></textarea><label>Ангилал</label><select id="postCategory"><option>Мэдээ, мэдээлэл</option><option>Сургалтууд</option><option>Бидний ажил</option><option>Зарлал</option></select><label>Зурагны URL (заавал биш)</label><input id="postImage" type="url" placeholder="https://..."><label>Эсвэл төхөөрөмжөөс үндсэн зураг оруулах</label><input id="postImageFile" type="file" accept="image/png,image/jpeg,image/webp"><label>Нэмэлт файл хавсаргах (PDF, Word, Excel, PowerPoint, зураг, аудио, видео, ZIP)</label><input id="postAttachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip,.rar,.png,.jpg,.jpeg,.webp,.gif,.mp3,.wav,.mp4,.mov,.webm"><p class="muted">Нэг файл 10 MB хүртэл хэмжээтэй байна. Нэг мэдээнд 8 хүртэл файл хавсаргаж болно.</p><label>Холбоотой гадаад холбоос (заавал биш)</label><input id="postRelatedUrl" type="url" placeholder="https://..."><label>Мэдээ, мэдээлэлний эх сурвалж / зохиогч</label><input id="postAuthor" maxlength="120" placeholder="Хүчирхэг хөвгүүд"><button class="btn gold" style="margin-top:12px">Мэдээ, мэдээлэл нийтлэх</button></form>
+<div class="admin-form"><h3>Нийтэлсэн мэдээ засах, устгах</h3><div id="adminPostList" class="empty">Мэдээ, мэдээлэл ачаалж байна.</div></div>
+<form id="announcementForm" class="admin-form"><h3>Гишүүдэд зарлал хүргэх</h3><label>Гарчиг</label><input id="announcementTitle" required maxlength="160"><label>Мэдээ, мэдээлэллэл</label><textarea id="announcementBody" required></textarea><button class="btn gold" style="margin-top:12px">Зарлал нийтлэх</button></form>
+<div class="admin-form"><h3>Нийтэлсэн зарлал удирдах</h3><p class="muted">Гишүүдэд хүргэсэн зарлалыг эндээс удирдаж, шаардлагатай бол устгана.</p><div id="adminAnnouncementList" class="empty">Зарлал ачаалж байна.</div></div>
 <form id="pollForm" class="admin-form"><h3>Санал асуулга үүсгэх</h3><label>Асуулт</label><input id="pollTitle" required maxlength="240"><label>Тайлбар (заавал биш)</label><textarea id="pollDescription"></textarea><label>Сонголтууд (мөр бүрт нэг)</label><textarea id="pollOptions" required placeholder="Тийм&#10;Үгүй&#10;Мэдэхгүй"></textarea><button class="btn gold" style="margin-top:12px">Нийтлэх</button></form>
 </div>
 <div>
 <form id="googleFormForm" class="admin-form"><h3>Google Forms холбоос нэмэх</h3><label>Гарчиг</label><input id="googleTitle" required><label>Google Forms URL</label><input id="googleUrl" type="url" required placeholder="https://docs.google.com/forms/..."><button class="btn gold" style="margin-top:12px">Холбоос нийтлэх</button></form>
 <form id="eventForm" class="admin-form"><h3>Арга хэмжээ нэмэх</h3><label>Нэр</label><input id="eventTitle" required><label>Тайлбар</label><textarea id="eventDescription"></textarea><label>Байршил</label><input id="eventLocation"><label>Эхлэх огноо, цаг</label><input id="eventStarts" type="datetime-local"><label>Бүртгэл хаах хугацаа</label><input id="eventDeadline" type="datetime-local"><button class="btn gold" style="margin-top:12px">Арга хэмжээ нийтлэх</button></form>
- <div class="admin-form"><h3>Нийтэлсэн арга хэмжээ удирдах</h3><p class="muted">Арга хэмжээг устгахад тухайн арга хэмжээнд бүртгүүлсэн оролцогчдын бүртгэл мөн устна.</p><div id="adminEventList" class="empty">Арга хэмжээ ачаалж байна.</div></div>
-<form id="courseForm" class="admin-form"><h3>Шинэ сургалт үүсгэх</h3><label>Сургалтын нэр</label><input id="courseTitle" required maxlength="160"><label>Тайлбар</label><textarea id="courseDescription" maxlength="1200"></textarea><div class="row"><div><label>Чиглэл</label><select id="courseCategory"><option>Өөрийгөө таних</option><option>Сэтгэл хөдлөл ба сэтгэл зүй</option><option>Эрүүл, хүндлэлтэй харилцаа</option><option>Жендэрийн тэгш байдал</option><option>Манлайлал</option></select></div><div><label>Түвшин</label><select id="courseLevel"><option>Анхан шат</option><option>Дунд шат</option><option>Ахисан шат</option></select></div></div><label>Үргэлжлэх хугацаа (минут)</label><input id="courseMinutes" type="number" min="1" max="10000" value="30" required><label>Нүүр зурагны URL (заавал биш)</label><input id="courseCover" type="url" placeholder="https://..."><label class="poll-option"><input id="coursePublish" type="checkbox"> Үүсгэсний дараа нийтлэх</label><button class="btn gold" style="margin-top:12px">Сургалт үүсгэх</button></form>
-<form id="lessonForm" class="admin-form"><h3>Сургалтад хичээл нэмэх</h3><label>Сургалт сонгох</label><select id="lessonCourse" required><option value="">Сургалт сонгоно уу</option></select><label>Хичээлийн нэр</label><input id="lessonTitle" required maxlength="160"><label>Хичээлийн материал</label><textarea id="lessonContent" required placeholder="Хичээлийн агуулга, тайлбар, даалгавар..."></textarea><label>Видео холбоос (заавал биш)</label><input id="lessonVideo" type="url" placeholder="https://..."><label>Дараалал</label><input id="lessonOrder" type="number" value="1" min="1"><label class="poll-option"><input id="lessonPublish" type="checkbox" checked> Нийтлэх</label><button class="btn gold" style="margin-top:12px">Хичээл нэмэх</button></form><div class="admin-form"><h3>Сургалтын жагсаалт</h3><div id="adminCourseList" class="empty">Сургалтууд ачаалж байна.</div></div>
+ <div class="admin-form"><h3>Нийтэлсэн арга хэмжээ удирдах</h3><p class="muted">Анхаар: арга хэмжээг устгавал түүнд бүртгүүлсэн оролцогчдын бүртгэл хамт устах тул шийдвэрээ нягтална уу.</p><div id="adminEventList" class="empty">Удахгүй болох арга хэмжээнүүдийг ачаалж байна…</div></div>
+<form id="courseForm" class="admin-form"><h3>Шинэ сургалт үүсгэх</h3><label>Сургалтуудын нэр</label><input id="courseTitle" required maxlength="160"><label>Тайлбар</label><textarea id="courseDescription" maxlength="1200"></textarea><div class="row"><div><label>Чиглэл</label><select id="courseCategory"><option>Өөрийгөө таних</option><option>Сэтгэл хөдлөл ба сэтгэл зүй</option><option>Эрүүл, хүндлэлтэй харилцаа</option><option>Жендэрийн тэгш байдал</option><option>Манлайлал</option></select></div><div><label>Түвшин</label><select id="courseLevel"><option>Анхан шат</option><option>Дунд шат</option><option>Ахисан шат</option></select></div></div><label>Үргэлжлэх хугацаа (минут)</label><input id="courseMinutes" type="number" min="1" max="10000" value="30" required><label>Нүүр хуудас зурагны URL (заавал биш)</label><input id="courseCover" type="url" placeholder="https://..."><label class="poll-option"><input id="coursePublish" type="checkbox"> Үүсгэсний дараа нийтлэх</label><button class="btn gold" style="margin-top:12px">Сургалтууд үүсгэх</button></form>
+<form id="lessonForm" class="admin-form"><h3>Сургалтуудад хичээл нэмэх</h3><label>Сургалтууд сонгох</label><select id="lessonCourse" required><option value="">Сургалтууд сонгоно уу</option></select><label>Хичээлийн нэр</label><input id="lessonTitle" required maxlength="160"><label>Хичээлийн материал</label><textarea id="lessonContent" required placeholder="Хичээлийн агуулга, тайлбар, даалгавар..."></textarea><label>Видео холбоос (заавал биш)</label><input id="lessonVideo" type="url" placeholder="https://..."><label>Дараалал</label><input id="lessonOrder" type="number" value="1" min="1"><label class="poll-option"><input id="lessonPublish" type="checkbox" checked> Нийтлэх</label><button class="btn gold" style="margin-top:12px">Хичээл нэмэх</button></form><div class="admin-form"><h3>Сургалтуудын жагсаалт</h3><div id="adminCourseList" class="empty">Сургалтуудууд ачаалж байна.</div></div>
 <div class="admin-form"><h3>Гишүүдийн хүсэлт, эрхийн удирдлага</h3><p class="muted">Гишүүний төлөв, эрхийг удирдах, шаардлагатай үед бүртгэлийг түр хасах боломжтой. Хассан бүртгэлийг буцаан сэргээж болно.</p><label class="poll-option" style="margin:12px 0"><input id="showDeletedMembers" type="checkbox"> Хассан гишүүдийг харах</label><div id="memberList" class="empty">Гишүүдийн жагсаалт ачаалж байна.</div></div>
 </div>
 </div>
 <section class="admin-form" id="volunteerAdmin">
  <h3>Сайн дурын ажлын цаг, батламжийн удирдлага</h3>
- <p class="muted">Гишүүдийн ирүүлсэн нотлох баримтыг шалгаж, цагийг баталгаажуулна. Батламжийн хүсэлтийг зөвшөөрсний дараа PDF үүсгэн и-мэйлээр илгээх боломжтой.</p>
+ <p class="muted">Гишүүдийн хавсаргасан нотлох баримтыг шалгаж, сайн дурын цагийг баталгаажуулна. Батламж олгох хүсэлтийг зөвшөөрсний дараа PDF үүсгэж и-мэйлээр илгээж болно.</p>
  <div class="volunteer-stats volunteer-admin-stats">
   <article><small>Нийт хүсэлт</small><b id="volunteerAdminTotal">—</b></article>
   <article><small>Шалгах шаардлагатай</small><b id="volunteerAdminPending">—</b></article>
@@ -846,14 +846,14 @@ header #memberMenuToggle,header #schoolMenuToggle{display:none}
  </div>
  <div class="admin-form volunteer-admin-block"><h3>Цагийн бүртгэлийн хүсэлтүүд</h3><div id="volunteerAdminQueue" class="empty">Хүсэлт ачаалж байна.</div></div>
  <div class="admin-form volunteer-admin-block"><h3>Батламж олгох хүсэлтүүд</h3><div id="volunteerCertificateQueue" class="empty">Хүсэлт ачаалж байна.</div></div>
- <div class="admin-form volunteer-admin-block"><h3>Батламжийн түвшний тохиргоо</h3><p class="muted">Цагийн босгыг өөрчлөх боломжтой. Өмнө нь ирсэн хүсэлт, олгосон батламжийн босго тухайн үеийн утгаараа хадгалагдана.</p><div id="volunteerLevelAdminList" class="empty">Түвшин ачаалж байна.</div>
+ <div class="admin-form volunteer-admin-block"><h3>Батламжийн түвшний тохиргоо</h3><p class="muted">Цагийн босгыг эндээс өөрчилж болно. Өмнө нь ирүүлсэн хүсэлт болон олгосон батламж тухайн үеийн шаардлагын дагуу хэвээр хадгалагдана.</p><div id="volunteerLevelAdminList" class="empty">Түвшин ачаалж байна.</div>
   <form id="volunteerNewLevelForm" class="volunteer-new-level"><h4>Шинэ түвшин нэмэх</h4><div class="row"><div><label for="volunteerNewLevelOrder">Дараалал</label><input id="volunteerNewLevelOrder" type="number" min="1" step="1" required></div><div><label for="volunteerNewLevelName">Түвшний нэр</label><input id="volunteerNewLevelName" maxlength="100" required placeholder="VI түвшин"></div><div><label for="volunteerNewLevelHours">Шаардлагатай цаг</label><input id="volunteerNewLevelHours" type="number" min="1" step="0.5" required></div></div><button class="btn secondary" type="submit">Түвшин нэмэх</button><div id="volunteerLevelAdminStatus" class="status" role="status"></div></form>
  </div>
  <div class="admin-form volunteer-admin-block"><h3>Олгосон батламжийн бүртгэл</h3><div id="volunteerIssuedCertificates" class="empty">Батламж ачаалж байна.</div></div>
 </section>
 </section>
 </div></div>
-<div class="foot">© 2026 Хүчирхэг хөвгүүд · Гишүүдийн мэдээллийг зөвшөөрөлгүйгээр бусдад дамжуулахгүй.</div>
+<div class="foot">© 2026 Хүчирхэг хөвгүүд. Гишүүдийн хувийн мэдээллийг зөвшөөрөлгүйгээр бусдад дамжуулахгүй.</div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -897,7 +897,7 @@ async function resolveMemberAvatar(value){
 const statusText={pending:"Баталгаажуулалт хүлээж байна",approved:"Баталгаажсан гишүүн",rejected:"Гишүүнчлэл баталгаажаагүй",suspended:"Гишүүнчлэл түр зогссон"};
 function msg(t,bad=false){$("authMessage").textContent=t;$("authMessage").className="status "+(bad?"bad":"")}
 $("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
-function setMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("signupTab").classList.toggle("active",m==="signup");$("nameField").classList.toggle("hidden",m!=="signup");$("fullName").required=m==="signup";$("authSubmit").textContent=m==="login"?"Нэвтрэх":"Бүртгүүлэх";$("password").autocomplete=m==="login"?"current-password":"new-password"}
+function setMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("signupTab").classList.toggle("active",m==="signup");$("nameField").classList.toggle("hidden",m!=="signup");$("fullName").required=m==="signup";$("authSubmit").textContent=m==="login"?"Нэвтрэх":"Гишүүнээр элсэх";$("password").autocomplete=m==="login"?"current-password":"new-password"}
 $("authForm").onsubmit=async e=>{e.preventDefault();$("authSubmit").disabled=true;try{const email=$("email").value.trim(),password=$("password").value;let r;if(mode==="signup"){if(!$("fullName").value.trim())throw new Error("Овог, нэрээ оруулна уу.");r=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{full_name:$("fullName").value.trim()}}});if(r.error)throw r.error;msg(r.data.session?"Бүртгэл амжилттай. Гишүүнчлэл баталгаажихыг хүлээнэ үү.":"Бүртгэл үүслээ. И-мэйлээ баталгаажуулаад нэвтэрнэ үү.");}else{r=await db.auth.signInWithPassword({email,password});if(r.error)throw r.error;msg("Амжилттай нэвтэрлээ.");await refresh()}}catch(err){msg(err.message||"Алдаа гарлаа.",true)}finally{$("authSubmit").disabled=false}};
 $("forgotPassword").onclick=async()=>{const email=$("email").value.trim();if(!email){msg("Нууц үг сэргээх и-мэйл хаягаа эхлээд оруулна уу.",true);$("email").focus();return}const b=$("forgotPassword");b.disabled=true;try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;msg("Нууц үг сэргээх холбоосыг таны и-мэйл рүү илгээлээ. Ирсэн захидлын холбоосыг нээгээд шинэ нууц үгээ тохируулна уу.")}catch(err){msg(err.message||"Сэргээх хүсэлт илгээж чадсангүй.",true)}finally{b.disabled=false}};
 $("recoveryForm").onsubmit=async e=>{e.preventDefault();const password=$("newPassword").value;if(password.length<8){msg("Нууц үг 8-аас доошгүй тэмдэгт байх ёстой.",true);return}const {error}=await db.auth.updateUser({password});if(error){msg(error.message,true);return}$("recoveryForm").classList.add("hidden");$("authForm").classList.remove("hidden");$("forgotPassword").classList.remove("hidden");msg("Нууц үг амжилттай шинэчлэгдлээ. Шинэ нууц үгээрээ нэвтэрнэ үү.")};
@@ -942,7 +942,7 @@ $("memberProfileForm").onsubmit=async e=>{
   const {error:privateError}=await db.from("member_private_profiles").upsert(values,{onConflict:"user_id"});if(privateError)throw privateError;
   if(profile?.membership_status==="approved"){
    const {error:publicError}=await db.from("member_public_profiles").upsert(publicValues,{onConflict:"user_id"});if(publicError)throw publicError;
-   $("memberProfileStatus").textContent=publicValues.is_visible?"Мэдээлэл хадгалагдлаа. Профайл баталгаажсан гишүүдэд харагдана.":"Мэдээлэл хадгалагдлаа. Нийтэд харагдах профайл одоогоор унтраалттай.";
+   $("memberProfileStatus").textContent=publicValues.is_visible?"Мэдээ, мэдээлэллэл хадгалагдлаа. Профайл баталгаажсан гишүүдэд харагдана.":"Мэдээ, мэдээлэллэл хадгалагдлаа. Нийтэд харагдах профайл одоогоор унтраалттай.";
   }else{
    $("memberProfileStatus").textContent="Хувийн мэдээлэл хадгалагдлаа. Гишүүнчлэл баталгаажсаны дараа нийтэд харагдах профайлаа идэвхжүүлээрэй.";
   }
@@ -969,7 +969,7 @@ $("memberAvatarFile").onchange=async e=>{
  }catch(err){status.textContent="Зураг байршуулж чадсангүй: "+(err.message||"Алдаа")}
  e.target.value="";
 };
-async function refresh(){const {data:{user:u}}=await db.auth.getUser();user=u;$("logout").classList.toggle("hidden",!user);$("authForm").classList.toggle("hidden",!!user);if(!user){profile=null;setDashboardCounts();$("volunteerActivityForm").classList.add("hidden");$("volunteerActivityList").textContent="Сайн дурын цагийн бүртгэл ашиглахын тулд нэвтэрнэ үү.";$("volunteerLevels").textContent="Бүртгэлээ нэвтэрч баталгаажуулсны дараа түвшнүүд харагдана.";$("volunteerCertificates").textContent="Батламжаа эндээс харах боломжтой.";$("dashboardGreeting").textContent="Тавтай морилно уу";$("profileStatus").textContent="Нэвтэрсний дараа таны гишүүний төлөв харагдана.";$("learningCourses").textContent="Сургалтыг үзэхийн тулд гишүүнээр нэвтэрнэ үү.";$("adminNav").classList.add("hidden");["announcements","polls","googleForms","events"].forEach(id=>$(id).textContent="Энэ хэсгийг үзэхийн тулд нэвтэрнэ үү.");$("adminPanel").classList.add("hidden");return}
+async function refresh(){const {data:{user:u}}=await db.auth.getUser();user=u;$("logout").classList.toggle("hidden",!user);$("authForm").classList.toggle("hidden",!!user);if(!user){profile=null;setDashboardCounts();$("volunteerActivityForm").classList.add("hidden");$("volunteerActivityList").textContent="Сайн дурын цагийн бүртгэл ашиглахын тулд нэвтэрнэ үү.";$("volunteerLevels").textContent="Бүртгэлээ нэвтэрч баталгаажуулсны дараа түвшнүүд харагдана.";$("volunteerCertificates").textContent="Батламжаа эндээс харах боломжтой.";$("dashboardGreeting").textContent="Тавтай морилно уу";$("profileStatus").textContent="Нэвтэрсний дараа таны гишүүний төлөв харагдана.";$("learningCourses").textContent="Сургалтуудыг үзэхийн тулд гишүүнээр нэвтэрнэ үү.";$("adminNav").classList.add("hidden");["announcements","polls","googleForms","events"].forEach(id=>$(id).textContent="Энэ хэсгийг үзэхийн тулд нэвтэрнэ үү.");$("adminPanel").classList.add("hidden");return}
 const {data:p,error}=await db.from("profiles").select("id,full_name,member_code,role,membership_status,created_at,deleted_at").eq("id",user.id).maybeSingle();if(error){$("profileStatus").textContent=error.message;return}if(p?.deleted_at){await db.auth.signOut();user=null;profile=null;$("logout").classList.add("hidden");$("authForm").classList.remove("hidden");$("adminPanel").classList.add("hidden");$("adminNav").classList.add("hidden");$("profileStatus").textContent="Таны гишүүний бүртгэл түр хасагдсан байна. Админтай холбогдоно уу.";msg("Таны гишүүний бүртгэл хасагдсан тул нэвтрэх эрх түр хаагдсан байна.",true);return}profile=p;
 await loadMemberProfile();await loadVolunteerArea();
 $("profileStatus").innerHTML="<b>"+esc(p?.full_name||user.email)+"</b><br>Гишүүний код: "+esc(p?.member_code||"Олгогдоогүй")+"<br>Төлөв: "+esc(statusText[p?.membership_status]||"Хүлээгдэж байна");
@@ -1088,7 +1088,7 @@ async function loadMemberReports(){
 async function showMemberPublicProfile(memberId){
  const modal=$("memberPublicProfileModal"),content=$("memberPublicProfileContent");
  if(!modal||!memberId)return;
- modal.hidden=false;document.body.style.overflow="hidden";content.innerHTML='<div class="empty">Профайл ачаалж байна…</div>';
+ modal.hidden=false;document.body.style.overflow="hidden";content.innerHTML='<div class="empty">Профайлыг нээж байна…</div>';
  const {data:person,error}=await db.from("profiles").select("id,full_name,member_code,membership_status").eq("id",memberId).maybeSingle();
  if(error||!person||person.membership_status!=="approved"){content.textContent="Энэ гишүүний мэдээллийг үзэх боломжгүй байна.";return}
  const {data:p,error:profileError}=await db.from("member_public_profiles").select("is_visible,school,grade,class_name,club,position,organization,other_affiliations,bio,interests,skills,avatar_url").eq("user_id",memberId).maybeSingle();
@@ -1208,22 +1208,22 @@ async function loadDashboard(){
  setDashboardCounts(a.error?"—":(a.count??0),b.error?"—":(b.count??0),d.error?"—":(d.count??0));
 }
 async function loadLearningCourses(){
- const el=$("learningCourses");if(!profile||profile.membership_status!=="approved"){el.textContent="Сургалтыг үзэхийн тулд баталгаажсан гишүүнээр нэвтэрнэ үү.";return}
- el.textContent="Сургалтууд ачаалж байна...";
+ const el=$("learningCourses");if(!profile||profile.membership_status!=="approved"){el.textContent="Сургалтуудыг үзэхийн тулд баталгаажсан гишүүнээр нэвтэрнэ үү.";return}
+ el.textContent="Сургалтуудууд ачаалж байна...";
  const {data:courses,error}=await db.from("learning_courses").select("id,title,description,category,level,estimated_minutes,cover_image_url").eq("is_published",true).order("created_at",{ascending:false});
- if(error){el.textContent="Сургалт ачаалж чадсангүй: "+error.message;return}
+ if(error){el.textContent="Сургалтууд ачаалж чадсангүй: "+error.message;return}
  if(!courses?.length){el.textContent="Одоогоор нийтэлсэн сургалт алга.";return}
  const ids=courses.map(x=>x.id),[lr,er,pr]=await Promise.all([db.from("learning_lessons").select("id,course_id,title,content,video_url,sort_order").in("course_id",ids).eq("is_published",true).order("sort_order"),db.from("course_enrollments").select("id,course_id,status").eq("user_id",user.id).in("course_id",ids),db.from("lesson_progress").select("id,lesson_id").eq("user_id",user.id)]);
- if(lr.error||er.error||pr.error){el.textContent="Сургалтын мэдээлэл ачаалахад алдаа гарлаа.";return}
+ if(lr.error||er.error||pr.error){el.textContent="Сургалтуудын мэдээлэл ачаалахад алдаа гарлаа.";return}
  const lessons=lr.data||[],enroll=er.data||[],progress=pr.data||[];el.innerHTML="";
  for(const course of courses){
   const mine=enroll.find(x=>x.course_id===course.id),list=lessons.filter(x=>x.course_id===course.id),done=list.filter(x=>progress.some(p=>p.lesson_id===x.id)).length,pct=list.length?Math.round(done/list.length*100):0;
   const card=document.createElement("article");card.className="learning-card";const cover=document.createElement("div");cover.className="learning-cover";if(course.cover_image_url&&/^https:\/\//i.test(course.cover_image_url))cover.style.backgroundImage='url("'+course.cover_image_url.replace(/["\\]/g,"")+'")';card.append(cover);
   const body=document.createElement("div");body.className="learning-body";const h=document.createElement("h3");h.textContent=course.title;body.append(h);const p=document.createElement("p");p.textContent=course.description||"Энэ сургалтаар шинэ мэдлэг, ур чадвар эзэмшинэ.";body.append(p);
   const meta=document.createElement("div");meta.className="learning-meta";[course.category,course.level,course.estimated_minutes+" мин"].forEach(v=>{const s=document.createElement("span");s.textContent=v;meta.append(s)});body.append(meta);
-  if(!mine){const b=document.createElement("button");b.className="btn gold";b.textContent="Сургалтад бүртгүүлэх";b.onclick=async()=>{b.disabled=true;const {error}=await db.from("course_enrollments").insert({course_id:course.id,user_id:user.id});if(error){b.disabled=false;alert(error.message)}else{await loadLearningCourses();await loadDashboard()}};body.append(b)}
+  if(!mine){const b=document.createElement("button");b.className="btn gold";b.textContent="Сургалтуудад бүртгүүлэх";b.onclick=async()=>{b.disabled=true;const {error}=await db.from("course_enrollments").insert({course_id:course.id,user_id:user.id});if(error){b.disabled=false;alert(error.message)}else{await loadLearningCourses();await loadDashboard()}};body.append(b)}
   else{
-   const badge=document.createElement("span");badge.className="event-status";badge.textContent=pct===100?"Сургалт дууссан":"Суралцаж байна";body.append(badge);
+   const badge=document.createElement("span");badge.className="event-status";badge.textContent=pct===100?"Сургалтууд дууссан":"Суралцаж байна";body.append(badge);
    const bar=document.createElement("div");bar.className="learning-progress";bar.innerHTML='<span style="width:'+pct+'%"></span>';body.append(bar);
    const count=document.createElement("small");count.className="muted";count.textContent=done+" / "+list.length+" хичээл дууссан";body.append(count);
    const box=document.createElement("div");box.className="learning-lessons";
@@ -1237,7 +1237,7 @@ async function loadLearningCourses(){
 async function loadAdminCourses(){
  const [cr,lr]=await Promise.all([db.from("learning_courses").select("id,title,is_published,created_at").order("created_at",{ascending:false}),db.from("learning_lessons").select("id,course_id,title,is_published").order("sort_order")]);
  if(cr.error){$("adminCourseList").textContent=cr.error.message;return}
- const select=$("lessonCourse");select.innerHTML='<option value="">Сургалт сонгоно уу</option>';for(const x of cr.data||[]){const o=document.createElement("option");o.value=x.id;o.textContent=x.title;select.append(o)}
+ const select=$("lessonCourse");select.innerHTML='<option value="">Сургалтууд сонгоно уу</option>';for(const x of cr.data||[]){const o=document.createElement("option");o.value=x.id;o.textContent=x.title;select.append(o)}
  const el=$("adminCourseList");el.innerHTML="";
  for(const x of cr.data||[]){const row=document.createElement("div");row.className="course-admin-row";const h=document.createElement("b");h.textContent=x.title;row.append(h);const ls=(lr.data||[]).filter(l=>l.course_id===x.id),p=document.createElement("p");p.className="muted";p.textContent=(x.is_published?"Нийтэлсэн":"Ноорог")+" · "+ls.length+" хичээл";row.append(p);const b=document.createElement("button");b.className="btn secondary";b.textContent=x.is_published?"Нийтлэлийг цуцлах":"Нийтлэх";b.onclick=async()=>{b.disabled=true;const {error}=await db.from("learning_courses").update({is_published:!x.is_published,updated_at:new Date().toISOString()}).eq("id",x.id);if(error)alert(error.message);await loadAdminCourses();await loadLearningCourses()};row.append(b);ls.forEach(l=>{const s=document.createElement("small");s.className="muted";s.style.display="block";s.textContent=(l.is_published?"• ":"◦ ")+l.title;row.append(s)});el.append(row)}
  if(!cr.data?.length)el.textContent="Одоогоор сургалт үүсгээгүй байна.";
@@ -1249,7 +1249,7 @@ async function loadEvents(){
  const {data,error}=await db.from("activity_events").select("id,title,description,location,starts_at,registration_deadline").eq("is_published",true).order("starts_at",{ascending:true});if(error){el.textContent=error.message;return}
  const events=(data||[]).filter(x=>{if(!x.starts_at)return m===new Date().getMonth()&&y===new Date().getFullYear();const d=new Date(x.starts_at);return d.getMonth()===m&&d.getFullYear()===y});
  let regs=new Set();if(user&&profile?.membership_status==="approved"&&events.length){const {data:r}=await db.from("event_registrations").select("event_id").eq("user_id",user.id).in("event_id",events.map(x=>x.id));regs=new Set((r||[]).map(x=>x.event_id))}
- el.innerHTML="";for(const ev of events){const d=ev.starts_at?new Date(ev.starts_at):null,card=document.createElement("article");card.className="event-card";const date=document.createElement("div");date.className="event-date";date.innerHTML=d?'<b>'+d.getDate()+'</b><small>'+esc(d.toLocaleDateString("mn-MN",{month:"short"}))+'</small>':'<b>—</b><small>Огноо</small>';card.append(date);const copy=document.createElement("div");copy.className="event-copy";const h=document.createElement("h3");h.textContent=ev.title;copy.append(h);if(regs.has(ev.id)){const s=document.createElement("span");s.className="event-status";s.textContent="Бүртгүүлсэн";copy.append(s)}if(ev.description){const p=document.createElement("p");p.textContent=ev.description;copy.append(p)}const info=document.createElement("p");info.textContent=(d?d.toLocaleString("mn-MN"):"Огноо удахгүй зарлагдана")+" · "+(ev.location||"Байршил тодорхойгүй");copy.append(info);if(profile?.membership_status==="approved"&&!regs.has(ev.id)){const b=document.createElement("button");b.className="btn secondary";b.textContent="Оролцохоор бүртгүүлэх";b.onclick=async()=>{b.disabled=true;const {error}=await db.from("event_registrations").insert({event_id:ev.id,user_id:user.id});if(error){b.disabled=false;alert(error.message)}else{await loadEvents();await loadDashboard()}};copy.append(b)}else if(!user||profile?.membership_status!=="approved"){const p=document.createElement("p");p.className="muted";p.textContent="Бүртгүүлэхийн тулд баталгаажсан гишүүнээр нэвтэрнэ үү.";copy.append(p)}card.append(copy);el.append(card)}
+ el.innerHTML="";for(const ev of events){const d=ev.starts_at?new Date(ev.starts_at):null,card=document.createElement("article");card.className="event-card";const date=document.createElement("div");date.className="event-date";date.innerHTML=d?'<b>'+d.getDate()+'</b><small>'+esc(d.toLocaleDateString("mn-MN",{month:"short"}))+'</small>':'<b>—</b><small>Огноо</small>';card.append(date);const copy=document.createElement("div");copy.className="event-copy";const h=document.createElement("h3");h.textContent=ev.title;copy.append(h);if(regs.has(ev.id)){const s=document.createElement("span");s.className="event-status";s.textContent="Бүртгүүлсэн";copy.append(s)}if(ev.description){const p=document.createElement("p");p.textContent=ev.description;copy.append(p)}const info=document.createElement("p");info.textContent=(d?d.toLocaleString("mn-MN"):"Огноо удахгүй зарлагдана")+" · "+(ev.location||"Байршил тодорхойгүй");copy.append(info);if(profile?.membership_status==="approved"&&!regs.has(ev.id)){const b=document.createElement("button");b.className="btn secondary";b.textContent="Оролцохоор бүртгүүлэх";b.onclick=async()=>{b.disabled=true;const {error}=await db.from("event_registrations").insert({event_id:ev.id,user_id:user.id});if(error){b.disabled=false;alert(error.message)}else{await loadEvents();await loadDashboard()}};copy.append(b)}else if(!user||profile?.membership_status!=="approved"){const p=document.createElement("p");p.className="muted";p.textContent="Гишүүнээр элсэхийн тулд баталгаажсан гишүүнээр нэвтэрнэ үү.";copy.append(p)}card.append(copy);el.append(card)}
  if(!events.length)el.textContent="Энэ сард төлөвлөсөн арга хэмжээ алга.";
 }
 async function loadMembers(){
@@ -1323,24 +1323,24 @@ const siteFieldDefs=[
  ["top_tagline","Дээд мөрийн бичвэр","text"],
  ["brand_title","Сайтын нэр","text"],
  ["brand_subtitle","Сайтын тайлбар","text"],
- ["nav_home","Цэс: Нүүр","text"],["nav_about","Цэс: Хөтөлбөр","text"],["nav_activities","Цэс: Үйл ажиллагаа","text"],["nav_news","Цэс: Мэдээ","text"],["nav_learning","Цэс: Сургалт","text"],["nav_contact","Цэс: Холбоо барих","text"],["nav_members","Цэс: Гишүүдийн булан","text"],
- ["hero_eyebrow","Нүүр хэсгийн жижиг гарчиг","text"],["hero_title","Нүүр хэсгийн гол гарчиг","textarea"],["hero_body","Нүүр хэсгийн тайлбар","textarea"],["hero_primary","Нүүр хэсгийн үндсэн товч","text"],["hero_secondary","Нүүр хэсгийн хоёр дахь товч","text"],
+ ["nav_home","Цэс: Нүүр хуудас","text"],["nav_about","Цэс: Хөтөлбөрийн тухай","text"],["nav_activities","Цэс: Бидний ажил","text"],["nav_news","Цэс: Мэдээ, мэдээлэл","text"],["nav_learning","Цэс: Сургалтууд","text"],["nav_contact","Цэс: Холбоо барих","text"],["nav_members","Цэс: Гишүүдийн орчин","text"],
+ ["hero_eyebrow","Нүүр хуудас хэсгийн жижиг гарчиг","text"],["hero_title","Нүүр хуудас хэсгийн гол гарчиг","textarea"],["hero_body","Нүүр хуудас хэсгийн тайлбар","textarea"],["hero_primary","Нүүр хуудас хэсгийн үндсэн товч","text"],["hero_secondary","Нүүр хуудас хэсгийн хоёр дахь товч","text"],
  ["stat_1_title","Онцлох 1 — гарчиг","text"],["stat_1_body","Онцлох 1 — тайлбар","text"],["stat_2_title","Онцлох 2 — гарчиг","text"],["stat_2_body","Онцлох 2 — тайлбар","text"],["stat_3_title","Онцлох 3 — гарчиг","text"],["stat_3_body","Онцлох 3 — тайлбар","text"],
- ["about_eyebrow","Хөтөлбөр — жижиг гарчиг","text"],["about_title","Хөтөлбөр — гол гарчиг","text"],["about_intro","Хөтөлбөр — эхний тайлбар","textarea"],["about_detail","Хөтөлбөр — дэлгэрэнгүй тайлбар","textarea"],["quote","Онцлох эшлэл","textarea"],
- ["pillars_title","Дөрвөн чиглэлийн гарчиг","text"],["activities_title","Үйл ажиллагааны гарчиг","text"],["news_title","Мэдээний хэсгийн гарчиг","text"],["video_title","Видео хэсгийн гарчиг","text"],["partners_title","Хамтрагчдын хэсгийн гарчиг","text"],
+ ["about_eyebrow","Хөтөлбөрийн тухай — жижиг гарчиг","text"],["about_title","Хөтөлбөрийн тухай — гол гарчиг","text"],["about_intro","Хөтөлбөрийн тухай — эхний тайлбар","textarea"],["about_detail","Хөтөлбөрийн тухай — дэлгэрэнгүй тайлбар","textarea"],["quote","Онцлох эшлэл","textarea"],
+ ["pillars_title","Дөрвөн чиглэлийн гарчиг","text"],["activities_title","Бидний ажилны гарчиг","text"],["news_title","Мэдээ, мэдээлэлний хэсгийн гарчиг","text"],["video_title","Видео хэсгийн гарчиг","text"],["partners_title","Хамтрагчдын хэсгийн гарчиг","text"],
  ["cta_eyebrow","Холбоо барих — жижиг гарчиг","text"],["cta_title","Холбоо барих — гол гарчиг","text"],["cta_body","Холбоо барих — тайлбар","textarea"],["footer_contact","Footer холбоо барих гарчиг","text"],["contact_email","Холбоо барих и-мэйл","text"],["contact_phone","Холбоо барих утас","text"],
  ["top_right_label","Дээд мөрийн баруун бичвэр","text"],["pillars_intro","Чиглэлүүдийн тайлбар","textarea"],
  ["pillar1_title","Чиглэл 1 — гарчиг","text"],["pillar1_body","Чиглэл 1 — тайлбар","textarea"],["pillar2_title","Чиглэл 2 — гарчиг","text"],["pillar2_body","Чиглэл 2 — тайлбар","textarea"],["pillar3_title","Чиглэл 3 — гарчиг","text"],["pillar3_body","Чиглэл 3 — тайлбар","textarea"],["pillar4_title","Чиглэл 4 — гарчиг","text"],["pillar4_body","Чиглэл 4 — тайлбар","textarea"],
- ["activities_intro","Үйл ажиллагааны тайлбар","textarea"],["activity1_title","Үйл ажиллагаа 1 — гарчиг","text"],["activity1_body","Үйл ажиллагаа 1 — тайлбар","textarea"],["activity2_title","Үйл ажиллагаа 2 — гарчиг","text"],["activity2_body","Үйл ажиллагаа 2 — тайлбар","textarea"],["activity3_title","Үйл ажиллагаа 3 — гарчиг","text"],["activity3_body","Үйл ажиллагаа 3 — тайлбар","textarea"],
- ["news_intro","Мэдээний хэсгийн тайлбар","textarea"],["video_intro","Видео хэсгийн тайлбар","textarea"],["partners_intro","Хамтрагчдын тайлбар","textarea"],["footer_slogan","Footer уриа","text"],["footer_menu_title","Footer цэсний гарчиг","text"],["footer_about","Footer хөтөлбөрийн холбоос","text"],["footer_activities","Footer үйл ажиллагааны холбоос","text"],["footer_news","Footer мэдээний холбоос","text"],["footer_learning","Footer сургалтын холбоос","text"],["footer_members","Footer гишүүдийн холбоос","text"],["copyright","Зохиогчийн эрхийн мөр","text"]
+ ["activities_intro","Бидний ажилны тайлбар","textarea"],["activity1_title","Бидний ажил 1 — гарчиг","text"],["activity1_body","Бидний ажил 1 — тайлбар","textarea"],["activity2_title","Бидний ажил 2 — гарчиг","text"],["activity2_body","Бидний ажил 2 — тайлбар","textarea"],["activity3_title","Бидний ажил 3 — гарчиг","text"],["activity3_body","Бидний ажил 3 — тайлбар","textarea"],
+ ["news_intro","Мэдээ, мэдээлэлний хэсгийн тайлбар","textarea"],["video_intro","Видео хэсгийн тайлбар","textarea"],["partners_intro","Хамтрагчдын тайлбар","textarea"],["footer_slogan","Footer уриа","text"],["footer_menu_title","Footer цэсний гарчиг","text"],["footer_about","Footer хөтөлбөрийн холбоос","text"],["footer_activities","Footer үйл ажиллагааны холбоос","text"],["footer_news","Footer мэдээний холбоос","text"],["footer_learning","Footer сургалтын холбоос","text"],["footer_members","Footer гишүүдийн холбоос","text"],["copyright","Зохиогчийн эрхийн мөр","text"]
 ];
 let siteSettingsId=null,siteSettings={};
 const siteFieldGroups=[
  {id:"brand",title:"Нэр ба цэс",icon:"🏷️",keys:["top_tagline","brand_title","brand_subtitle","nav_home","nav_about","nav_activities","nav_news","nav_learning","nav_contact","nav_members"]},
- {id:"hero",title:"Нүүр хуудас",icon:"🏠",keys:["hero_eyebrow","hero_title","hero_body","hero_primary","hero_secondary","stat_1_title","stat_1_body","stat_2_title","stat_2_body","stat_3_title","stat_3_body"]},
- {id:"about",title:"Хөтөлбөр",icon:"🎯",keys:["about_eyebrow","about_title","about_intro","about_detail","quote","pillars_title","pillars_intro","pillar1_title","pillar1_body","pillar2_title","pillar2_body","pillar3_title","pillar3_body","pillar4_title","pillar4_body"]},
- {id:"activities",title:"Үйл ажиллагаа",icon:"🤝",keys:["activities_title","activities_intro","activity1_title","activity1_body","activity2_title","activity2_body","activity3_title","activity3_body"]},
- {id:"news",title:"Мэдээ, видео",icon:"📰",keys:["news_title","news_intro","video_title","video_intro"]},
+ {id:"hero",title:"Нүүр хуудас хуудас",icon:"🏠",keys:["hero_eyebrow","hero_title","hero_body","hero_primary","hero_secondary","stat_1_title","stat_1_body","stat_2_title","stat_2_body","stat_3_title","stat_3_body"]},
+ {id:"about",title:"Хөтөлбөрийн тухай",icon:"🎯",keys:["about_eyebrow","about_title","about_intro","about_detail","quote","pillars_title","pillars_intro","pillar1_title","pillar1_body","pillar2_title","pillar2_body","pillar3_title","pillar3_body","pillar4_title","pillar4_body"]},
+ {id:"activities",title:"Бидний ажил",icon:"🤝",keys:["activities_title","activities_intro","activity1_title","activity1_body","activity2_title","activity2_body","activity3_title","activity3_body"]},
+ {id:"news",title:"Мэдээ, мэдээлэл, видео",icon:"📰",keys:["news_title","news_intro","video_title","video_intro"]},
  {id:"contact",title:"Холбоо барих",icon:"✉️",keys:["cta_eyebrow","cta_title","cta_body","contact_email","contact_phone","partners_title","partners_intro"]},
  {id:"footer",title:"Хуудасны доод хэсэг",icon:"⬇️",keys:["footer_contact","footer_slogan","footer_menu_title","footer_about","footer_activities","footer_news","footer_learning","footer_members","copyright","top_right_label"]}
 ];
@@ -1419,11 +1419,11 @@ function renderSiteFields(values){
  shell.append(tabs,panels);wrap.append(shell);showGroup(activeGroup);
 }
 async function loadSiteEditor(){
- const status=$("siteEditorStatus");status.textContent="Мэдээлэл ачаалж байна.";
+ const status=$("siteEditorStatus");status.textContent="Мэдээ, мэдээлэллэл ачаалж байна.";
  const {data,error}=await db.from("posts").select("id,body").eq("slug","__site_content__").maybeSingle();
  if(error||!data){status.textContent="Сайтын мэдээлэл ачаалж чадсангүй: "+(error?.message||"Тохиргооны мөр олдсонгүй.");status.className="status bad";return}
  siteSettingsId=data.id;try{siteSettings=JSON.parse(data.body||"{}")}catch{siteSettings={}}
- renderSiteFields(siteSettings);status.textContent="Нүүр хуудасны мэдээлэл ачааллаа.";status.className="status good";
+ renderSiteFields(siteSettings);status.textContent="Нүүр хуудас хуудасны мэдээлэл ачааллаа.";status.className="status good";
 }
 async function uploadSiteImage(file,folder){
  if(!file)return null;
@@ -1446,7 +1446,7 @@ $("siteEditorForm").onsubmit=async e=>{
   const {error}=await db.from("posts").update({body:JSON.stringify(next),updated_at:new Date().toISOString()}).eq("id",siteSettingsId);
   if(error)throw error;
   siteSettings=next;e.target.reset();renderSiteFields(siteSettings);
-  status.textContent="Амжилттай хадгаллаа. Нүүр хуудсыг дахин нээхэд өөрчлөлт харагдана.";status.className="status good";
+  status.textContent="Амжилттай хадгаллаа. Нүүр хуудас хуудсыг дахин нээхэд өөрчлөлт харагдана.";status.className="status good";
  }catch(err){status.textContent="Хадгалахад алдаа гарлаа: "+err.message;status.className="status bad"}finally{btn.disabled=false}
 };
 const NEWS_BODY_MARKER="[[SB_NEWS_V2]]";
@@ -1474,20 +1474,20 @@ async function loadAdminPosts(){
   const del=document.createElement("button");del.type="button";del.className="btn danger";del.textContent="Устгах";
   const controls=document.createElement("div");controls.className="row";controls.append(edit,del);
   const fields=document.createElement("div");fields.className="hidden";
-  const parsed=parseNewsBody(post.body);fields.innerHTML='<label>Гарчиг</label><input class="edit-title"><label>Товч тайлбар</label><textarea class="edit-summary"></textarea><label>Агуулга</label><textarea class="edit-body"></textarea><label>Ангилал</label><input class="edit-category"><label>Зургийн URL</label><input class="edit-image" type="url"><label>Шинэ зураг оруулах</label><input class="edit-file" type="file" accept="image/png,image/jpeg,image/webp"><label>Нэмэлт файл хавсаргах</label><input class="edit-attachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip,.rar,.png,.jpg,.jpeg,.webp,.gif,.mp3,.wav,.mp4,.mov,.webm"><label>Холбоотой холбоос</label><input class="edit-related" type="url"><label>Эх сурвалж / зохиогч</label><input class="edit-author"><p class="muted existing-files"></p><label>Төлөв</label><select class="edit-status"><option value="published">Нийтлэх</option><option value="draft">Ноорог</option></select><button type="button" class="btn gold save-edit">Өөрчлөлт хадгалах</button>';
+  const parsed=parseNewsBody(post.body);fields.innerHTML='<label>Гарчиг</label><input class="edit-title"><label>Уншигчдад хүргэх товч танилцуулга</label><textarea class="edit-summary"></textarea><label>Агуулга</label><textarea class="edit-body"></textarea><label>Ангилал</label><input class="edit-category"><label>Зургийн URL</label><input class="edit-image" type="url"><label>Шинэ зураг оруулах</label><input class="edit-file" type="file" accept="image/png,image/jpeg,image/webp"><label>Нэмэлт файл хавсаргах</label><input class="edit-attachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip,.rar,.png,.jpg,.jpeg,.webp,.gif,.mp3,.wav,.mp4,.mov,.webm"><label>Холбоотой холбоос</label><input class="edit-related" type="url"><label>Эх сурвалж / зохиогч</label><input class="edit-author"><p class="muted existing-files"></p><label>Төлөв</label><select class="edit-status"><option value="published">Нийтлэх</option><option value="draft">Ноорог</option></select><button type="button" class="btn gold save-edit">Өөрчлөлт хадгалах</button>';
   fields.querySelector(".edit-title").value=post.title;fields.querySelector(".edit-summary").value=post.summary||"";fields.querySelector(".edit-body").value=parsed.content;fields.querySelector(".edit-category").value=post.category;fields.querySelector(".edit-image").value=post.cover_image_url||"";fields.querySelector(".edit-status").value=post.status;fields.querySelector(".edit-related").value=parsed.relatedUrl||"";fields.querySelector(".edit-author").value=parsed.author||"";fields.querySelector(".existing-files").textContent=(parsed.attachments||[]).map(a=>a.name).join(" · ")||"Одоогоор хавсаргасан файлгүй.";
   edit.onclick=()=>fields.classList.toggle("hidden");
   fields.querySelector(".save-edit").onclick=async()=>{
    const b=fields.querySelector(".save-edit");b.disabled=true;
    try{let image=fields.querySelector(".edit-image").value.trim()||null;const file=fields.querySelector(".edit-file").files[0];if(file)image=await uploadSiteImage(file,"posts");
     const attachments=[...(parsed.attachments||[])];for(const f of Array.from(fields.querySelector(".edit-attachments").files)){if(attachments.length>=8)throw new Error("Нэг мэдээнд 8 хүртэл файл хавсаргана уу.");attachments.push(await uploadNewsFile(f))}const body=NEWS_BODY_MARKER+JSON.stringify({content:fields.querySelector(".edit-body").value.trim(),attachments,relatedUrl:fields.querySelector(".edit-related").value.trim(),author:fields.querySelector(".edit-author").value.trim()});const {error}=await db.from("posts").update({title:fields.querySelector(".edit-title").value.trim(),summary:fields.querySelector(".edit-summary").value.trim(),body,category:fields.querySelector(".edit-category").value.trim(),cover_image_url:image,status:fields.querySelector(".edit-status").value,published_at:fields.querySelector(".edit-status").value==="published"?(post.status==="published"?undefined:new Date().toISOString()):null,updated_at:new Date().toISOString()}).eq("id",post.id);
-    if(error)throw error;alert("Мэдээ шинэчлэгдлээ.");await loadAdminPosts();
+    if(error)throw error;alert("Мэдээ, мэдээлэл шинэчлэгдлээ.");await loadAdminPosts();
    }catch(err){alert("Засахад алдаа гарлаа: "+err.message)}finally{b.disabled=false}
   };
   del.onclick=async()=>{if(!confirm("Энэ мэдээг устгах уу?"))return;const {error}=await db.from("posts").delete().eq("id",post.id);if(error)alert(error.message);else await loadAdminPosts()};
   row.append(title,controls,fields);el.append(row);
  }
- if(!data?.length)el.textContent="Мэдээ одоогоор алга.";
+ if(!data?.length)el.textContent="Мэдээ, мэдээлэл одоогоор алга.";
 }
 
 async function adminInsert(table,values,form,after){const {error}=await db.from(table).insert(values);if(error){alert("Нийтлэхэд алдаа гарлаа: "+error.message);return}alert("Амжилттай нийтлэгдлээ.");form.reset();if(after)await after()}
@@ -1533,11 +1533,11 @@ $("videoContentForm").onsubmit=async e=>{
  finally{btn.disabled=false}
 };
 
-$("postForm").onsubmit=async e=>{e.preventDefault();const submit=e.target.querySelector("button");submit.disabled=true;try{let image=$("postImage").value.trim()||null;const file=$("postImageFile").files[0];if(file)image=await uploadSiteImage(file,"posts");const files=Array.from($("postAttachments").files);if(files.length>8)throw new Error("Нэг мэдээнд 8 хүртэл файл хавсаргана уу.");const attachments=[];for(const f of files)attachments.push(await uploadNewsFile(f));const body=NEWS_BODY_MARKER+JSON.stringify({content:$("postBody").value.trim(),attachments,relatedUrl:$("postRelatedUrl").value.trim(),author:$("postAuthor").value.trim()});await adminInsert("posts",{title:$("postTitle").value.trim(),summary:$("postSummary").value.trim(),body,category:$("postCategory").value,cover_image_url:image,status:"published",published_at:new Date().toISOString(),author_id:user.id},e.target,loadAdminPosts)}catch(err){alert("Мэдээ нийтлэхэд алдаа гарлаа: "+err.message)}finally{submit.disabled=false}};
+$("postForm").onsubmit=async e=>{e.preventDefault();const submit=e.target.querySelector("button");submit.disabled=true;try{let image=$("postImage").value.trim()||null;const file=$("postImageFile").files[0];if(file)image=await uploadSiteImage(file,"posts");const files=Array.from($("postAttachments").files);if(files.length>8)throw new Error("Нэг мэдээнд 8 хүртэл файл хавсаргана уу.");const attachments=[];for(const f of files)attachments.push(await uploadNewsFile(f));const body=NEWS_BODY_MARKER+JSON.stringify({content:$("postBody").value.trim(),attachments,relatedUrl:$("postRelatedUrl").value.trim(),author:$("postAuthor").value.trim()});await adminInsert("posts",{title:$("postTitle").value.trim(),summary:$("postSummary").value.trim(),body,category:$("postCategory").value,cover_image_url:image,status:"published",published_at:new Date().toISOString(),author_id:user.id},e.target,loadAdminPosts)}catch(err){alert("Мэдээ, мэдээлэл нийтлэхэд алдаа гарлаа: "+err.message)}finally{submit.disabled=false}};
 $("announcementForm").onsubmit=async e=>{e.preventDefault();await adminInsert("announcements",{title:$("announcementTitle").value.trim(),body:$("announcementBody").value.trim(),created_by:user.id},e.target,loadAnnouncements)};
 $("pollForm").onsubmit=async e=>{e.preventDefault();const options=$("pollOptions").value.split("\n").map(x=>x.trim()).filter(Boolean);if(options.length<2){alert("Хамгийн багадаа хоёр сонголт оруулна уу.");return}const {data,error}=await db.from("polls").insert({title:$("pollTitle").value.trim(),description:$("pollDescription").value.trim(),is_published:false,created_by:user.id}).select("id").single();if(error){alert(error.message);return}const inserted=await db.from("poll_options").insert(options.map(option_text=>({poll_id:data.id,option_text})));if(inserted.error){alert(inserted.error.message);return}const published=await db.from("polls").update({is_published:true}).eq("id",data.id);if(published.error){alert(published.error.message);return}alert("Санал асуулга нийтлэгдлээ.");e.target.reset();await loadPolls()};
 $("googleFormForm").onsubmit=async e=>{e.preventDefault();const url=$("googleUrl").value.trim();if(!/^https:\/\/docs\.google\.com\/forms\//.test(url)){alert("Google Forms-ийн хүчинтэй холбоос оруулна уу.");return}await adminInsert("google_forms_links",{title:$("googleTitle").value.trim(),form_url:url,audience:"members",created_by:user.id},e.target,loadForms)};
-$("courseForm").onsubmit=async e=>{e.preventDefault();const values={title:$("courseTitle").value.trim(),description:$("courseDescription").value.trim(),category:$("courseCategory").value,level:$("courseLevel").value,estimated_minutes:Number($("courseMinutes").value),cover_image_url:$("courseCover").value.trim()||null,is_published:$("coursePublish").checked,created_by:user.id};const {error}=await db.from("learning_courses").insert(values);if(error){alert("Сургалт үүсгэж чадсангүй: "+error.message);return}alert("Сургалт амжилттай үүслээ.");e.target.reset();$("courseMinutes").value=30;await loadAdminCourses();await loadLearningCourses()};
+$("courseForm").onsubmit=async e=>{e.preventDefault();const values={title:$("courseTitle").value.trim(),description:$("courseDescription").value.trim(),category:$("courseCategory").value,level:$("courseLevel").value,estimated_minutes:Number($("courseMinutes").value),cover_image_url:$("courseCover").value.trim()||null,is_published:$("coursePublish").checked,created_by:user.id};const {error}=await db.from("learning_courses").insert(values);if(error){alert("Сургалтууд үүсгэж чадсангүй: "+error.message);return}alert("Сургалтууд амжилттай үүслээ.");e.target.reset();$("courseMinutes").value=30;await loadAdminCourses();await loadLearningCourses()};
 $("lessonForm").onsubmit=async e=>{e.preventDefault();const values={course_id:$("lessonCourse").value,title:$("lessonTitle").value.trim(),content:$("lessonContent").value.trim(),video_url:$("lessonVideo").value.trim()||null,sort_order:Number($("lessonOrder").value)||1,is_published:$("lessonPublish").checked};const {error}=await db.from("learning_lessons").insert(values);if(error){alert("Хичээл нэмэхэд алдаа гарлаа: "+error.message);return}alert("Хичээл амжилттай нэмэгдлээ.");e.target.reset();$("lessonPublish").checked=true;await loadAdminCourses();await loadLearningCourses()};
 $("eventForm").onsubmit=async e=>{e.preventDefault();const localToIso=id=>$(id).value?new Date($(id).value).toISOString():null;await adminInsert("activity_events",{title:$("eventTitle").value.trim(),description:$("eventDescription").value.trim(),location:$("eventLocation").value.trim(),starts_at:localToIso("eventStarts"),registration_deadline:localToIso("eventDeadline"),is_published:true,created_by:user.id},e.target,loadEvents)};
 
@@ -1630,7 +1630,7 @@ $("volunteerActivityForm").onsubmit=async e=>{
   e.target.reset();$("volunteerDate").max=mongoliaDateValue();
   volunteerText(status,"Хүсэлт амжилттай илгээгдлээ. Админ шалгасны дараа цаг тань хуримтлагдана.","good");
   await loadVolunteerArea();
- }catch(err){volunteerText(status,"Хүсэлт илгээхэд алдаа гарлаа: "+(err.message||"Алдаа"),"bad")}
+ }catch(err){volunteerText(status,"Бүртгэлээ илгээхэд алдаа гарлаа: "+(err.message||"Алдаа"),"bad")}
  finally{btn.disabled=false}
 };
 function makeVolunteerCertificateNode(cert,personName){
@@ -1662,7 +1662,7 @@ async function loadVolunteerAdmin(){
  const queryError=activities.error||requests.error||certs.error||levels.error;
  if(queryError){
   $("volunteerAdminQueue").textContent="Хүсэлт уншихад алдаа гарлаа: "+queryError.message;
-  $("volunteerCertificateQueue").textContent="Мэдээлэл уншихад алдаа гарлаа: "+queryError.message;
+  $("volunteerCertificateQueue").textContent="Мэдээ, мэдээлэллэл уншихад алдаа гарлаа: "+queryError.message;
   $("volunteerLevelAdminList").textContent="Тохиргоо уншихад алдаа гарлаа: "+queryError.message;
   return;
  }
@@ -1770,15 +1770,15 @@ db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("authForm"
  const workspace=document.createElement('div');workspace.className='admin-workspace';
  const pages=[
   {id:'home',label:'Ерөнхий тойм',icon:'⌂',hint:'Удирдлагын хэсгийн бүх боломжийг эндээс сонгоно.'},
-  {id:'site',label:'Нүүр хуудас',icon:'▣',hint:'Сайтын үндсэн бичвэр, лого болон нүүр зургийг засварлах.',items:['siteEditor']},
-  {id:'news',label:'Мэдээ',icon:'▤',hint:'Нүүр хуудсанд мэдээ нийтлэх, нийтэлсэн мэдээг засах эсвэл устгах.',items:['postForm','adminPostList']},
+  {id:'site',label:'Нүүр хуудас хуудас',icon:'▣',hint:'Сайтын үндсэн бичвэр, лого болон нүүр зургийг засварлах.',items:['siteEditor']},
+  {id:'news',label:'Мэдээ, мэдээлэл',icon:'▤',hint:'Нүүр хуудас хуудсанд мэдээ нийтлэх, нийтэлсэн мэдээг засах эсвэл устгах.',items:['postForm','adminPostList']},
   {id:'videos',label:'Видео контент',icon:'▶',hint:'Сайтын видео хэсэгт видео холбоос нэмэх, нийтэлсэн видеог удирдах.',items:['videoContentManager']},
   {id:'announcements',label:'Зарлал',icon:'◉',hint:'Гишүүдэд зориулсан зарлал нийтлэх, өмнөх зарлалыг удирдах.',items:['announcementForm','adminAnnouncementList']},
   {id:'members',label:'Гишүүд',icon:'♙',hint:'Шинэ хүсэлт шалгах, гишүүнчлэлийн төлөв болон эрхийг удирдах.',items:['memberList']},
   {id:'polls',label:'Санал асуулга',icon:'☷',hint:'Гишүүдээс санал авах асуулга үүсгэх.',items:['pollForm']},
   {id:'forms',label:'Цахим маягт',icon:'↗',hint:'Google Forms холбоосыг гишүүдэд хүргэх.',items:['googleFormForm']},
   {id:'events',label:'Арга хэмжээ',icon:'▦',hint:'Календарьт харагдах арга хэмжээ болон бүртгэлийн хугацааг тохируулах.',items:['eventForm']},
-  {id:'learning',label:'Сургалтын төв',icon:'◫',hint:'Сургалт, хичээл үүсгэх болон нийтлэгдсэн сургалтыг удирдах.',items:['courseForm','lessonForm','adminCourseList']},
+  {id:'learning',label:'Сургалтуудын төв',icon:'◫',hint:'Сургалтууд, хичээл үүсгэх болон нийтлэгдсэн сургалтыг удирдах.',items:['courseForm','lessonForm','adminCourseList']},
    {id:'volunteer',label:'Сайн дурын цаг',icon:'◷',hint:'Гишүүдийн цагийн хүсэлт, батламж болон босгын тохиргоог удирдах.',items:['volunteerAdmin']}
  ];
  const pagesById={};
@@ -1843,7 +1843,7 @@ db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("authForm"
 (function(){
  const root=document.getElementById('memberArea');if(!root||root.dataset.portalNavReady)return;root.dataset.portalNavReady='1';
  const ids=['dashboardArea','memberProfileArea','volunteerArea','calendarArea','learningArea','announcementArea','pollArea','formsArea','communityArea','memberChatArea'];
- const labels=['Миний самбар','Миний профайл','Сайн дурын цаг','Календарь','Сургалт','Зарлал','Санал асуулга','Маягт','Тайлан','Мессеж'];
+ const labels=['Миний самбар','Миний профайл','Сайн дурын цаг','Календарь','Сургалтууд','Зарлал','Санал асуулга','Маягт','Тайлан','Мессеж'];
  const nav=document.createElement('nav');nav.className='portal-nav';nav.setAttribute('aria-label','Гишүүдийн хэсгүүд');
  ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.textContent=labels[i];b.dataset.target=id;b.addEventListener('click',()=>show(id));nav.append(b)});
  const first=document.getElementById(ids[0]);if(first)root.insertBefore(nav,first);
@@ -2188,7 +2188,7 @@ async function loadJournalistPosts(){
  for(const post of data||[]){
   const row=document.createElement("article");row.className="item";
   const title=document.createElement("b");title.textContent=post.title||"Гарчиггүй";
-  const meta=document.createElement("small");meta.className="muted";meta.textContent=(post.category==="Видео"?"Видео":"Мэдээ")+" · "+new Date(post.created_at).toLocaleString("mn-MN")+" · "+(post.status==="published"?"Нийтэлсэн":"Ноорог");
+  const meta=document.createElement("small");meta.className="muted";meta.textContent=(post.category==="Видео"?"Видео":"Мэдээ, мэдээлэл")+" · "+new Date(post.created_at).toLocaleString("mn-MN")+" · "+(post.status==="published"?"Нийтэлсэн":"Ноорог");
   const del=document.createElement("button");del.type="button";del.className="btn danger";del.textContent="Устгах";
   del.onclick=async()=>{if(!confirm("“"+post.title+"” контентыг устгах уу?"))return;del.disabled=true;const {error}=await db.from("posts").delete().eq("id",post.id).eq("author_id",user.id);if(error){alert("Устгаж чадсангүй: "+error.message);del.disabled=false;return}await loadJournalistPosts();};
   row.append(title,meta,del);el.append(row);
@@ -2198,14 +2198,14 @@ async function loadJournalistPosts(){
 $("journalistNewsForm").addEventListener("submit",async e=>{
  e.preventDefault();
  if(!user||profile?.role!=="journalist"||profile?.membership_status!=="approved"){alert("Сэтгүүлчийн эрх шаардлагатай.");return}
- const form=e.currentTarget,button=form.querySelector("button"),status=$("journalistNewsStatus");button.disabled=true;status.textContent="Мэдээ нийтэлж байна…";status.className="status";
+ const form=e.currentTarget,button=form.querySelector("button"),status=$("journalistNewsStatus");button.disabled=true;status.textContent="Мэдээ, мэдээлэл нийтэлж байна…";status.className="status";
  try{
   const title=$("journalistNewsTitle").value.trim(),summary=$("journalistNewsSummary").value.trim(),content=$("journalistNewsBody").value.trim(),imageUrl=$("journalistNewsImage").value.trim()||null,author=$("journalistNewsAuthor").value.trim();
   if(imageUrl&&!imageUrl.startsWith("https://"))throw new Error("Зургийн холбоос HTTPS байх шаардлагатай.");
   const body=NEWS_BODY_MARKER+JSON.stringify({content,attachments:[],relatedUrl:"",author});
   const {error}=await db.from("posts").insert({title,summary,body,category:$("journalistNewsCategory").value,cover_image_url:imageUrl,status:"published",published_at:new Date().toISOString(),author_id:user.id});
   if(error)throw error;
-  form.reset();status.textContent="Мэдээ амжилттай нийтлэгдлээ.";status.className="status good";await loadJournalistPosts();
+  form.reset();status.textContent="Мэдээ, мэдээлэл амжилттай нийтлэгдлээ.";status.className="status good";await loadJournalistPosts();
  }catch(err){status.textContent="Нийтлэхэд алдаа гарлаа: "+err.message;status.className="status bad"}
  finally{button.disabled=false}
 });
